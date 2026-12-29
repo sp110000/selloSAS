@@ -23,3 +23,7 @@ Conservar 0.0 y D08. Incorporar ocho módulos y API, distribución aislada, cons
 ## D10 · Fase 1.0 autorizada
 
 0.1 aprobada. JWS v1 estricto provisional. El llamante fija el algoritmo y la huella externa. Clave desconocida no devuelve éxito. Backend persistente por SO sujeto a pruebas. Modo de sesión temporal solo por compilación explícita Linux. Ningún cambio de perfil automático.
+
+## Actualización del 28-12-2026 · beta
+
+Adoptar el mismo formato estricto para dos proveedores independientes. Se añade age con scrypt como alternativa explícita al llavero y un cliente local autocontenido para el MVP. Compromiso aceptado en beta técnica de mantener dos validadores y comparar resultados en ambas direcciones.

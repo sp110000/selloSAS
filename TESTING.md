@@ -37,3 +37,10 @@ Con Python, Playwright y Chromium 133 disponibles, ejecutar desde la raíz `CHRO
 ## 1.0.0-alpha.1
 
 [Instrucciones de reproducción](motor/README.md) y [resultados con limitaciones](BENCHMARKS.md). La evidencia de 0.1 se refiere únicamente al diseño.
+
+
+## 1.0 beta 1 y 1.1 beta
+
+Reproducir con [motor](motor/README.md) y [cliente](web/README.md). En Linux x86-64 pasaron cargo test offline (3), Clippy, 115 invocaciones de sesión y tests/persistence.py para bóveda, reapertura en proceso independiente, frase incorrecta, sustitución, rotación, retirada, revisión, vigencia, propósito y alteración. El modo sesión y la bóveda se prueban por separado. La batería de sesión precede al último ajuste de lectura de política, cubierto por persistencia. CI externa no confirmada.
+
+En Chromium sin conexión, web/check.py terminó sin errores de página ni solicitudes HTTP(S) observadas. Incluye vectores históricos, intercambio con CLI, frase errónea, clave desconocida y discrepante, cambio de contenido, ZIP, informe, recarga, recuperación con cambio del mismo tamaño, limpieza, pausa y cancelación y ancho de 390 px. Sin medición de equipos Apple, Windows ni tráfico físico.

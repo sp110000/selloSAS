@@ -44,3 +44,7 @@ Toda extensión se firma como binario, incluidos CSV y DICOM. Exponer capacidade
 ## Implementación alfa
 
 [Motor](motor/README.md) separa biblioteca, CLI, entrada y salida, proveedor OpenSSL y almacenamiento por SO. La verificación no abre el almacén de secretos. La huella confirmada acredita solo coincidencia con la referencia externa indicada. Sin catálogo de políticas ni integración Flutter en esta fase.
+
+## Actualización del 28-12-2026 · beta
+
+Rust CLI y HTML estático intercambian el JWS SELLO v1. La aplicación ES2022 usa un worker con Noble y jose y no invoca Rust. Esta separación permite distribuir un archivo sin servidor ni compilación en el destino. Exige pruebas cruzadas en cada cambio de perfil. Las bóvedas no son intercambiables. Flutter y FFI siguen como objetivo de escritorio.

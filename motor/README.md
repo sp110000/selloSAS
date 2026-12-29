@@ -1,4 +1,4 @@
-# SELLO · núcleo nativo 1.0.0-alpha.1
+# SELLO · núcleo nativo 1.0.0-beta.1
 
 Biblioteca Rust y CLI de laboratorio. Verificación local sin acceso al almacén privado. La rama 0.1 del diseño queda intacta y no está conectada. No usar todavía con documentación sensible o para declaraciones oficiales.
 

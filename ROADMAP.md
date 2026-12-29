@@ -36,3 +36,7 @@ Orden de validación Windows, macOS, Linux, verificador web, Android, iOS. Mante
 ## Avance 1.0
 
 0.1 aprobada. 1.0 abierta. No cerrar antes de revisar ensayos de persistencia, validación en destinos y pendientes de confianza. [Estado](CURRENT_STATUS.md).
+
+## Actualización del 28-12-2026 · beta
+
+1.1 beta corre como HTML local en escritorio mientras se valida la integración del llavero de cada SO. El siguiente hito es validar destinos y seguridad de distribución. El empaquetado nativo, PAdES y verificador ciudadano completo siguen pendientes.

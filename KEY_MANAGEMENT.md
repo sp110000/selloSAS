@@ -9,3 +9,7 @@ Importar certificados públicos con validación de estructura y uso, sin confiar
 ## Alfa 1.0
 
 Secret Service, Keychain y Credential Manager seleccionados por destino. Ensayo positivo solo del backend session-only Linux. Una retirada local no comunica revocación externa. Ver límites y semilla de prueba en [guía](motor/README.md).
+
+## Actualización del 28-12-2026 · beta
+
+CLI con bóveda age scrypt log N 17 y frase por terminal. Web con semilla cifrada por JWE PBES2-HS512+A256KW, 600000 iteraciones y A256GCM. Rotar en navegador elimina la clave privada previa local. Las firmas existentes siguen siendo verificables. No hay sincronización de retiradas ni recuperación de frases.

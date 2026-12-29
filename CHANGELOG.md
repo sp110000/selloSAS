@@ -15,3 +15,7 @@ Directriz 003. Trece vistas, PNG original ampliable, pruebas UI, comparación Cy
 ## 1.0.0-alpha.1 · 2026-12-28
 
 Fase 0.1 aprobada. Rust, CLI, claves del SO, dos perfiles de firma externa, lectura incremental, verificación offline, vectores y ensayos cruzados. Sin integración UI, despliegue ni certificado.
+
+## Actualización del 28-12-2026 · beta
+
+Motor 1.0 beta 1 con age, políticas firmadas, pruebas de persistencia y matriz CI. MVP 1.1 beta con interfaz local, recuperación opcional, firma y verificación cruzada. Sin despliegue.

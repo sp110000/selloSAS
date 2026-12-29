@@ -23,3 +23,7 @@ Críticos: degradación de perfil, omisión de componente y sustitución de clav
 ## D003
 
 QR copiado o expediente incompleto requiere cotejo de campos y cobertura del manifiesto. Visor hostil y temporales expuestos requieren aislamiento y limpieza. Instrucciones de documentos y resultados de modelos no deciden confianza ni autorizan acciones. Exigir pruebas FOR, ARC y GOV.
+
+## Actualización del 28-12-2026 · beta
+
+Se consideran sustitución de página, extensiones, robo de la bóveda cifrada, recuperación de firmas de un lote y reversión del reloj. Usar origen aislado, frase aleatoria y revisión administrativa externa. Recuperación optativa con revalidación y borrado. Sin garantía ante compromiso del sistema anfitrión.

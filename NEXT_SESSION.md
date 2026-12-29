@@ -1,5 +1,5 @@
-# Continuidad 1.0
+# Continuidad · selloSAS
 
-0.0 y 0.1 aprobadas. Mantener rama selloSAS. Leer motor/README.md, política, matriz de requisitos y BENCHMARKS. No iniciar 1.1 ni desplegar sin autorización. Preservar el emblema y la UI aprobada. Antes de un despliegue avisar a Santiago para la creación personal de sello.historiasclinicas.net.
+Revisar estado remoto y CI nativa antes de afirmar compatibilidad. Reproducir motor/README.md y web/README.md. Probar recuperación tras reinicio real en Secret Service, macOS y Windows, retiradas y fallos de permisos. Medir Intel i5 con HDD de 500 GB y 16 GB de RAM. Corregir la advertencia futura de proc-macro-error2 tras revisar actualizaciones. Auditar dependencias y respaldos cifrados. Mantener perfiles híbridos desactivados.
 
-Continuar con pruebas persistentes de alta, firma, bloqueo y retirada en una sesión aislada de Secret Service y en Windows y macOS. Validar ABI y runtime de OpenSSL por destino. Comprobar lector cruzado sobre versiones históricas, ampliar ACVP de firma y verificación, directorio de anclajes, rotación, política firmada y pruebas de interrupción. Evaluar SLH-DSA. Híbrido permanece inhabilitado hasta conformidad de dos proveedores. No confundir compatibilidad del manifiesto con PAdES.
+Para publicar hace falta que Santiago confirme creación de sello.historiasclinicas.net y autorice producción. Ya se le avisó. Preparar alojamiento estático gratuito, comprobar DNS, TLS, aislamiento, recuperación y funcionamiento local. Preservar el resto de historiasclinicas.net. Sin autorización para 1.2 ni instalación de servicios pagos.

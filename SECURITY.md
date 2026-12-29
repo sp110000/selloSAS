@@ -34,3 +34,7 @@ Exigir [privacidad](PRIVACY.md), aislamiento de parsers y modelos, mínimos priv
 ## Alfa de laboratorio
 
 No hay aprobación de uso crítico. Claves de sesión accesibles a otros procesos con permisos del llavero. La verificación sin pin devuelve 2. Eliminar la clave privada no retira anclajes externos. [Detalles](motor/README.md).
+
+## Actualización del 28-12-2026 · beta
+
+Para beta se admiten claves desechables. No usar con documentos sensibles. El CSP del HTML restringe scripts por hash y prohíbe conexiones. No protege contra sustitución del HTML completo. Distribuir su resumen por vía independiente. Revisar licencias y dependencias transitivas antes de publicación.

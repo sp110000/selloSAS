@@ -1,5 +1,5 @@
-# 1.0.0-alpha.1 · 28-12-2026
+# 28-12-2026 · motor 1.0 beta 1 y MVP 1.1 beta
 
-Fase 0.1 aprobada por Santiago, fase 1.0 autorizada y abierta. Se integró una biblioteca nativa y CLI de laboratorio en motor/. Firma Ed25519 y ML-DSA-65, verificación y huella de confianza explícita con JWS separado. Pruebas Linux x86-64 de sesión temporal. Sin compra, despliegue, cambios al prototipo o publicación de instalador.
+Santiago autorizó continuar hasta el MVP. Rama selloSAS. El núcleo de firma y verificación local funciona en Linux con bóveda cifrada persistente. La aplicación web local corre en Chromium y conserva el emblema aprobado. Ambas implementaciones intercambian evidencias. Ver [ensayos](TESTING.md) y [uso](web/README.md).
 
-Bloqueo parcial: entorno sin socket de sesión D-Bus. El almacén persistente no ha sido validado en uso real. Faltan pruebas Windows, Mac Intel, directorio de confianza, perfiles adicionales, auditoría y empaquetado offline. Ver [pruebas](BENCHMARKS.md).
+El cierre multiplataforma de 1.0 sigue abierto. La matriz CI está configurada sin ejecuciones confirmadas. Faltan almacenes reales del SO, pruebas en el Mac Intel y distribución. No hay despliegue, certificación ni aprobación para producción. Coste incremental de servicios, licencias obligatorias y servidores del núcleo en estas pruebas de $0 COP. No incluye tiempo de trabajo, hardware ni servicios de confianza futuros.

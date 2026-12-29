@@ -16,3 +16,7 @@ Las referencias normativas acreditan especificación, no disponibilidad en aplic
 ## Expediente autónomo
 
 Evaluar ASiC-E según [ETSI EN 319 162-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31916201/) con firmas CAdES/CMS y manifiesto protegido que cubra originales y conjunto esperado. Conservar por versión certificados, emisor declarado, pruebas de revocación y tiempo, material histórico y evidencia poscuántica solo si el perfil lo admite. Nada de raíces confiables por estar dentro del contenedor. Rechazar duplicados, rutas ambiguas y referencias sin cobertura. Probar omisión, adjunto extra, exportación íntegra y verificación offline con otro lector. Mantener JWS separado como opción independiente y no etiquetar un ZIP cualquiera como ASiC.
+
+## Actualización del 28-12-2026 · beta
+
+Lectura bidireccional comprobada entre Rust/OpenSSL y Chromium/Noble para los dos perfiles JWS v1. No se extiende a otras serializaciones JOSE, certificados, PAdES ni otros navegadores.

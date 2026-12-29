@@ -17,3 +17,7 @@ El perfil híbrido permanece bloqueado hasta disponer de proveedor y segundo lec
 | Algoritmo retirado para emisión | Preservar evidencia y evaluar bajo política histórica y actual separadas. |
 
 La política activa define versiones aceptadas, fechas de retiro, requisitos de frescura, uso, autoridad y mínimos por colección. Las excepciones requieren aprobación registrada y no operan retroactivamente. No atribuir al documento resistencia integral si certificados, tiempo o distribución de confianza siguen siendo convencionales.
+
+## Actualización del 28-12-2026 · beta
+
+La selección es explícita en ambos clientes. Se rechaza la discrepancia de perfil y la evidencia de propósito incorrecto. Una huella discordante impide confiar en la clave aunque la firma sea correcta.

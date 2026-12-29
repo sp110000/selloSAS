@@ -23,3 +23,7 @@ Objetivo de $0 COP por licencia de biblioteca, API obligatoria, servidor, cómpu
 ## D003 · revisión
 
 Reconsultados FIPS 203/204/205 y RFC 9881/9882/10073/10082. Registrar dependencias criptográficas, usos, parámetros, vigencia, proveedor, responsable y retiro siguiendo las [consideraciones NIST de agilidad](https://csrc.nist.gov/News/2025/considerations-for-achieving-crypto-agility). Sin cambio de perfil ni proveedor aprobado.
+
+## Actualización del 28-12-2026 · beta
+
+ML-DSA-65 activo en ambos clientes. SLH-DSA-SHA2-128s probado fuera del producto. El proveedor OpenSSL 3.5.10 ensayado no anunció Composite ML-DSA. Mantener bloqueado el híbrido. ML-KEM se reserva para intercambio.

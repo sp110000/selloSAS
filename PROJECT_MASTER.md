@@ -35,3 +35,7 @@ Alcance ampliado por [requisito](REQUIREMENTS_TRACEABILITY.md). Se preservan los
 ## Fase 1.0 abierta
 
 0.1 aprobada. Primer motor de laboratorio y pruebas según [estado](CURRENT_STATUS.md). La interfaz sigue en la versión de diseño aprobada.
+
+## Actualización del 28-12-2026 · beta
+
+Nueva autorización para llegar al MVP. La orden mantiene procesamiento local y operación sin servicios pagos. No autoriza producción.

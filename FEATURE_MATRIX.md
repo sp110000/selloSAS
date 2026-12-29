@@ -15,3 +15,7 @@ En 0.1.0 había ocho pantallas. Esta revisión mantiene las operaciones básicas
 |API|1.1 y 2.0|Opciones de integración|SDK, CLI, carpetas y servicio opcional autenticado|
 
 Las capacidades completas quedan registradas por requisito en [trazabilidad](REQUIREMENTS_TRACEABILITY.md). Interfaz web, instaladores, soporte móvil y auditorías pendientes.
+
+## Actualización del 28-12-2026 · beta
+
+La matriz 0.1.1 describe el prototipo histórico. Ver web/README.md para las siete vistas operativas del MVP. No se han habilitado funciones simuladas del prototipo.

@@ -17,3 +17,8 @@ Linux Debian 13 x86-64, CPU virtualizada reportada Intel Xeon Platinum 8573C. Ru
 - PDF de 346 bytes: Ed25519 firma 64 bytes y JWS 388. ML-DSA-65 firma 3.309 bytes y JWS 8.135. jose 6.3.1 verificó ambos JWS y huellas. Noble curves 2.5.2 y post-quantum 0.8.1 verificaron y emitieron en sentido inverso con claves desechables. No se probó CMS ni PAdES.
 - Una pasada sobre archivo disperso de 10.737.418.240 bytes, ML-DSA-65, evidencia 8.145 bytes, firma 12,52 s y verificación 12,61 s. El máximo de procesos hijos observado fue 12.800 KiB, no es una medición aislada del motor en reposo. Sin lotes de 10.000, percentiles ni disco físico de referencia. No extrapolar al Mac.
 - El entorno denegó abrir el socket de D-Bus. Alta persistente sin bus rechazada. Verificación sin bus satisfactoria. Un primer ensayo con llaveros separados no recuperó las claves. La batería Linux usa explícitamente un llavero de sesión común temporal con caducidad. Sin prueba positiva de persistencia, instalador ni red física aislada.
+
+
+## Beta · 28-12-2026
+
+Persistencia positiva con bóveda age en Linux, sin probar aún el servicio de secretos del escritorio. OpenSSL aprobó 15 verificaciones ACVP ML-DSA-65 externas puras. Noble en Node aprobó 30 casos de generación y 15 de verificación de la misma modalidad en web/acvp.mjs. Ensayo SLH-DSA-SHA2-128s de 7856 bytes con dos proveedores, sin habilitarlo en la interfaz. Estas comprobaciones no constituyen certificación. La cancelación web se probó con un archivo lógico de 256 MiB. SHA-256 de dist/index.html de esta entrega d500ed4f232f43564b57a1b65ecb6de3d5c425998f096520382ef25efbf06a93.

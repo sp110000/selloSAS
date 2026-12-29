@@ -1,0 +1,217 @@
+import {icons,waves} from './art.js'
+import {zipSync,strToU8} from 'fflate'
+const $=s=>document.querySelector(s)
+const app=$('#app'), dialog=$('#dialog')
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[n]+'"/></svg>'
+const emblem=URL.createObjectURL(new Blob([Uint8Array.from(atob($('#logo').src.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/png'}))
+const seal='<img class="seal" src="'+emblem+'" alt="Santander y paisajes colombianos">'
+const btn=(id,label,i,style='outline')=>'<button class="'+style+'" data-action="'+id+'">'+(i==null?'':icon(i))+label+'</button>'
+const line=(a,b)=>'<div class="line">'+a+b+'</div>'
+const tag=(msg,level='neutral')=>'<span class="pill '+level+'">'+esc(msg)+'</span>'
+const box=x=>'<div class="box pad">'+x+'</div>'
+const keyView=k=>'<h3>'+esc(k.alg)+'</h3><code>'+esc(k.fp)+'</code>'
+const help=x=>'<p class="hint">'+x+'</p>'
+const storage={
+ get(k,f){try{return JSON.parse(localStorage.getItem('sello1:'+k))??f}catch{return f}},
+ set(k,v){localStorage.setItem('sello1:'+k,JSON.stringify(v))}
+}
+const workerURL=URL.createObjectURL(new Blob([ENGINE],{type:'text/javascript'}))
+const pages=['Inicio','Proteger','Verificar','Comparar','Identidad','Resultados','Ajustes']
+const ids=[0,1,2,3,5,6,7]
+const algs=['Ed25519','ML-DSA-65']
+let page=0,alg=storage.get('alg',algs[0]),dark=storage.get('dark',false),files=[],rows=[],busy=false,paused=false,worker,abort,warning='',pin='',offset=0
+if(!algs.includes(alg))alg=algs[0]
+const keys=()=>storage.get('keys',[])
+const current=()=>keys().find(k=>k.alg===alg&&!k.retired)
+function nav(n){page=n;warning='';render();window.scrollTo(0,0)}
+function themes(){return '<div class="seg">'+['Claro','Oscuro'].map((x,i)=>'<button aria-label="'+x+'" aria-pressed="'+(!!i===dark)+'" data-action="theme'+i+'">'+icon(9+i)+'<span>'+x+'</span></button>').join('')+'</div>'}
+function profile(){return '<label>Perfil de protección<select id="profile">'+algs.map((a,i)=>'<option '+(alg===a?'selected':'')+' value="'+a+'">'+['Estándar · Ed25519','Poscuántico · ML-DSA-65'][i]+'</option>').join('')+'</select></label>'}
+const title=(t,p)=>'<h1>'+t+'</h1><p>'+p+'</p>'
+const password='<label>Frase de protección<input type="password" id="password" autocomplete="off" spellcheck="false"></label>'
+function identity(){
+ return title('Identidad','Estas claves solo están disponibles en este navegador.')+box('<div class="modes">'+profile()+'</div><p>Usa una frase única de al menos 16 caracteres. La necesitarás para cada lote.</p><p class="notice">Si borras los datos del navegador o pierdes tu frase, no podrás volver a firmar con esta clave. No uses una ventana privada.</p><div class="section">'+password+'<label>Repite la frase<input id="confirm" type="password" autocomplete="off"></label></div>'+btn('create',current()?'Rotar clave':'Crear clave',8,'btn'))+
+ keys().map((k,i)=>box(line('<div>'+keyView(k)+'</div>',tag(k.retired?'Retirada localmente':'Disponible',k.retired?'neutral':'ok'))+'<div class="actions left">'+btn('public'+i,'Guardar huella',12)+(k.retired?'':btn('retire'+i,'Retirar',null,'link'))+'</div>')).join('')+
+ help('Comparte la huella por una vía distinta de la usada para enviar el documento. El nombre del emisor no queda acreditado por una clave local.')
+}
+function home(){return title('Protección documental','Protege, verifica y compara archivos en tu equipo.')+'<div class="hero">'+waves()+btn('zoom',seal,null,'sealbtn')+'<h2>Arrastra aquí tus archivos</h2><p>O elige una acción para seleccionarlos</p><div class="actions">'+btn('page1','Proteger',8,'btn')+btn('page2','Verificar',2)+btn('page3','Comparar',3)+'</div></div>'+
+ line('<h2>Actividad de esta sesión</h2>',rows.length?btn('page5','Ver resultados',11,'link'):'')+
+ (rows.length?preview(rows.slice(-3).reverse()):box(line('<div>'+icon(2)+'<h3>Todo se procesa en tu equipo</h3><p>Conserva el original y su archivo de firma juntos. Puedes comprobarlos sin conexión.</p></div>',btn('page4','Mis claves',5,'link'))))+
+ help('La firma permite detectar cambios posteriores. No impide que alguien edite una copia.')}
+function selection(){
+ let note=['','Se generará una evidencia .sello.jws por archivo sin modificar el original.','Selecciona el documento y su firma .jws. Para varios pares conserva los nombres originales.','Selecciona dos archivos para comparar todos sus bytes mediante SHA-256.'][page]
+ const k=current()
+ return title(['','Proteger archivos','Verificar documentos','Comparar archivos'][page],note)+
+ '<div class="drop"><h2>Arrastra archivos aquí</h2><div class="actions">'+btn('pick','Seleccionar archivos',12)+(page===3?'':btn('folder','Carpeta',13))+'</div>'+help('Los archivos se leen localmente. Las carpetas incluyen subcarpetas.')+'</div>'+
+ line('<h2>'+files.length+' seleccionados</h2>',files.length?btn('clear','Quitar todos',null,'link'):'')+
+ (files.length?'<div class="box">'+files.slice(0,8).map((f,i)=>'<div class="detail">'+line('<div class="doc">'+icon(12)+esc(f.webkitRelativePath||f.name)+'</div>',btn('remove'+i,'Quitar',null,'link'))+'</div>').join('')+(files.length>8?'<div class="detail">Y '+(files.length-8)+' más</div>':'')+'</div>':'')+
+ (page===3?'':box('<div class="modes">'+profile()+'</div>'+(page===1?(k?'<div class="section">'+keyView(k)+'</div><div class="section">'+password+'<label><input type="checkbox" style="width:auto" id="resume"> Recuperar lote y guardar avances en este navegador</label>'+help('Opcional. Conserva firmas y huellas hasta borrarlas en Ajustes. Si se interrumpe, vuelve a seleccionar los archivos y activa esta opción.')+'</div>': '<p>Crea una clave para este perfil antes de firmar.</p>'+btn('page4','Crear identidad',5,'link')):'<div class="section"><label>Huella del emisor (opcional)<input id="pin" value="'+esc(pin)+'" placeholder="Huella confirmada por otra vía" autocomplete="off"></label>'+help('Sin una huella independiente solo se comprueban los bytes y la firma. El perfil debe corresponder al elegido por el emisor.')+'</div>')))+
+ '<div class="actions left">'+(page===1&&!k?'':btn('run',['','Firmar archivos','Verificar ahora','Comparar ahora'][page],ids[page],'btn'))+(page===1?btn('page4','Identidad',5,'link'):'')+'</div>'
+}
+function preview(list){return '<div class="box">'+list.map(r=>'<div class="detail">'+line('<div class="doc">'+icon(12)+esc(r.name)+'</div>',tag(r.status,r.level))+'</div>').join('')+'</div>'}
+function results(){
+ const signed=rows.filter(r=>r.jws)
+ return title('Resultados','Los resultados de la última operación se conservan hasta cerrar o realizar otra operación.')+
+ (rows.length?'<div class="actions left">'+(signed.length?btn('all',signed.length===1?'Descargar firma':'Descargar firmas ZIP',12,'btn'):'')+btn('report','Informe JSON',12)+btn('erase','Limpiar',null,'link')+'</div>'+
+ help('El informe omite nombres y rutas. Contiene huellas digitales. '+(signed.length>1?'Descomprime el ZIP antes de verificar. Los originales se conservan aparte.':''))+
+ rows.slice(offset,offset+40).map((r,i)=>box(line('<div class="doc">'+icon(12)+esc(r.name)+'</div>',tag(r.status,r.level))+
+ (r.jws?btn('save'+(i+offset),'Guardar .jws',null,'link'):'')+
+ (r.hash||r.fp?'<details class="section"><summary>Seguridad criptográfica</summary>'+
+ (r.fp?'<p>Perfil · '+esc(r.alg)+' · SELLO JWS v1</p><p>Huella de clave pública</p><code>'+esc(r.fp)+'</code>':'')+
+ (r.valid!=null?'<p>Firma · '+(r.valid?'Válida':'Inválida')+'</p><p>Integridad · '+esc(r.integrity)+'</p><p>Confianza · '+(r.known?'Huella indicada coincidente':'Sin confirmar')+'</p>':'')+
+ (r.hash?'<p>SHA-256 del archivo · Base64URL</p><code>'+esc(r.hash)+'</code>':'')+
+ '<p>Identidad legal y fecha sin acreditar. Certificado no incluido. Revocación sin evaluar.</p></details>':''))).join('')+
+ line(offset?btn('prev','Anterior'):'',offset+40<rows.length?btn('next','Siguiente'):'')+
+ '<p>Una diferencia puede indicar que se eligió otro archivo. No demuestra fraude.</p>':box('Aún no hay resultados.'))
+}
+function settings(){return title('Ajustes','SELLO · MVP local 1.1 beta')+box(line('<h3>Apariencia</h3>',themes()))+box('<h2>Datos locales</h2><p>Las claves se guardan cifradas en este perfil del navegador. Los originales no se suben. La recuperación opcional guarda evidencias sin originales.</p><p>Esta versión crea evidencias separadas. No inserta firmas PDF ni consulta certificados en línea.</p>'+btn('purge','Borrar avances de lotes')+btn('licenses','Licencias de software',12,'link'))}
+function render(){
+ document.body.className=dark?'dark':''
+ app.innerHTML='<aside><div class="brand">'+seal+'SELLO</div><div class="group">ESPACIO DE TRABAJO</div>'+pages.map((x,i)=>(i===4?'<div class="group">GESTIÓN</div>':i===6?'<div class="end">':'')+btn('page'+i,x,ids[i],i===page?'active':'')).join('')+'<small>SELLO · 1.1 beta<br>La confianza deja huella.</small></div></aside><main><header><div class="flex crumb">'+icon(ids[page])+pages[page]+'</div><select id="mobile" aria-label="Pantalla">'+pages.map((v,i)=>'<option '+(page===i?'selected':'')+'>'+v+'</option>').join('')+'</select><div class="flex"><span class="tag">'+icon(8)+'Modo local</span>'+themes()+'</div></header><section class="content">'+[home,selection,selection,selection,identity,results,settings][page]()+'<p id="warning" class="notice" role="alert">'+esc(warning)+'</p></section></main>'
+}
+function show(html,zoom=false){dialog.className=zoom?'zoom':'';dialog.innerHTML=html+btn('close','Cerrar',null,'link');dialog.showModal()}
+function progress(){dialog.className='';dialog.innerHTML='<h2 id="progress">Procesando en el equipo</h2><progress max="1"></progress><p id="detail" aria-live="polite"></p>'+btn('pause','Pausar')+btn('stop','Cancelar',null,'link');dialog.showModal()}
+function ask(data){return new Promise((resolve,reject)=>{
+ abort=()=>reject(Error('Operación cancelada.'))
+ worker.onerror=()=>reject(Error('No se pudo iniciar el procesamiento local.'))
+ worker.onmessage=({data:d})=>{
+  if(d.progress!=null){$('progress').value=d.progress;return}
+  if(d.error)reject(Error(d.error));else resolve(d.done)
+ }
+ worker.postMessage(data)
+})}
+function tasks(){
+ if(!files.length)throw Error('Selecciona al menos un archivo.')
+ if(page===3&&files.length!==2)throw Error('Selecciona exactamente dos archivos.')
+ if(page!==2){
+  if(page===1&&new Set(files.map(f=>f.name.toLowerCase())).size!==files.length)throw Error('Hay archivos con el mismo nombre. Sepáralos en lotes para evitar confusiones.')
+  return files.map(file=>({file}))
+ }
+ const originals=files.filter(f=>!f.name.toLowerCase().endsWith('.jws')), sigs=files.filter(f=>f.name.toLowerCase().endsWith('.jws'))
+ if(!originals.length||!sigs.length)throw Error('Selecciona el original y su archivo .jws.')
+ if(originals.length===1&&sigs.length===1)return [{file:originals[0],ev:sigs[0]}]
+ const map=new Map(sigs.map(f=>[f.name,f]))
+ if(map.size!==sigs.length||new Set(originals.map(f=>f.name)).size!==originals.length)throw Error('Nombres repetidos. Verifica estos archivos por separado.')
+ const jobs=originals.map(file=>{const ev=map.get(file.name+'.sello.jws');if(ev)map.delete(ev.name);return {file,ev}})
+ if(map.size)throw Error('Hay firmas sin pareja. Utiliza el nombre original seguido de .sello.jws.')
+ return jobs
+}
+let cancelled=false
+async function operate(create){
+ if(busy)return
+ const pass=$('#password')?.value
+ if(create){
+  if(!pass||pass.length<16||pass!==$('#confirm').value)throw Error('Las frases deben coincidir y tener al menos 16 caracteres.')
+  if(current()&&!confirm('¿Rotar la clave? La anterior se retirará localmente y dejará de usarse para firmar.'))return
+ }
+ const list=create?[]:tasks()
+ if(page===2&&pin&&!/^[\w-]{43}$/.test(pin))throw Error('Revisa los 43 caracteres de la huella.')
+ if(rows.some(r=>r.jws)&&!create&&!confirm('Los resultados actuales se sustituirán. ¿Ya guardaste las firmas necesarias?'))return
+ busy=true;cancelled=paused=false;warning=''
+ try{
+  worker=new Worker(workerURL)
+  progress()
+  if(create){
+   const v=await ask({op:'create',password:pass,alg})
+   const prev=keys().map(k=>k.alg===alg?{alg:k.alg,fp:k.fp,retired:true}:k)
+   storage.set('keys',[v,...prev])
+   warning='Clave creada en este navegador. Comparte solo la huella pública.'
+   return
+  }
+  const vault=current(), resume=page===1&&$('#resume')?.checked
+  if(page===1)await ask({op:'unlock',password:pass,alg,vault})
+  rows=[];offset=0
+  for(const [i,{file,ev}] of list.entries()){
+   while(paused&&!cancelled)await new Promise(r=>setTimeout(r,120))
+   if(cancelled)break
+   $('#progress').textContent='Archivo '+(i+1)+' de '+list.length
+   $('#detail').textContent=file.name
+   $('progress').value=0
+   try{
+    let key
+    if(resume){
+     const meta=new TextEncoder().encode(JSON.stringify([file.name,file.size]))
+     const id=new Uint8Array(await crypto.subtle.digest('SHA-256',meta))
+     if(cancelled)break
+     key='checkpoint:'+vault.fp+':'+btoa(String.fromCharCode(...id))
+    }
+    const result=await ask({op:['','sign','verify','compare'][page],file,ev,alg,pin,cached:key&&storage.get(key)})
+    if(key)try{storage.set(key,result.jws)}catch{warning='Sin espacio para recuperar todo el lote. Descarga las firmas ahora.'}
+    rows.push({name:file.name,...result})
+   }catch(e){if(cancelled)break;rows.push({name:file.name,status:e.message,level:'bad'})}
+  }
+  if(page===3)for(const r of rows)if(r.sha256){
+   r.hash=r.sha256
+   const complete=rows.length===2&&rows.every(v=>v.sha256)
+   const same=complete&&rows[0].sha256===rows[1].sha256
+   r.status=!complete?'Sin comparación':same?'Contenido coincidente':'Contenido diferente'
+   r.level=same?'ok':'warn'
+  }
+  if(cancelled)warning='Cancelado. Se conservan los resultados terminados.'
+  if(rows.length)page=5
+ }finally{worker?.terminate();worker=null;busy=false;dialog.close();render();scrollTo(0,0)}
+}
+function save(name,bytes,type='application/octet-stream'){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([bytes],{type}));a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function download(r){save(r.name+'.sello.jws',r.jws)}
+function add(list){
+ if(busy||!list.length)return
+ if(![1,2,3].includes(page)){files=[];page=list.some(f=>/\.jws$/i.test(f.name))?2:1}
+ files=files.concat(list);warning='';render()
+}
+function stop(){cancelled=true;paused=false;abort?.();worker?.terminate()}
+async function action(id){
+ let n=Number(id.match(/\d+$/)?.[0])
+ if(id==='stop')return stop()
+ if(id==='pause'){paused=!paused;$('[data-action="pause"]').textContent=paused?'Reanudar':'Pausar';$('#detail').textContent=paused?'Pausa al terminar el archivo actual.':'Reanudando';return}
+ if(busy)return
+ if(id.startsWith('theme')){dark=!!n;document.body.className=dark?'dark':'';document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.action==='theme'+n));try{storage.set('dark',dark)}catch{}return}
+ if(id.startsWith('page'))return nav(n)
+ if(id==='close')return dialog.close()
+ if(id==='purge'){
+  for(const k of Object.keys(localStorage))if(k.startsWith('sello1:checkpoint:'))localStorage.removeItem(k)
+  warning='Avances eliminados.';return render()
+ }
+ if(id==='licenses')return show('<pre>'+esc(NOTICES)+'</pre>')
+ if(id==='zoom')return show(seal,true)
+ if(id==='folder'||id==='pick')return $(id==='pick'?'#picker':'#folder').click()
+ if(id==='create'||id==='run')return operate(id==='create')
+ if(id==='clear')files=[]
+ if(id.startsWith('remove'))files.splice(n,1)
+ if(id==='erase'){rows=[];files=[];offset=0}
+ if(id==='prev')offset-=40
+ if(id==='next')offset+=40
+ if(id.startsWith('public'))return save('SELLO-huella.txt',keys()[n].fp,'text/plain')
+ if(id.startsWith('retire')){
+  const a=keys(),k=a[n]
+  if(!confirm('¿Eliminar definitivamente esta clave privada? La retirada solo afecta a este navegador.'))return
+  a[n]={fp:k.fp,alg:k.alg,retired:true}
+  storage.set('keys',a)
+ }
+ if(id.startsWith('save'))return download(rows[n])
+ if(id==='report')return save('SELLO-informe.json',JSON.stringify({version:'1.1-beta',horaLocal:new Date().toString(),identidad:'sin acreditar',tiempo:'sin acreditar',revocacion:'sin evaluar',resultados:rows.map(({name,jws,...r},i)=>({orden:i+1,...r}))},null,2),'application/json')
+ if(id==='all'){
+  const selected=rows.filter(r=>r.jws)
+  if(selected.length===1)return download(selected[0])
+  const entries=Object.create(null)
+  for(const r of selected){if(/[\\/:]/.test(r.name))throw Error('Nombre incompatible con ZIP. Guarda individualmente.');entries[r.name+'.sello.jws']=strToU8(r.jws)}
+  return save('SELLO-firmas.zip',zipSync(entries,{level:0}),'application/zip')
+ }
+ warning='';render()
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)action(b.dataset.action).catch(err=>{warning=err.message;$('#warning').textContent=warning;$('#warning').scrollIntoView({block:'nearest'})})})
+document.addEventListener('change',e=>{
+ const x=e.target
+ if(x.id==='profile'){alg=x.value;pin='';try{storage.set('alg',alg)}catch{}render()}
+ if(x.id==='mobile')nav(x.selectedIndex)
+ if(x.files){add(Array.from(x.files));x.value=''}
+})
+document.addEventListener('input',e=>{if(e.target.id==='pin')pin=e.target.value.trim()})
+dialog.oncancel=()=>{if(busy)stop()}
+document.ondragover=e=>{e.preventDefault();$('.content').classList.add('drag')}
+document.ondragleave=e=>{if(!e.relatedTarget)$('.content').classList.remove('drag')}
+document.ondrop=e=>{e.preventDefault();$('.content').classList.remove('drag');add(Array.from(e.dataTransfer.files))}
+render()
