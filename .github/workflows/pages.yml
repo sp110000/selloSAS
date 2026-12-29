@@ -44,6 +44,7 @@ jobs:
           export CHROMIUM="$(command -v google-chrome)"
           python web/test_pdf.py
           python web/test_verifica.py
+          python web/test_forensic.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist

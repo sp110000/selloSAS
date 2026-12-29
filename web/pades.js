@@ -138,14 +138,14 @@ export async function processPdf({file,pfx,password,ca,mode,visible}){
  requirePdf(!root||records.at(-1).trust==='Cadena hasta la raíz indicada','El certificado no encadena a la raíz seleccionada.')
  return {...meta,records,covered:true,out,digest:hex(await hash(out)).toLowerCase()}
 }
-async function generateReport(items){
+async function generateReport(items,forensic){
  const doc=PDF.create(),date=new Date().toISOString()
  let page,y
  function sheet(){
   page=doc.addPage({size:'a4'})
   y=778
-  text('SELLO    /    VERIFICA',16)
-  text('Informe local de verificación',21)
+  text(forensic?'SELLO    /    FORENSE':'SELLO    /    VERIFICA',16)
+  text(forensic?'Informe de comparación':'Informe local de verificación',21)
   text('Generado según el reloj del dispositivo (UTC)   '+date,10)
   text('Informe sin firma. Repita la verificación con los archivos originales.',10)
   y-=12
@@ -164,6 +164,11 @@ async function generateReport(items){
   for(const line of item.lines)text(line)
   y-=14
  })
+ if(forensic){
+  text('Comparación visual aproximada. Parejas inferidas por coincidencia u orden.',10)
+  text('Una diferencia no demuestra fraude. Confirme el OCR con el original.',10)
+  return doc.save()
+ }
  text('Identidad legal y fecha de emisión sin acreditar.',10)
  text('Revocación desconocida. Sin sello temporal acreditado.',10)
  text('La integridad de los bytes no demuestra la veracidad del contenido.',10)
@@ -172,7 +177,7 @@ async function generateReport(items){
 
 if(typeof self!=='undefined')self.onmessage=async({data})=>{
  try{
-  if(data.mode==='report'){const report=await generateReport(data.items);self.postMessage({report});return}
+  if(data.mode==='report'){const report=await generateReport(data.items,data.forensic);self.postMessage({report});return}
   const result=await processPdf(data)
   self.postMessage(result,result.out?[result.out.buffer]:[])
  }catch(e){self.postMessage({error:e instanceof PdfError?e.message.slice(0,180):'No se pudo procesar el PDF o certificado. Comprueba el formato.'})}
