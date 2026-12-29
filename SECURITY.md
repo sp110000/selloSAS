@@ -1,0 +1,24 @@
+# Política propuesta de confianza
+
+La clave incluida permite comprobar la firma. Confiar en ella requiere una decisión independiente. Confirmar la huella completa mediante directorio institucional autenticado o canal presencial y registrar ámbito, autoridad, fecha y responsable. No aceptar automáticamente la primera clave encontrada. Separar ámbitos personal e institucional. Rotar con aprobación independiente, conservar claves públicas retiradas y documentar exposición y fechas inciertas.
+
+| Dimensión | Resultados independientes |
+|---|---|
+| Evidencia | Ausente, malformada, versión incompatible o legible. Sin acompañante, informar que no hay evidencia SELLO. Puede existir otra firma. |
+| Firma | Válida, inválida o no evaluable. |
+| Contenido | Coincidente, distinto o indeterminado. Solo comparar contra evidencia válida. |
+| Emisor | Clave desconocida, aprobada para ese uso, retirada o fuera de política. |
+| Certificado | No aplica, cadena desconocida, no vigente aún, vencido o vigente según fecha de evaluación. |
+| Revocación | No aplica, revocado, sin revocación indicada por evidencia vigente o desconocido. |
+| Tiempo | Declarado localmente, acreditado por sello validado o insuficiente. |
+| Negocio | Vigencia del documento, verdad de contenido e intención material quedan fuera del resultado. |
+
+Ejemplo de salida permitida: «El archivo coincide con la firma. La clave del emisor es desconocida. No hay fecha acreditada». Si difiere, mencionar posible par equivocado. Evitar atribuir fraude.
+
+## Operación
+
+Generación con biblioteca mantenida y aleatoriedad del SO. Usar [Keychain](https://developer.apple.com/documentation/security/keychain-services?changes=latest_major&language=o_8), [DPAPI de usuario](https://learn.microsoft.com/es-es/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) o [Secret Service](https://specifications.freedesktop.org/secret-service/latest/ch01.html) tras validar configuración. Si el almacén falta o está bloqueado, impedir firma y permitir verificación. Preferir clave no exportable cuando el proveedor admita el algoritmo. Si solo se protege en reposo, minimizar vida del secreto en memoria y documentar el riesgo. No prometer HSM. En MVP sin exportación privada, pérdida implica alta nueva y retirada de confianza.
+
+En PKI validar [ruta, extensiones y CRL](https://www.rfc-editor.org/rfc/pdfrfc/rfc5280.txt.pdf#page=4), uso y política. [OCSP](https://www.rfc-editor.org/pdfrfc/rfc6960.txt.pdf#page=7) solo con autorización y cliente separado. Paquetes sin conexión firmados, numerados, con fecha de emisión y caducidad, rechazo de retrocesos y procedimiento ante reloj incierto. Si faltan datos frescos, estado desconocido. [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161) requiere autoridad y validación independiente. Evaluar validez histórica por separado de situación actual.
+
+Sin secretos ni documentos reales en incidencias públicas. Antes de distribuir habilitar canal confidencial y proceso de respuesta, firmar entregas con clave distinta de las de usuario, fijar dependencias y generar SBOM por plataforma.

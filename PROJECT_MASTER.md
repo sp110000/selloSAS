@@ -1,0 +1,25 @@
+# Mandato y criterios de aceptación
+
+Dirección ejecutiva y aprobación por fase a cargo de Santiago Polo. Proyecto independiente para Colombia, con expansión condicionada por jurisdicción. Fuentes consultadas el 28-12-2026. El alcance de esta entrega termina en investigación y decisiones propuestas.
+
+## Caso inicial
+
+Una secretaría académica entrega actas y anexos a archivo. El receptor debe poder contestar qué archivos llegaron sin cambios, qué clave respaldó cada uno y qué falta para confiar. El correo, el medio extraíble y la carpeta de recepción se consideran canales sin confianza.
+
+| ID | Condición de entrega del primer producto de escritorio |
+|---|---|
+| M1 | Arrastrar o seleccionar uno o varios binarios, mostrar destino, omisiones y conflictos antes de confirmar. |
+| M2 | Crear una clave local protegida, exportar solo la pública, mostrar huella completa y registrar la aprobación de la clave receptora de confianza. |
+| M3 | Firmar por archivo con lectura incremental. Producir evidencia externa versionada. Conservar bytes, nombres originales y fechas de modificación. |
+| M4 | Verificar en un segundo equipo desconectado. Separar contenido, firma, clave, tiempo y estado de credenciales. |
+| M5 | Exportar un informe técnico local con versión, política, resultados, errores y limitaciones. Omitir rutas personales y nombres por defecto. |
+| M6 | Cancelar, recuperar resultados terminados, revalidarlos al reanudar y distinguir fallos parciales. Sin activación remota ni cuota por archivo. |
+| M7 | Permitir verificación gratuita sin cuenta. Documentar formato y publicar vectores sintéticos reproducibles antes de distribuir. |
+
+PDF, imágenes, Office, XML, JSON, TXT, ZIP, DICOM, audio y video son secuencias de bytes. En este alcance se desconoce su semántica. Cada evidencia ampara un archivo. La omisión de un par completo exige inventario firmado adicional, fuera del MVP.
+
+## Frontera de producto
+
+Firma y Verifica local constituyen el MVP de las fases 1.0–1.1. Una firma PDF nativa requiere 1.2. Verifica web y QR dependen de 1.3. Forense, Custodia, Gobierno y API siguen separados. Sin confianza automática en identidad, prueba de autoría material, fecha cierta, vigencia de diploma, control físico del original ni promesa de inmutabilidad.
+
+Toda fase exige decisión expresa, documentación actualizada, pruebas ejecutadas y pendientes separadas, costos, riesgos y plan de reversión cuando aplique. Prohibido subir expedientes a terceros, incluir secretos, sustituir controles por simulaciones o publicar sin autorización.

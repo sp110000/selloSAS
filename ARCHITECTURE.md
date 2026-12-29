@@ -1,0 +1,32 @@
+# Arquitectura propuesta para aprobación
+
+Flutter/Dart → FFI mínima versionada → motor Rust sin red → archivos elegidos y almacén del sistema. La UI recibe progreso y resultados tipados. Ninguna clave privada cruza a Dart. Sin servidor local obligatorio, activación remota ni recursos de terceros.
+
+| Módulo futuro | Responsabilidad |
+|---|---|
+| core | Lectura secuencial, digest, formato, política y verificación. Sin sockets ni parser PDF. |
+| keys | Adaptadores por sistema, consentimiento, rotación y retirada mediante identificadores opacos. |
+| jobs | Cola acotada, cancelación, recuperación y publicación atómica. SQLite opcional. |
+| desktop | Selección, consentimiento, gestión de confianza e informes. |
+| verify-web | Verificación Rust/WASM en trabajador web, sin claves privadas. |
+| pki y pdf | X.509, PKCS#11, PKCS#12, CMS y PAdES en procesos separados. |
+| forensic, custody, api | Límites de privilegios propios en fases posteriores. |
+
+Flutter facilita reutilización móvil. Medir paquete, accesibilidad y FFI frente a Tauri si no cabe en los equipos objetivo. Rust comparte lógica con WASM. DSS opcional evita exigir JVM para el flujo básico. Comprobar macOS y Xcode en el Mac Intel antes de comprometer compatibilidad.
+
+## Evidencia v1 propuesta
+
+1. Original más acompañante .sello.jws. Se cubre contenido, sin vincular nombre, ruta, orden o completitud del lote.
+2. [JWS compacto](https://www.rfc-editor.org/info/rfc7515/) con manifiesto JSON UTF-8 incorporado y separado del archivo. Cabecera protegida con tipo específico, algoritmo Ed25519 según [RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) y clave pública OKP Ed25519 bajo [RFC 8037](https://www.rfc-editor.org/info/rfc8037/). Identificar mediante [huella JWK SHA-256](https://www.rfc-editor.org/rfc/pdfrfc/rfc7638.txt.pdf#page=3). Prohibir componentes privados y referencias remotas.
+3. Carga firmada con versión, propósito, longitud decimal canónica y SHA-256 en base64url sin relleno. Fecha declarada opcional identificada como local. Firmar mediante biblioteca y verificar representación exacta sin volver a serializar. Rechazar duplicados, tipos incorrectos, campos ambiguos y algoritmos fuera de política. Informar versiones incompatibles aparte.
+4. Verificar firma antes de aceptar el resumen de referencia. Comparar longitud y digest y resolver confianza independientemente. Dos archivos de igual contenido son equivalentes. Publicar vectores y exigir segunda implementación antes de congelar v1. Verificar soporte JOSE del identificador nuevo. SHA-512, RSA y ECDSA requieren perfiles explícitos.
+
+## Procesamiento
+
+Solo archivos regulares, sin recorrer enlaces ni extraer archivos comprimidos. Bloques iniciales de 1 MiB y dos tareas simultáneas ajustables. Verificar identidad, tamaño y marcas de cambio al final. Abortar ante duda o exigir instantánea estable. Los metadatos no eliminan carreras ante administrador hostil. Salida temporal exclusiva en el mismo volumen, sincronización y publicación sin sobrescribir. Revalidar al reanudar. Guardar solo estados mínimos e identificadores, sin rutas en claro. Permitir reseleccionar la carpeta.
+
+Instalador y política precargados, distribución de actualizaciones firmadas por canal separado. Web mediante entrega inicial o alojamiento institucional. Una caché PWA puede borrarse y un origen comprometido puede alterar el programa. Para alta garantía preferir paquete firmado fijado. Desactivar conexiones externas durante verificación.
+
+## Extensiones
+
+PDF sobre copia incremental. Analizar revisiones y permisos de modificación por firma con Acrobat y DSS. PAdES B-B primero, luego B-T, LT y LTA con tiempo y revocación. CAdES, XAdES y ASiC según demanda. Forense comparará bytes, páginas, texto y OCR con parámetros y versiones registrados. Custodia exige cifrado, recuperación, roles y retención WORM comprobada. API futura autenticada en infraestructura del cliente con autorización por operación.

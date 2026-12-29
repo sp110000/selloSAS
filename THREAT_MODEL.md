@@ -1,0 +1,17 @@
+# Modelo de amenazas inicial
+
+Activos principales: originales, claves, lista de confianza, manifiestos, informes y actualizador. Fronteras: medio de entrada, interfaz nativa, almacén del SO, distribución de políticas y, después, origen web y servicios PKI.
+
+| Riesgo y prioridad | Control propuesto | Riesgo residual y prueba |
+|---|---|---|
+| Sustitución de archivo, acompañante y clave, crítica | Anclaje independiente y política por uso | Canal de alta comprometido. Probar par nuevo válido de origen desconocido. |
+| Robo de sesión, crítica | Confirmación de intención por lote, almacén SO y bloqueo | Malware con privilegios puede operar en sesión. Ensayar bloqueo y retirada. |
+| Alteración concurrente, alta | Descriptor estable, comprobación final e instantánea | SO comprometido fuera de garantía. Mutar durante lectura. |
+| Entrada hostil, alta | Límites de manifiesto, profundidad y CPU. PDF/OCR aislados sin red | Parser vulnerable. Probar corpus inválido y cancelación. |
+| Pérdida de lote o disco lleno, alta | Publicación exclusiva, diario mínimo y revalidación | Pares omitidos indetectables sin inventario. Interrumpir escritura. |
+| Política obsoleta, alta | Versión, caducidad, rechazo de retroceso | Red aislada ignora noticias posteriores. Probar reloj incierto. |
+| Fuga por historial o web, alta | Sin terceros, datos mínimos y exportación explícita | El informe también es sensible. Inspeccionar red y residuos. |
+| Actualización manipulada, crítica | Firma de distribución, SBOM y revisión independiente | Clave de release comprometida. Ensayar retirada y recuperación. |
+| Error humano, alta | Resultados separados, texto comprensible | Confundir identidad con veracidad. Prueba de comprensión con receptores. |
+
+Aceptar riesgo residual corresponde al propietario institucional. Bloquear distribución ante falsa aceptación, pérdida del original, exposición de secreto o conexión inesperada.

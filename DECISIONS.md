@@ -1,0 +1,13 @@
+# Decisiones para ratificar
+
+| ID | Propuesta | Motivo | Revisar si |
+|---|---|---|---|
+| D01 | Separar firma del original | Cualquier binario y sin reescritura | Comprador exige PAdES desde inicio. |
+| D02 | JWS de manifiesto versionado | Lectura incremental y verificador independiente | Falla interoperabilidad JOSE. Evaluar CMS antes de emitir. |
+| D03 | Rust y Flutter, DSS opcional | Reutilización y límites de memoria | Falla soporte de equipo o empaquetado. |
+| D04 | Anclaje explícito fuera del archivo | Evitar confianza circular | Directorio institucional disponible. |
+| D05 | Sin red por defecto | Reducir transferencia y dependencia | Revocación o tiempo exigen canal autorizado separado. |
+| D06 | Licencia perpetua por versión mayor | Evitar cobro obligatorio por archivo | Coste de soporte excede margen validado. |
+| D07 | Marca provisional | Distintividad y homonimia pendientes | Examen registral indica conflicto. |
+
+Decisiones ejecutivas vigentes: repositorio independiente, rama selloSAS, sin despliegue ni diseño en fase 0.0. Mantener estrategia privada y secretos fuera del repositorio público.
