@@ -83,3 +83,9 @@ pub fn publish(path: &Path, data: &[u8]) -> Result<()> {
     File::open(dir)?.sync_all()?;
     Ok(())
 }
+pub fn bounded(path: &Path, limit: u64) -> Result<Vec<u8>> {
+    let mut buf = Vec::new();
+    regular(path)?.take(limit + 1).read_to_end(&mut buf)?;
+    ensure!(buf.len() as u64 <= limit, "objeto demasiado grande");
+    Ok(buf)
+}

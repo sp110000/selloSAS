@@ -1,6 +1,9 @@
 use anyhow::{Result, bail};
 use sello::Algorithm;
 use serde_json::json;
+fn prompt() -> Result<String> {
+    Ok(rpassword::prompt_password("Frase de protección: ")?)
+}
 fn run() -> Result<u8> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let (code, value) = match args
@@ -9,6 +12,53 @@ fn run() -> Result<u8> {
         .collect::<Vec<_>>()
         .as_slice()
     {
+        ["boveda", a, store] => {
+            let one = zeroize::Zeroizing::new(prompt()?);
+            let two = zeroize::Zeroizing::new(prompt()?);
+            anyhow::ensure!(one == two, "frases diferentes");
+            (
+                0,
+                sello::vault::create(store.as_ref(), Algorithm::parse(a)?, (*one).clone())?,
+            )
+        }
+        [op @ ("sellar" | "autorizar"), a, store, fp, path, out] => {
+            let key = sello::vault::open(store.as_ref(), prompt()?)?;
+            (
+                0,
+                sello::sign_seed(
+                    Algorithm::parse(a)?,
+                    fp,
+                    path.as_ref(),
+                    out.as_ref(),
+                    &key,
+                    *op == "autorizar",
+                )?,
+            )
+        }
+        [
+            "validar",
+            a,
+            path,
+            ev,
+            pa,
+            authority,
+            scope,
+            rev,
+            registry,
+            signature,
+        ] => sello::policy::verify_with_policy(
+            Algorithm::parse(a)?,
+            path.as_ref(),
+            ev.as_ref(),
+            sello::policy::Trust {
+                authority,
+                algorithm: Algorithm::parse(pa)?,
+                scope,
+                revision: rev.parse()?,
+                registry: registry.as_ref(),
+                signature: signature.as_ref(),
+            },
+        )?,
         ["crear", a] => (0, sello::create(Algorithm::parse(a)?)?),
         ["retirar", fp] => {
             sello::forget(fp)?;
@@ -25,7 +75,7 @@ fn run() -> Result<u8> {
             rest.first().copied(),
         )?,
         _ => bail!(
-            "crear ALG | retirar HUELLA | firmar ALG HUELLA ARCHIVO EVIDENCIA | verificar ALG ARCHIVO EVIDENCIA [HUELLA]"
+            "boveda ALG BOVEDA | sellar/autorizar ALG BOVEDA HUELLA ARCHIVO EVIDENCIA | validar ALG ARCHIVO EVIDENCIA ALG_AUT HUELLA_AUT AMBITO REVISION DIRECTORIO FIRMA | crear ALG | retirar HUELLA | firmar ALG HUELLA ARCHIVO EVIDENCIA | verificar ALG ARCHIVO EVIDENCIA [HUELLA]"
         ),
     };
     println!("{value}");

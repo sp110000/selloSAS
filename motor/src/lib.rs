@@ -1,5 +1,7 @@
 //! SELLO 1.0 alpha · detached evidence, version 1.
 mod files;
+pub mod policy;
+pub mod vault;
 #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
 compile_error!("plataforma no integrada");
 #[cfg(all(feature = "session-only", not(target_os = "linux")))]
@@ -116,6 +118,7 @@ fn manifest(path: &Path) -> Result<Manifest> {
     })
 }
 const TYPE: &str = "sello+jws";
+const POLICY: &str = "sello-policy+jws";
 pub fn create(alg: Algorithm) -> Result<Value> {
     let mut seed = Zeroizing::new([0; 32]);
     openssl::rand::rand_priv_bytes(&mut seed[..])?;
@@ -131,13 +134,27 @@ pub fn forget(fp: &str) -> Result<()> {
     store::forget(fp)
 }
 pub fn sign(alg: Algorithm, fp: &str, path: &Path, dest: &Path) -> Result<Value> {
-    let m = manifest(path)?;
-    let key = alg.key(&*store::load(fp)?)?;
+    sign_seed(alg, fp, path, dest, &store::load(fp)?, false)
+}
+pub fn sign_seed(
+    alg: Algorithm,
+    fp: &str,
+    path: &Path,
+    dest: &Path,
+    seed: &Zeroizing<[u8; 32]>,
+    policy: bool,
+) -> Result<Value> {
+    let m = if policy {
+        policy::checked_manifest(path)?
+    } else {
+        manifest(path)?
+    };
+    let key = alg.key(seed)?;
     let jwk = Jwk::new(alg, &key.raw_public_key()?);
     ensure!(jwk.fingerprint()? == fp, "clave o algoritmo incorrectos");
     let header = Header {
         alg,
-        typ: TYPE.into(),
+        typ: if policy { POLICY } else { TYPE }.into(),
         jwk,
     };
     let input = format!(
@@ -147,7 +164,7 @@ pub fn sign(alg: Algorithm, fp: &str, path: &Path, dest: &Path) -> Result<Value>
     );
     let sig = Signer::new_without_digest(&key)?.sign_oneshot_to_vec(input.as_bytes())?;
     let jws = format!("{input}.{}", B64.encode(&sig));
-    let (h, parsed, valid) = inspect(alg, &jws)?;
+    let (h, parsed, valid) = inspect(alg, &jws, policy)?;
     ensure!(
         valid && m == parsed && h.jwk.fingerprint()? == fp,
         "falló autoverificación"
@@ -157,7 +174,7 @@ pub fn sign(alg: Algorithm, fp: &str, path: &Path, dest: &Path) -> Result<Value>
         json!({"alg":alg,"huella":fp,"bytes":m.bytes,"firma_bytes":sig.len(),"evidencia_bytes":jws.len(),"sha256":m.sha256}),
     )
 }
-fn inspect(expected: Algorithm, jws: &str) -> Result<(Header, Manifest, bool)> {
+fn inspect(expected: Algorithm, jws: &str, policy: bool) -> Result<(Header, Manifest, bool)> {
     let (input, sig) = jws
         .rsplit_once('.')
         .ok_or_else(|| anyhow::anyhow!("falta firma"))?;
@@ -167,7 +184,7 @@ fn inspect(expected: Algorithm, jws: &str) -> Result<(Header, Manifest, bool)> {
     let hb = B64.decode(h)?;
     let header: Header = serde_json::from_slice(&hb)?;
     ensure!(
-        header.alg == expected && header.typ == TYPE,
+        header.alg == expected && header.typ == if policy { POLICY } else { TYPE },
         "perfil fuera de política"
     );
     // v1 accepts only the exact wire encoding, including JWK fields (no null).
@@ -184,7 +201,12 @@ fn inspect(expected: Algorithm, jws: &str) -> Result<(Header, Manifest, bool)> {
     let m: Manifest = serde_json::from_slice(&pb)?;
     ensure!(
         m.v == 1
-            && m.purpose == "sello.document"
+            && m.purpose
+                == if policy {
+                    "sello.policy"
+                } else {
+                    "sello.document"
+                }
             && m.bytes.parse::<u64>()?.to_string() == m.bytes
             && B64.decode(&m.sha256)?.len() == 32
             && serde_json::to_vec(&m)? == pb,
@@ -198,7 +220,7 @@ pub fn verify(
     evidence: &Path,
     pin: Option<&str>,
 ) -> Result<(u8, Value)> {
-    let (h, m, valid) = inspect(expected, &files::evidence(evidence)?)?;
+    let (h, m, valid) = inspect(expected, &files::evidence(evidence)?, false)?;
     let fp = h.jwk.fingerprint()?;
     let known = pin == Some(&fp);
     let (code, integrity) = if !valid {
