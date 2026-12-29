@@ -1,3 +1,5 @@
+import {downloadQR} from './qr.js'
+import {reportPDF} from './report.js'
 // PDF work is isolated in a short-lived worker. No file or password is persisted.
 export function pdfUI({$,btn,box,help,esc,title,tag,line,save,dialog}){
  let output,report,filename,worker,timeout,active=false
@@ -40,7 +42,9 @@ export function pdfUI({$,btn,box,help,esc,title,tag,line,save,dialog}){
   const {records,covered,root}=info
   const status=!records.length?'Sin firmas compatibles':!covered?'Cambios posteriores sin cubrir':out?'PDF firmado y comprobado':'Integridad de la última revisión comprobada'
   $('#pdfOutput').innerHTML=box(line('<h2>Resultado</h2>',tag(status,covered?'ok':'warn'))+
-   '<div class="actions left">'+(out?btn('pdfSave','Descargar PDF firmado',12,'btn'):'')+btn('pdfReport','Informe JSON',12)+'</div>'+
+   '<div class="actions left">'+(out?btn('pdfSave','Descargar PDF firmado',12,'btn'):'')+btn('pdfPrint','Informe PDF',12)+btn('pdfReport','Informe JSON',12)+(covered?btn('pdfQR','Guardar QR'):'')+'</div>'+
+   '<p>SHA-256 del PDF</p><code>'+esc(info.digest)+'</code>'+(info.qr?help('QR de referencia coincidente. La firma se ha comprobado por separado.'):'')+
+   (covered?help('El QR identifica esta copia exacta. Compártelo junto al PDF firmado.'):'')+
    (root?'<p>Huella SHA-256 de la raíz indicada</p><code>'+esc(root)+'</code>':'')+
    help('Los nombres proceden de certificados. Una firma válida no acredita por sí sola la identidad legal. Las firmas previas cubren sus respectivas revisiones.'))+
    records.map((r,i)=>box(line('<h3>Firma '+(i+1)+' · '+esc(r.subject)+'</h3>',tag('Firma válida'))+
@@ -49,11 +53,24 @@ export function pdfUI({$,btn,box,help,esc,title,tag,line,save,dialog}){
     '<details><summary>Datos del certificado</summary><p>'+esc(r.start)+' — '+esc(r.end)+'</p>SHA-256<code>'+esc(r.fp)+'</code></details>')).join('')
   $('#pdfOutput').scrollIntoView({block:'start'})
  }
- function action(id){
+ async function action(id,expected){
   if(id==='pdfStop')return finish('Operación cancelada.')
   if(active)return
+  if(id==='pdfQR')return downloadQR('PDF:'+report.digest,save)
+  if(id==='pdfPrint'){
+   const items=report.records.map((r,i)=>({profile:'PDF · '+r.algorithm,lines:[
+    'Firma válida en su revisión · '+r.coverage+' bytes',
+    report.covered?(i===report.records.length-1?'Cubre la última revisión':'Existen revisiones posteriores'):'Hay cambios sin cubrir',
+    'Titular declarado · '+r.subject,'Emisor · '+r.issuer,r.trust,r.validity,
+    'SHA-256 del certificado',r.fp,'SHA-256 del PDF completo',report.digest,
+    ...(report.root?['SHA-256 de la raíz indicada',report.root]:[]),
+    ...(report.qr?['Referencia QR coincidente']:[])
+   ]}))
+   if(!items.length)items.push({profile:'PDF',lines:['Sin firmas compatibles','SHA-256 del PDF',report.digest]})
+   return reportPDF(workerURL,items,save)
+  }
   if(id==='pdfSave')return save(filename,output,'application/pdf')
-  if(id==='pdfReport')return save('SELLO-PAdES.json',JSON.stringify({version:'1.2.0',...report},null,2),'application/json')
+  if(id==='pdfReport')return save('SELLO-PAdES.json',JSON.stringify({version:'1.3.0',...report},null,2),'application/json')
   if(id==='pdfClear'){clear();for(const x of document.querySelectorAll('.content input')){x.value='';x.checked=false}return}
   if(id!=='pdfRun')return
   const mode=$('#pdfMode').value,file=$('#pdfFile').files[0],ca=$('#ca').files[0]
@@ -67,9 +84,15 @@ export function pdfUI({$,btn,box,help,esc,title,tag,line,save,dialog}){
   dialog.showModal()
   timeout=setTimeout(()=>finish('Se agotó el tiempo de procesamiento. El original no cambió.'),120000)
   worker.onerror=()=>finish('No se pudo procesar el PDF en este navegador.')
-  worker.onmessage=({data})=>{finish(data.error);if(!data.error)display(data)}
+  worker.onmessage=({data})=>{
+   if(!data.error&&expected){
+    if(data.digest!==expected)return finish('El QR no corresponde a esta copia del PDF. No se confirmó la referencia.')
+    data.qr=true
+   }
+   finish(data.error);if(!data.error)display(data)
+  }
   $('#pdfPass').value='';$('#pfx').value=''
   worker.postMessage({mode,file,ca,...(mode==='sign'?{pfx,password,visible}:{})})
  }
- return {view,change,action,clear,get active(){return active}}
+ return {view,change,action,clear,workerURL,get active(){return active}}
 }

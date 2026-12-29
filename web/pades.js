@@ -102,7 +102,7 @@ export async function processPdf({file,pfx,password,ca,mode,visible}){
  const pdf=await load(source)
  const prior=await inspect(pdf,source,root)
  const covered=prior.at(-1)?.coverage===source.length
- if(mode==='verify')return {...meta,records:prior,covered}
+ if(mode==='verify')return {...meta,records:prior,covered,digest:hex(await hash(source)).toLowerCase()}
  requirePdf(mode==='sign'&&pfx&&password,'Selecciona un PKCS#12 protegido y escribe su contraseña.')
  requirePdf(!prior.length||covered,'Hay cambios después de la última firma. Revisa el original.')
  requirePdf(!pdf.canSaveIncrementally()&&!pdf.getCatalog().has('Perms'),'El documento no admite una nueva firma de aprobación.')
@@ -136,10 +136,43 @@ export async function processPdf({file,pfx,password,ca,mode,visible}){
  const records=await inspect(await load(out),out,root)
  requirePdf(records.length===prior.length+1&&records.at(-1).fp===details.fp&&records.at(-1).coverage===out.length&&prior.every((v,i)=>v.fp===records[i].fp&&v.coverage===records[i].coverage),'Fallo de comprobación posterior a la firma.')
  requirePdf(!root||records.at(-1).trust==='Cadena hasta la raíz indicada','El certificado no encadena a la raíz seleccionada.')
- return {...meta,records,covered:true,out}
+ return {...meta,records,covered:true,out,digest:hex(await hash(out)).toLowerCase()}
 }
+async function generateReport(items){
+ const doc=PDF.create(),date=new Date().toISOString()
+ let page,y
+ function sheet(){
+  page=doc.addPage({size:'a4'})
+  y=778
+  text('SELLO    /    VERIFICA',16)
+  text('Informe local de verificación',21)
+  text('Generado según el reloj del dispositivo (UTC)   '+date,10)
+  text('Informe sin firma. Repita la verificación con los archivos originales.',10)
+  y-=12
+ }
+ function text(value,size=11){
+  for(const part of String(value).replace(/[^ -~À-ÿ]/g,'?').match(/.{1,72}/g)||[]){
+   if(y<58)sheet()
+   page.drawText(part,{x:48,y,size,font:StandardFonts.Helvetica,color:rgb(.08,.19,.31)})
+   y-=size+7
+  }
+ }
+ sheet()
+ items.forEach((item,i)=>{
+  if(y<335)sheet()
+  text('Registro '+(i+1)+'    /    '+item.profile,14)
+  for(const line of item.lines)text(line)
+  y-=14
+ })
+ text('Identidad legal y fecha de emisión sin acreditar.',10)
+ text('Revocación desconocida. Sin sello temporal acreditado.',10)
+ text('La integridad de los bytes no demuestra la veracidad del contenido.',10)
+ return doc.save()
+}
+
 if(typeof self!=='undefined')self.onmessage=async({data})=>{
  try{
+  if(data.mode==='report'){const report=await generateReport(data.items);self.postMessage({report});return}
   const result=await processPdf(data)
   self.postMessage(result,result.out?[result.out.buffer]:[])
  }catch(e){self.postMessage({error:e instanceof PdfError?e.message.slice(0,180):'No se pudo procesar el PDF o certificado. Comprueba el formato.'})}

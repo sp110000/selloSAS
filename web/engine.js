@@ -96,7 +96,7 @@ async function job({op,file,ev,vault,password,alg,pin,cached}) {
  if(!valid)return {fp,alg,status:'Firma inválida',level:'bad',integrity:'Indeterminada',valid}
  const m=await digest(file),same=p===wire(m)
  const known=fp===pin
- return {fp,alg,valid,hash:m.sha256,integrity:same?'Coincide':'Diferente',known,
+ return {fp,alg,valid,bytesMatch:same,hash:m.sha256,integrity:same?'Coincide':'Diferente',known,
  status:!same?'Archivo diferente':known?'Coincide con la clave indicada':pin?'Huella distinta de la indicada':'Coincide · clave desconocida',
  level:!same||(pin&&!known)?'bad':known?'ok':'warn'}
 }
