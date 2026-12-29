@@ -1,0 +1,49 @@
+name: SELLO native
+on:
+  push:
+    branches: [selloSAS]
+    paths: ["motor/**", ".github/workflows/native.yml"]
+permissions:
+  contents: read
+jobs:
+  interop:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: motor
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare tools
+        run: |
+          rustup update stable --no-self-update
+          npm ci --prefix tests --ignore-scripts --no-audit --no-fund
+          cargo +stable build --locked --features bundled
+          cargo +stable test --locked --offline --features bundled
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y gnome-keyring dbus-x11
+          dbus-run-session -- bash -ec 'head -c 32 /dev/urandom | base64 | gnome-keyring-daemon --unlock --components=secrets; python3 tests/accept.py target/debug/sello'
+      - if: runner.os == 'macOS'
+        run: |
+          set -eu
+          kc="$RUNNER_TEMP/ci.keychain-db"
+          pass=$(openssl rand -hex 32)
+          security create-keychain -p "$pass" "$kc"
+          security unlock-keychain -p "$pass" "$kc"
+          security default-keychain -s "$kc"
+          security list-keychains -d user -s "$kc"
+          python3 tests/accept.py target/debug/sello
+      - if: runner.os == 'Windows'
+        run: python tests/accept.py target/debug/sello.exe

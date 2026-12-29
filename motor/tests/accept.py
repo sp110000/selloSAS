@@ -73,7 +73,7 @@ def suite(folder,alg,other):
                 for src,pin_id in [(independent,pin),(ev,fp)]:
                     assert run('verificar',alg,f,src,pin_id)['firma_valida']
         link=p/'link'
-        link.symlink_to(f)
+        if os.name!='nt': link.symlink_to(f)
         run('firmar',alg,fp,link,p/'new',code=1)
         run('firmar',alg,fp,f,f,code=1)
     finally:

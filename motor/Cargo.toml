@@ -16,6 +16,7 @@ zeroize = "1"
 
 [features]
 session-only = []
+bundled = ["openssl/vendored"]
 
 [target.'cfg(target_os = "linux")'.dependencies]
 keyring = { version = "=3.6.3", features = ["sync-secret-service", "crypto-openssl"] }
