@@ -25,7 +25,7 @@ jobs:
           echo "Destino $(jq -r '[.build_type,.source.branch,.source.path,.https_enforced]|join(" ")' "$RUNNER_TEMP/site.json")" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
         with:
-          ref: d1a45a431c81dc7041ade8583901353a7121159c # selloSAS
+          ref: 5ef0f3c3d2ff1f5ab317f6618d071b3605f51435 # selloSAS
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -37,6 +37,13 @@ jobs:
           npm run build
           sha256sum -c release.sha256
           cp dist/index.html dist/SELLO.html
+      - name: Prueba PDF sin red con certificados desechables
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install playwright==1.56.0 pyHanko==0.38.2
+          export CHROMIUM="$(command -v google-chrome)"
+          python web/test_pdf.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
@@ -61,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d1a45a431c81dc7041ade8583901353a7121159c # selloSAS
+          ref: 5ef0f3c3d2ff1f5ab317f6618d071b3605f51435 # selloSAS
           persist-credentials: false
       - run: |
           python -m pip install playwright==1.56.0
@@ -71,3 +78,10 @@ jobs:
             sleep 15
           done
           exit 1
+      - name: Verificar PAdES desde el dominio tras desconectar Chrome
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install playwright==1.56.0 pyHanko==0.38.2
+          export CHROMIUM="$(command -v google-chrome)"
+          SELLO_LIVE=1 python web/test_pdf.py
