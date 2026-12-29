@@ -30,3 +30,7 @@ Aplicar [claves](KEY_MANAGEMENT.md), [confianza aislada](OFFLINE_TRUST.md), [pol
 ## D003
 
 Exigir [privacidad](PRIVACY.md), aislamiento de parsers y modelos, mínimos privilegios, SBOM y CBOM por entrega. Operación compartida opcional sujeta a GOV y auditoría externa antes de uso crítico.
+
+## Alfa de laboratorio
+
+No hay aprobación de uso crítico. Claves de sesión accesibles a otros procesos con permisos del llavero. La verificación sin pin devuelve 2. Eliminar la clave privada no retira anclajes externos. [Detalles](motor/README.md).

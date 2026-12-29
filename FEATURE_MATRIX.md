@@ -1,6 +1,6 @@
 # Funcionalidades · 0.1.1
 
-En 0.1.0 había ocho pantallas. Esta revisión mantiene las operaciones básicas y añade Visor, Archivo, Gobierno, API y el índice de herramientas. Certificados se integra en Identidad. Son trece vistas de diseño. Ninguno de los nueve componentes tiene motor operativo.
+En 0.1.0 había ocho pantallas. Esta revisión mantiene las operaciones básicas y añade Visor, Archivo, Gobierno, API y el índice de herramientas. Certificados se integra en Identidad. Son trece vistas de diseño. Esta tabla conserva el corte visual anterior. Desde 1.0.0-alpha.1 hay motor parcial en Firma y Verifica e integración parcial de Identidad. Ver [estado](CURRENT_STATUS.md).
 
 | Componente | Fase de entrega prevista | Prototipo parcial | Pendiente |
 |---|---|---|---|

@@ -32,3 +32,7 @@ Propuesta de primer objetivo comercial Windows por validar en entrevistas. El Ma
 5. 2.0 Gobierno, API, automatización, integración, auditorías y preparación de certificaciones.
 
 Orden de validación Windows, macOS, Linux, verificador web, Android, iOS. Mantener las puertas anteriores, sin prometer plazos para el alcance ampliado.
+
+## Avance 1.0
+
+0.1 aprobada. 1.0 abierta. No cerrar antes de revisar ensayos de persistencia, validación en destinos y pendientes de confianza. [Estado](CURRENT_STATUS.md).

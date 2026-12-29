@@ -33,3 +33,7 @@ En Mac Intel Core i5, RAM 16 GB, HDD 500 GB, registrar SO, versiones, bytes de e
 ## 0.1.1
 
 Con Python, Playwright y Chromium 133 disponibles, ejecutar desde la raíz `CHROMIUM=/ruta/al/chromium python tests/diseno.py`. No requiere servidor. Revisar [resultados](BENCHMARKS.md) y [puertas](ACCEPTANCE_CRITERIA.md).
+
+## 1.0.0-alpha.1
+
+[Instrucciones de reproducción](motor/README.md) y [resultados con limitaciones](BENCHMARKS.md). La evidencia de 0.1 se refiere únicamente al diseño.

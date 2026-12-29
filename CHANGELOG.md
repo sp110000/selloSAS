@@ -11,3 +11,7 @@ Fase 0.0 aprobada. Diseño local con Santander y seguridad criptográfica en amb
 ## 0.1.1 · 2026-12-28
 
 Directriz 003. Trece vistas, PNG original ampliable, pruebas UI, comparación Cyte, matriz de requisitos y plan de instalación offline.
+
+## 1.0.0-alpha.1 · 2026-12-28
+
+Fase 0.1 aprobada. Rust, CLI, claves del SO, dos perfiles de firma externa, lectura incremental, verificación offline, vectores y ensayos cruzados. Sin integración UI, despliegue ni certificado.

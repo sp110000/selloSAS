@@ -1,6 +1,6 @@
-# SELLO · 0.1.1
+# SELLO · 1.0.0-alpha.1
 
-**La confianza deja huella.** Marca provisional colombiana. Fase 0.0 aprobada y fase 0.1 en revisión. Sin motor operativo.
+**La confianza deja huella.** Marca provisional colombiana. Fases 0.0 y 0.1 aprobadas. Fase 1.0 en curso. [Motor Rust y guía de ejecución](motor/README.md) · [Resultados](BENCHMARKS.md). El prototipo de diseño permanece separado.
 
 **Recomendación** — validar un piloto de intercambio de expedientes entre dos equipos aislados. El emisor conserva los originales. El receptor recibe archivos y evidencias separadas, y coteja la clave por un canal independiente. Un resultado favorable se limita a los bytes y a la política de confianza indicada.
 

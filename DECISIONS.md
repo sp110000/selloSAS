@@ -19,3 +19,7 @@ Conservar D01–D07. Ampliar D02 desde la primera versión con agilidad, perfile
 ## D09 · DIRECTRIZ PRESIDENCIAL 003 · 28-12-2026
 
 Conservar 0.0 y D08. Incorporar ocho módulos y API, distribución aislada, conservación independiente, análisis local y evidencia comparativa por producto. Conservar emblema frontal original. Sin declarar superioridad ni pasar de fase sin aprobación.
+
+## D10 · Fase 1.0 autorizada
+
+0.1 aprobada. JWS v1 estricto provisional. El llamante fija el algoritmo y la huella externa. Clave desconocida no devuelve éxito. Backend persistente por SO sujeto a pruebas. Modo de sesión temporal solo por compilación explícita Linux. Ningún cambio de perfil automático.

@@ -40,3 +40,7 @@ El contrato Ed25519 anterior constituye el perfil convencional inicial. Separar 
 Una biblioteca de dominio compartida expone casos de uso a Flutter, SDK y CLI. Sin servicio en el flujo individual. Núcleo común para identidad, permisos, documentos, evidencias, política, proveedores, diario, configuración, internacionalización y actualización. Firma produce evidencias, Verifica las evalúa, Identidad administra confianza. Visor y Forense consumen copias aisladas de solo lectura. Custodia controla acceso y versiones. Archivo conserva pruebas históricas. Gobierno coordina roles. API adaptará estos mismos casos a procesos autorizados, sin duplicar reglas. Ver [matriz](FEATURE_MATRIX.md).
 
 Toda extensión se firma como binario, incluidos CSV y DICOM. Exponer capacidades independientes de lectura, análisis y modificación. Comparar cada revisión antes de añadir firmas PDF y advertir incompatibilidades. Un servicio de red opcional exige autenticación, ámbito, autorización por operación y registro mínimo. Para automatizar carpetas usar permisos mínimos, deduplicación y exclusión del directorio de salidas.
+
+## Implementación alfa
+
+[Motor](motor/README.md) separa biblioteca, CLI, entrada y salida, proveedor OpenSSL y almacenamiento por SO. La verificación no abre el almacén de secretos. La huella confirmada acredita solo coincidencia con la referencia externa indicada. Sin catálogo de políticas ni integración Flutter en esta fase.

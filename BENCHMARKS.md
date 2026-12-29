@@ -7,3 +7,13 @@
 | Motor y plataformas | [Protocolo](PERFORMANCE.md) | Sin ejecutar | Ninguna cifra de rendimiento certificada. |
 
 Reproducir el antecedente en 1.0 con entradas sintéticas, versiones fijadas y segundo proveedor distinto cuando sea posible. Registrar hashes, salida y limitaciones. No exigir tamaño CMS idéntico con certificados diferentes.
+
+## 1.0.0-alpha.1 · 28 de diciembre de 2026
+
+Linux Debian 13 x86-64, CPU virtualizada reportada Intel Xeon Platinum 8573C. Rust 1.101.0, OpenSSL 3.5.10, Node 24.24.0. Datos sintéticos. [Pasos y advertencias](motor/README.md).
+
+- Cargo test sin red y bloqueo de versiones: 3 pruebas pasaron. RFC 8032, 25 casos ACVP keyGen de ML-DSA-65 y dos evidencias públicas v1 con y sin huella. Clippy con advertencias denegadas pasó en ambas configuraciones.
+- 115 invocaciones de CLI completadas con los códigos esperados en session-only y filtro seccomp, incluidos rechazos. Archivos de 0 bytes, PDF de 346 bytes, PNG de un píxel y binario de 2.100.001 bytes. Conservación de original y fecha de modificación, cambio de un byte y de un píxel, firma inválida, clave desconocida, algoritmo incorrecto, evidencia malformada, enlace final, colisión de destino y retirada local.
+- PDF de 346 bytes: Ed25519 firma 64 bytes y JWS 388. ML-DSA-65 firma 3.309 bytes y JWS 8.135. jose 6.3.1 verificó ambos JWS y huellas. Noble curves 2.5.2 y post-quantum 0.8.1 verificaron y emitieron en sentido inverso con claves desechables. No se probó CMS ni PAdES.
+- Una pasada sobre archivo disperso de 10.737.418.240 bytes, ML-DSA-65, evidencia 8.145 bytes, firma 12,52 s y verificación 12,61 s. El máximo de procesos hijos observado fue 12.800 KiB, no es una medición aislada del motor en reposo. Sin lotes de 10.000, percentiles ni disco físico de referencia. No extrapolar al Mac.
+- El entorno denegó abrir el socket de D-Bus. Alta persistente sin bus rechazada. Verificación sin bus satisfactoria. Un primer ensayo con llaveros separados no recuperó las claves. La batería Linux usa explícitamente un llavero de sesión común temporal con caducidad. Sin prueba positiva de persistencia, instalador ni red física aislada.

@@ -5,3 +5,7 @@ Generar claves localmente con proveedor mantenido y fuente segura del sistema. S
 Preferir proveedores no exportables. Comprobar capacidades de Keychain, DPAPI de usuario, Secret Service o PKCS#11 para la operación exacta. Proteger un secreto cifrado en reposo no equivale a ejecutarlo dentro de hardware. Sin soporte ni política de almacenamiento aprobada, denegar creación y firma. Para compuestas gestionar el conjunto según estándar y retirar el conjunto si se compromete un componente.
 
 Importar certificados públicos con validación de estructura y uso, sin confiar automáticamente. PKCS#12 solo por canal local controlado, sin volcar secretos y con restricciones de importación del proveedor. Confirmar huella completa por canal independiente. Rotar antes del vencimiento, conservar verificadores públicos y registrar pérdida, exposición y retirada. Sin exportación privada en MVP. La recuperación de identidad autoriza una clave nueva.
+
+## Alfa 1.0
+
+Secret Service, Keychain y Credential Manager seleccionados por destino. Ensayo positivo solo del backend session-only Linux. Una retirada local no comunica revocación externa. Ver límites y semilla de prueba en [guía](motor/README.md).

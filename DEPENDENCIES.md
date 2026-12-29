@@ -13,3 +13,7 @@ No hay dependencias de motor instaladas. Para todas las candidatas, salvo rama d
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Asistencia de informes, MIT | Diferir, evitar en equipos sin memoria suficiente. Mantener informes deterministas sin modelo. |
 
 Ficha obligatoria por artefacto: nombre, función, versión y hash, licencia y autorización comercial, mantenedor y último parche, auditorías, destino y ABI, bytes comprimidos e instalados, RAM máxima y requisitos CPU, alternativa, motivo y responsable. Emitir SBOM y CBOM asociados a cada entrega.
+
+## 1.0.0-alpha.1
+
+Rust con [dependencias fijadas](motor/Cargo.lock), OpenSSL de sistema 3.5.10 vía openssl 0.10.83, keyring 3.6.3, serde, base64, tempfile, zeroize y libc. D-Bus compilado en Linux. [Node de prueba](motor/tests/package-lock.json) queda fuera del núcleo. No se han contratado servicios. Revisar licencias transitivas, parches, SBOM y CBOM antes de distribución.

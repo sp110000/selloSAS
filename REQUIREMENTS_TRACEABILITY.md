@@ -106,13 +106,13 @@ IDs por sección y orden de los elementos enumerados. La línea base conserva la
 | D003.6.7 | Pausar y reanudar. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.6.8 | Cancelar operaciones. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.6.9 | Recuperación ante interrupciones. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
-| D003.6.10 | Generación de huellas digitales. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
-| D003.6.11 | Firma convencional. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
-| D003.6.12 | Firma poscuántica. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
+| D003.6.10 | Generación de huellas digitales. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | [Motor parcial](motor/README.md) | CR | [Linux sesión](BENCHMARKS.md) | Pendiente |
+| D003.6.11 | Firma convencional. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | [Motor parcial](motor/README.md) | CR | [Linux sesión](BENCHMARKS.md) | Pendiente |
+| D003.6.12 | Firma poscuántica. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | [Motor parcial](motor/README.md) | CR | [Linux sesión](BENCHMARKS.md) | Pendiente |
 | D003.6.13 | Perfiles híbridos interoperables. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.6.14 | Firmas visibles. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.6.15 | Firmas invisibles. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
-| D003.6.16 | Firmas separadas. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
+| D003.6.16 | Firmas separadas. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | [Motor parcial](motor/README.md) | CR | [Linux sesión](BENCHMARKS.md) | Pendiente |
 | D003.6.17 | Firmas múltiples. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.6.18 | Flujos de aprobación. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.6.19 | Cofirma. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
@@ -128,17 +128,17 @@ IDs por sección y orden de los elementos enumerados. La línea base conserva la
 | D003.6.29 | Automatización mediante carpetas supervisadas. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.6.30 | Informes de procesamiento masivo. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.7.1 | Arrastrar y verificar. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
-| D003.7.2 | Verificación individual. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
+| D003.7.2 | Verificación individual. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | [Motor parcial](motor/README.md) | CR | [Linux sesión](BENCHMARKS.md) | Pendiente |
 | D003.7.3 | Verificación masiva. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.7.4 | Lectura de QR. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.7.5 | Verificación de documentos impresos. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
-| D003.7.6 | Verificación de firmas convencionales. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
-| D003.7.7 | Verificación de firmas poscuánticas. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
+| D003.7.6 | Verificación de firmas convencionales. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | [Motor parcial](motor/README.md) | CR | [Linux sesión](BENCHMARKS.md) | Pendiente |
+| D003.7.7 | Verificación de firmas poscuánticas. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | [Motor parcial](motor/README.md) | CR | [Linux sesión](BENCHMARKS.md) | Pendiente |
 | D003.7.8 | Verificación de perfiles híbridos. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.7.9 | Verificación de certificados. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.7.10 | Identificación del emisor. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.7.11 | Validación de cadenas de confianza. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
-| D003.7.12 | Verificación de integridad. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
+| D003.7.12 | Verificación de integridad. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | [Motor parcial](motor/README.md) | CR | [Linux sesión](BENCHMARKS.md) | Pendiente |
 | D003.7.13 | Evaluación de vigencia. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.7.14 | Consulta de revocación cuando esté disponible. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |
 | D003.7.15 | Identificación de cambios posteriores a una firma. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | CR | Sin ejecutar | Pendiente |

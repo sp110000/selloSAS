@@ -31,3 +31,7 @@ Fase 0.0 aprobada. Desde la primera versión diseñar para transición poscuánt
 ## Directriz presidencial 003
 
 Alcance ampliado por [requisito](REQUIREMENTS_TRACEABILITY.md). Se preservan los hitos y límites del MVP. La ampliación se distribuye por fases. Cualquier estado futuro requiere evidencia y aprobación.
+
+## Fase 1.0 abierta
+
+0.1 aprobada. Primer motor de laboratorio y pruebas según [estado](CURRENT_STATUS.md). La interfaz sigue en la versión de diseño aprobada.
