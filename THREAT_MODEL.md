@@ -19,3 +19,7 @@ Aceptar riesgo residual corresponde al propietario institucional. Bloquear distr
 ## Riesgos de transición
 
 Críticos: degradación de perfil, omisión de componente y sustitución de claves. Exigir política mínima local y validación íntegra del mecanismo reconocido. Altos: retroceso de listas, confusión de versiones, memoria agotada por entradas grandes, lectores históricos inseguros y confianza convencional residual. Limitar recursos, aislar lectores, controlar secuencias y exponer cobertura real. Comprobar con corpus defensivo antes de habilitar.
+
+## D003
+
+QR copiado o expediente incompleto requiere cotejo de campos y cobertura del manifiesto. Visor hostil y temporales expuestos requieren aislamiento y limpieza. Instrucciones de documentos y resultados de modelos no deciden confianza ni autorizan acciones. Exigir pruebas FOR, ARC y GOV.

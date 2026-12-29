@@ -14,3 +14,6 @@ Conservar el medallón de Francisco de Paula Santander entregado por dirección.
 Georgia y alternativas serif para títulos y marca. Inter o Arial local para controles, etiquetas y lectura. Acentos lineales que evocan el grabado. Navegación lateral de escritorio y selector en formato compacto. Estados con texto además del color. Sin recursos externos. Comprobar contraste, zoom, teclado, conservación de foco y lector de pantalla antes del producto.
 
 [Prototipo local](design/SELLO_0.1.html). Inicio lleva a Firma, Verificar y Forense. Custodia, Certificados, Historial y Ajustes completan las ocho vistas. En Verificar, seleccionar el perfil dentro de Seguridad criptográfica cambia únicamente los datos de muestra. El informe real mostrará el perfil leído, sin permitir modificarlo.
+## 0.1.1 · revisión vigente
+
+Se utiliza el PNG original de Santander frontal y paisajes colombianos incrustado completo. Se escala mediante CSS sin redibujar. Pulsar el emblema central para ampliarlo. Inicio conserva tres acciones. Herramientas agrupa las seis opciones avanzadas. Verificar separa ciudadano y profesional. Verde conforme, amarillo revisión, rojo rechazo y gris evidencia ausente, con texto independiente del color. Sin atribución estatal.

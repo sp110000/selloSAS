@@ -29,3 +29,7 @@ Leer arts. 29–30 con [Decreto Ley 019 de 2012, arts. 160–161](https://www1.f
 La búsqueda de la expresión exacta en fuentes indexadas resultó inconcluyente. Quedan abiertos el control de [homonimia en RUES](https://consultainteligente.rues.org.co/homonimia) sin tipo societario y el examen de antecedentes por titular, sonido, semejanza gráfica, vigencia y servicios en [SIPI](https://sipi.sic.gov.co/) y [CONSIG](https://consig.sic.gov.co/). Examinar SELLO, SELLOS, CELO, SELLO DIGITAL y compuestos en clases 9 y 42, ampliando según servicios. Conservar resultados y expedientes.
 
 El vínculo con el sellado documental amerita revisar distintividad y descriptividad bajo [Decisión Andina 486, art. 135 y manual andino](https://www.comunidadandina.org/wp-content/uploads/2023/08/MANUAL-DE-MARCAS-COMPLETO-.pdf#page=102) y signos anteriores, art. 136. Preparar alternativa distintiva antes de invertir. Razón social, marca y dominio son verificaciones independientes.
+
+## D003 · revisión de alcance
+
+Consultar [esquema ECD de ONAC](https://onac.org.co/informacion-por-esquemas-de-acreditacion/certificacion-digital-ecd/) y [Acuerdo AGN](https://normativa.archivogeneral.gov.co/acuerdo-no-001-del-2024/) junto con la matriz previa. Revalidar textos consolidados y cambios de régimen antes de cada piloto y licitación. Sin concepto de vigencia exhaustivo en esta revisión. Mantener SELLO como proveedor privado. Revisar derechos del emblema, riesgo de confusión estatal y licencias de código y modelos antes de comercializar.

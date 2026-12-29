@@ -19,3 +19,7 @@ Revisar erratas de NIST, perfil y versión antes de fijar dependencia y al actua
 Pendiente verificar auditorías independientes aplicables a cada versión, binarios Intel, Windows y Linux, uso de memoria, tamaños, tiempo y claves del sistema. Bloquear distribución sin evaluación de riesgo residual, mantenimiento activo, inventario de dependencias, revisión de seguridad e interoperabilidad reproducible. Cumplir un algoritmo FIPS no concede validación FIPS 140 de un módulo ni acreditación a SELLO.
 
 Objetivo de $0 COP por licencia de biblioteca, API obligatoria, servidor, cómputo externo e infraestructura mensual del núcleo. Operación en hardware convencional sin blockchain. Separar costos de certificados reconocidos, TSA, HSM, auditorías, certificaciones, infraestructura empresarial, soporte y mantenimiento. No se ha contratado nada.
+
+## D003 · revisión
+
+Reconsultados FIPS 203/204/205 y RFC 9881/9882/10073/10082. Registrar dependencias criptográficas, usos, parámetros, vigencia, proveedor, responsable y retiro siguiendo las [consideraciones NIST de agilidad](https://csrc.nist.gov/News/2025/considerations-for-achieving-crypto-agility). Sin cambio de perfil ni proveedor aprobado.

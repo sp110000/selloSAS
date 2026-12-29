@@ -27,3 +27,7 @@ Toda fase exige decisión expresa, documentación actualizada, pruebas ejecutada
 ## Directriz permanente · 28-12-2026
 
 Fase 0.0 aprobada. Desde la primera versión diseñar para transición poscuántica en equipos convencionales sin dependencia de servidores, blockchain o APIs comerciales. [Requisitos](POST_QUANTUM.md) y [perfiles](CRYPTOGRAPHIC_POLICY.md) obligatorios en planificación. Conservar aprobación fase por fase. El alcance documental individual del MVP se mantiene.
+
+## Directriz presidencial 003
+
+Alcance ampliado por [requisito](REQUIREMENTS_TRACEABILITY.md). Se preservan los hitos y límites del MVP. La ampliación se distribuye por fases. Cualquier estado futuro requiere evidencia y aprobación.

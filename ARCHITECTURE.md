@@ -34,3 +34,9 @@ PDF sobre copia incremental. Analizar revisiones y permisos de modificación por
 ## Extensión obligatoria
 
 El contrato Ed25519 anterior constituye el perfil convencional inicial. Separar motor, registro, formato, proveedor, confianza y política según [agilidad](CRYPTO_AGILITY.md). Aplicar la [matriz](INTEROPERABILITY.md) por versión. Preservar los bytes de documentos históricos. Ningún algoritmo global fijo ni combinación propia.
+
+## D003 · composición
+
+Una biblioteca de dominio compartida expone casos de uso a Flutter, SDK y CLI. Sin servicio en el flujo individual. Núcleo común para identidad, permisos, documentos, evidencias, política, proveedores, diario, configuración, internacionalización y actualización. Firma produce evidencias, Verifica las evalúa, Identidad administra confianza. Visor y Forense consumen copias aisladas de solo lectura. Custodia controla acceso y versiones. Archivo conserva pruebas históricas. Gobierno coordina roles. API adaptará estos mismos casos a procesos autorizados, sin duplicar reglas. Ver [matriz](FEATURE_MATRIX.md).
+
+Toda extensión se firma como binario, incluidos CSV y DICOM. Exponer capacidades independientes de lectura, análisis y modificación. Comparar cada revisión antes de añadir firmas PDF y advertir incompatibilidades. Un servicio de red opcional exige autenticación, ámbito, autorización por operación y registro mínimo. Para automatizar carpetas usar permisos mínimos, deduplicación y exclusión del directorio de salidas.

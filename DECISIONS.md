@@ -15,3 +15,7 @@ Decisiones ejecutivas vigentes: repositorio independiente, rama selloSAS, sin de
 ## D08 · Directriz permanente aprobada el 28-12-2026
 
 Conservar D01–D07. Ampliar D02 desde la primera versión con agilidad, perfiles Estándar, Híbrido y Poscuántico, estándares FIPS 203/204/205 por propósito, proveedores mantenidos, formatos reconocidos, conservación histórica y prohibición de degradación silenciosa. Sin algoritmos propios. La adopción de cada proveedor y formato requiere evidencia independiente. Fase 0.0 aprobada. Fase 0.1 en revisión.
+
+## D09 · DIRECTRIZ PRESIDENCIAL 003 · 28-12-2026
+
+Conservar 0.0 y D08. Incorporar ocho módulos y API, distribución aislada, conservación independiente, análisis local y evidencia comparativa por producto. Conservar emblema frontal original. Sin declarar superioridad ni pasar de fase sin aprobación.

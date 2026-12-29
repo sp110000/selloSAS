@@ -1,0 +1,7 @@
+# Forense y papel
+
+Preservar bytes e identificar cada entrada antes de decodificar. Comparar huellas y revisiones, alinear páginas, inventariar fuentes, formularios, capas, imágenes y adjuntos. Comparar texto nativo y OCR por separado. Normalizar perspectiva, orientación y escala sobre copias, conservar transformaciones y coordenadas originales. Vista paralela, superposición, deslizador, zoom sincronizado y mapa de diferencias compartirán coordenadas. Reportar falta de referencia o alineación insuficiente.
+
+Informe con ID, reloj local, versiones, hashes, métodos, zonas, capturas y limitaciones. Separar A firma y evidencia, B diferencia reproducible, C anomalía probabilística con incertidumbre, D juicio humano. Probar controles de recompresión y escáneres distintos. Un cambio no demuestra fraude.
+
+Impresos: 1 verificar únicamente campos firmados presentes o evidencia previamente distribuida, 2 contrastar por OCR y señalar calidad deficiente, 3 consultar opcionalmente vigencia y revocación al emisor con autorización. El [límite QR binario](https://www.qrcode.com/en/about/standards.html) de 2.953 bytes en condiciones máximas ya es inferior a los 3.309 bytes de firma ML-DSA-65 del antecedente. No colocar firma completa ahí ni recortarla. Usar referencia a paquete independiente y pedirlo si falta. Ensayar QR válido trasladado a una hoja diferente, baja resolución y campos alterados.

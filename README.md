@@ -1,4 +1,4 @@
-# SELLO · 0.1.0
+# SELLO · 0.1.1
 
 **La confianza deja huella.** Marca provisional colombiana. Fase 0.0 aprobada y fase 0.1 en revisión. Sin motor operativo.
 
@@ -16,6 +16,10 @@ Abrir los Markdown en GitHub sobre la rama selloSAS. Sin instalación, servicios
 
 ## Diseño y transición criptográfica
 
-Descargar [SELLO_0.1.html](design/SELLO_0.1.html) y abrir localmente. Ocho pantallas, dos temas y selector de perfiles en Verificar. Ejemplos de diseño sin operaciones criptográficas.
+Descargar [SELLO_0.1.1.html](design/SELLO_0.1.1.html). Abrir sin servidor. Trece vistas, dos temas y datos de ejemplo. Verificar → Profesional → Perfil de protección. Sin procesamiento real.
 
 [Estándares y proveedores](POST_QUANTUM.md) · [Motor](CRYPTO_AGILITY.md) · [Perfiles](CRYPTOGRAPHIC_POLICY.md) · [Claves](KEY_MANAGEMENT.md) · [Confianza offline](OFFLINE_TRUST.md) · [Conservación](LONG_TERM_VALIDATION.md) · [Interoperabilidad](INTEROPERABILITY.md)
+
+## Directriz 003
+
+[Alcance](FEATURE_MATRIX.md) · [Trazabilidad](REQUIREMENTS_TRACEABILITY.md) · [Comparación](COMPETITIVE_MATRIX.md) · [Cyte](CYTE_RESEARCH.md) · [Pruebas](BENCHMARKS.md) · [Modelo comercial](BUSINESS_MODEL.md)

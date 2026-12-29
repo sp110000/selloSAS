@@ -7,3 +7,7 @@ Inicialización documental. Investigación comercial y normativa, propuesta téc
 ## 0.1.0 · 2026-12-28
 
 Fase 0.0 aprobada. Diseño local con Santander y seguridad criptográfica en ambos temas. Directriz poscuántica, matriz de interoperabilidad y plan de ensayos. Sin implementación del motor ni despliegue.
+
+## 0.1.1 · 2026-12-28
+
+Directriz 003. Trece vistas, PNG original ampliable, pruebas UI, comparación Cyte, matriz de requisitos y plan de instalación offline.

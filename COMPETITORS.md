@@ -23,3 +23,7 @@ Para un graduado que necesita compartir un diploma mediante enlace, la billetera
 Para archivo central que ya conoce la clave de secretaría, el objetivo es validar miles de anexos sin revelar el expediente a una plataforma. Ahí se mediría la ventaja. Si el comprador solo pide un QR de consulta ciudadana, considerar integración con su registro de emisión antes de ofrecer sustitución.
 
 En cada revisión trimestral y antes de licitar, registrar fecha, país, edición, precio con impuestos, licencias, exportación, funcionamiento aislado y evidencia del ensayo. Validar la misma muestra con herramientas autorizadas. Diferenciar observación comercial, documentación y prueba propia.
+
+## D003
+
+Se añaden [Cyte y sus productos](CYTE_RESEARCH.md) y [matriz de evidencia](COMPETITIVE_MATRIX.md).

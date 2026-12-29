@@ -26,3 +26,7 @@ Sin secretos ni documentos reales en incidencias públicas. Antes de distribuir 
 ## Migración
 
 Aplicar [claves](KEY_MANAGEMENT.md), [confianza aislada](OFFLINE_TRUST.md), [política](CRYPTOGRAPHIC_POLICY.md) y [preservación](LONG_TERM_VALIDATION.md). La exigencia local de perfil es independiente del documento. Diferenciar resultados históricos y actuales. Sin evidencia suficiente, no declarar vigencia.
+
+## D003
+
+Exigir [privacidad](PRIVACY.md), aislamiento de parsers y modelos, mínimos privilegios, SBOM y CBOM por entrega. Operación compartida opcional sujeta a GOV y auditoría externa antes de uso crítico.

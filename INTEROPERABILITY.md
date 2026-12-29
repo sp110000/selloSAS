@@ -12,3 +12,7 @@
 | WASM y dispositivos | Capacidad por plataforma y proveedor | Verificar offline y medir recursos. Mostrar no evaluable si falta soporte. |
 
 Las referencias normativas acreditan especificación, no disponibilidad en aplicaciones ni reconocimiento legal. Ningún cruce de producto y versión fue probado en 0.1. Conservar el original. No rotular una evidencia complementaria como firma PDF embebida ni como perfil híbrido.
+
+## Expediente autónomo
+
+Evaluar ASiC-E según [ETSI EN 319 162-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31916201/) con firmas CAdES/CMS y manifiesto protegido que cubra originales y conjunto esperado. Conservar por versión certificados, emisor declarado, pruebas de revocación y tiempo, material histórico y evidencia poscuántica solo si el perfil lo admite. Nada de raíces confiables por estar dentro del contenedor. Rechazar duplicados, rutas ambiguas y referencias sin cobertura. Probar omisión, adjunto extra, exportación íntegra y verificación offline con otro lector. Mantener JWS separado como opción independiente y no etiquetar un ZIP cualquiera como ASiC.

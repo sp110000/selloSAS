@@ -29,3 +29,7 @@ Repetir abriendo el HTML, alternando el tema y recorriendo cada opción a ambos 
 Usar [vectores NIST ACVP](https://github.com/usnistgov/ACVP-Server/tree/master/gen-val/json-files) fijando revisión, parámetros y archivos de resultado. Ejecutar generación, firma, validación positiva y negativa de ML-DSA y SLH-DSA. Para ML-KEM ensayar encapsulación y desencapsulación cuando se incorpore intercambio. Contrastar con segunda implementación y ejemplos de los RFC, bloquear degradación y política expirada, probar claves ajenas, documento alterado, confianza retirada, perfil incompleto y lectura entre versiones. Ejecutar T01–T11 por perfil aplicable.
 
 En Mac Intel Core i5, RAM 16 GB, HDD 500 GB, registrar SO, versiones, bytes de entrada y evidencia, tiempo por fase, pico RSS, rendimiento por lote y fallos, con y sin conectividad, inspección de tráfico y evidencias sintéticas. Sin medidas reales todavía.
+
+## 0.1.1
+
+Con Python, Playwright y Chromium 133 disponibles, ejecutar desde la raíz `CHROMIUM=/ruta/al/chromium python tests/diseno.py`. No requiere servidor. Revisar [resultados](BENCHMARKS.md) y [puertas](ACCEPTANCE_CRITERIA.md).

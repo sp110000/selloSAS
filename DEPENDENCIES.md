@@ -1,0 +1,15 @@
+# Evaluación preliminar · 0.1.1
+
+No hay dependencias de motor instaladas. Para todas las candidatas, salvo rama de evaluación indicada, versión exacta, estado de mantenimiento al congelar, auditoría, plataformas compatibles, tamaño del instalador, consumo y licencias transitivas siguen sin validar. No aprobar distribución con esos campos pendientes.
+
+| Componente | Uso y licencia preliminar | Decisión y alternativa |
+|---|---|---|
+| Flutter/Dart, Rust, SQLite | Interfaz, motor y diario. BSD, MIT/Apache y dominio público respectivamente | Objetivo escritorio x86-64 y ARM64. Comparar con Tauri. Sin servidor de base de datos. |
+| OpenSSL 3.5 LTS | EVP nativo, Apache 2.0 | Candidato parcheado, comprobar empaquetado por SO. liboqs solo laboratorio. WASM requiere proveedor compatible aparte. |
+| [PDFBox](https://pdfbox.apache.org/) y DSS | PDF Java y validación avanzada, Apache 2.0 y LGPL 2.1 | Proceso opcional aislado. Medir JVM, licencias y actualizaciones frente a PDFium y pyHanko antes de distribuir. |
+| OpenCV y Tesseract | Alineación y OCR CPU, Apache 2.0 en ramas actuales | Primera opción en 1.4 con idioma local. Separar procesamiento del firmante. |
+| [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | OCR alternativo, Apache 2.0 | Evaluar mejora por documento frente a tamaño y latencia del runtime. |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Inferencia local, MIT | Opcional CPU. Comprobar operadores, memoria y licencia de cada modelo. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Asistencia de informes, MIT | Diferir, evitar en equipos sin memoria suficiente. Mantener informes deterministas sin modelo. |
+
+Ficha obligatoria por artefacto: nombre, función, versión y hash, licencia y autorización comercial, mantenedor y último parche, auditorías, destino y ABI, bytes comprimidos e instalados, RAM máxima y requisitos CPU, alternativa, motivo y responsable. Emitir SBOM y CBOM asociados a cada entrega.
