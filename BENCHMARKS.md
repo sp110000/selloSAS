@@ -22,3 +22,14 @@ Linux Debian 13 x86-64, CPU virtualizada reportada Intel Xeon Platinum 8573C. Ru
 ## Beta · 28-12-2026
 
 Persistencia positiva con bóveda age en Linux, sin probar aún el servicio de secretos del escritorio. OpenSSL aprobó 15 verificaciones ACVP ML-DSA-65 externas puras. Noble en Node aprobó 30 casos de generación y 15 de verificación de la misma modalidad en web/acvp.mjs. Ensayo SLH-DSA-SHA2-128s de 7856 bytes con dos proveedores, sin habilitarlo en la interfaz. Estas comprobaciones no constituyen certificación. La cancelación web se probó con un archivo lógico de 256 MiB. SHA-256 de dist/index.html de esta entrega d500ed4f232f43564b57a1b65ecb6de3d5c425998f096520382ef25efbf06a93.
+
+## 1.1.1 · Lotes sintéticos en Chromium y Linux x86-64
+
+Ejecutar python web/batch.py con Playwright y CHROMIUM apuntando al navegador. Una pasada por perfil con 10.000 archivos pequeños distintos creados en memoria, sin red en el contexto del navegador. Cronómetro desde pulsar Firmar hasta ver el botón de descarga. Incluye desbloqueo, lectura, firma y autocomprobación. Excluye generación y descarga del ZIP.
+
+| Perfil | Archivos | Tiempo de lote | ZIP en bytes |
+|---|---:|---:|---:|
+| Ed25519 | 10.000 | 85,78 s | 5.116.802 |
+| ML-DSA-65 | 10.000 | 160,15 s | 82.586.802 |
+
+Ambos informes contienen 10.000 registros firmados, cada uno con la huella de clave esperada y un resumen de archivo distinto. Los ZIP pasaron CRC e inventario completo. No se hizo verificación independiente individual de estas 20.000 evidencias. No equivale a un ensayo con expedientes reales, disco físico, carga multiusuario, percentiles o rendimiento garantizado. El ZIP se construye en memoria.
