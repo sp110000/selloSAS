@@ -20,7 +20,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  ctx.set_offline(True)
  p.on('request',lambda r:failures.append(r.url) if r.url.startswith('http') else None)
  for alg,fp in json.loads((vectors/'huellas.json').read_text()).items():
-  p.locator('[data-action=page2]').click()
+  p.locator('[data-action=page2]').first.click()
   p.select_option('#profile',alg)
   if p.locator('[data-action=clear]').count():p.locator('[data-action=clear]').click()
   p.fill('#pin',fp)
