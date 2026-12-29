@@ -1,0 +1,14 @@
+# Matriz de interoperabilidad · 28-12-2026
+
+| Objeto | Referencia | Límite pendiente |
+|---|---|---|
+| Binarios y JWS | Ed25519 en RFC 9864. ML-DSA en [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964) | El manifiesto de SELLO requiere lector de aplicación. Ensayar segunda biblioteca y preservar v1. |
+| X.509 | [RFC 9881](https://www.rfc-editor.org/rfc/rfc9881) y [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073) | Validar cada cadena, usos, políticas, emisión y disponibilidad de claves compuestas. |
+| CMS | [RFC 9882](https://www.rfc-editor.org/rfc/rfc9882) y [RFC 10082](https://www.rfc-editor.org/rfc/rfc10082) | Exigir dos implementaciones independientes y muestras de conformidad antes de habilitar. |
+| PDF y PAdES | Acrobat, DSS y pyHanko por versión | Soporte de CMS no garantiza aceptación PDF, interfaz de confianza o perfil PAdES. Conservar PDF intacto y emitir evidencia externa identificada si procede. |
+| CAdES | Perfil y política de atributos específicos | Comprobar creación, validación, sellos y ampliación LT por producto. |
+| XAdES | Firma XML y URI del mecanismo | No trasladar identificadores CMS a XML. Bloquear emisión sin perfil interoperable comprobado. |
+| ASiC | Contenedor y validación de su contenido | Ensayar estructura, cobertura de cada entrada y verificación con lector externo. |
+| WASM y dispositivos | Capacidad por plataforma y proveedor | Verificar offline y medir recursos. Mostrar no evaluable si falta soporte. |
+
+Las referencias normativas acreditan especificación, no disponibilidad en aplicaciones ni reconocimiento legal. Ningún cruce de producto y versión fue probado en 0.1. Conservar el original. No rotular una evidencia complementaria como firma PDF embebida ni como perfil híbrido.

@@ -1,3 +1,16 @@
-# Alcance reservado para 0.1
+# Sistema visual 0.1 · en revisión
 
-Sin diseño, logo, paleta ni prototipos aprobados. Tras autorización, proponer identidad independiente y prototipos de Inicio, Firma, Verificar, Forense, Custodia, Certificados, Historial y Ajustes, en claro y grafito. Priorizar arrastre, selección por teclado, contraste, lector de pantalla y estados comprensibles sin depender del color. Separar prototipos de capacidades operativas.
+Conservar el medallón de Francisco de Paula Santander entregado por dirección. Reproducción circular del mismo grabado, sin redibujo. Diámetros de 134 px en la zona principal y 51 px junto a la marca. La miniatura no debe usarse para leer la inscripción. El medallón identifica la marca y no acredita autoridad gubernamental.
+
+| Uso | Claro | Grafito |
+|---|---|---|
+| Fondo | #F6F7FA | #121519 |
+| Panel | #FFFFFF | #1B1F25 |
+| Texto | #16293F | #F2F4F8 |
+| Acción | #183D73 | #B7D2FF |
+| Confirmación | #116B54 | #83E2BD |
+| Revisión | #905410 | #FFCE80 |
+
+Georgia y alternativas serif para títulos y marca. Inter o Arial local para controles, etiquetas y lectura. Acentos lineales que evocan el grabado. Navegación lateral de escritorio y selector en formato compacto. Estados con texto además del color. Sin recursos externos. Comprobar contraste, zoom, teclado, conservación de foco y lector de pantalla antes del producto.
+
+[Prototipo local](design/SELLO_0.1.html). Inicio lleva a Firma, Verificar y Forense. Custodia, Certificados, Historial y Ajustes completan las ocho vistas. En Verificar, seleccionar el perfil dentro de Seguridad criptográfica cambia únicamente los datos de muestra. El informe real mostrará el perfil leído, sin permitir modificarlo.

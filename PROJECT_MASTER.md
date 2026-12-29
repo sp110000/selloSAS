@@ -23,3 +23,7 @@ PDF, imágenes, Office, XML, JSON, TXT, ZIP, DICOM, audio y video son secuencias
 Firma y Verifica local constituyen el MVP de las fases 1.0–1.1. Una firma PDF nativa requiere 1.2. Verifica web y QR dependen de 1.3. Forense, Custodia, Gobierno y API siguen separados. Sin confianza automática en identidad, prueba de autoría material, fecha cierta, vigencia de diploma, control físico del original ni promesa de inmutabilidad.
 
 Toda fase exige decisión expresa, documentación actualizada, pruebas ejecutadas y pendientes separadas, costos, riesgos y plan de reversión cuando aplique. Prohibido subir expedientes a terceros, incluir secretos, sustituir controles por simulaciones o publicar sin autorización.
+
+## Directriz permanente · 28-12-2026
+
+Fase 0.0 aprobada. Desde la primera versión diseñar para transición poscuántica en equipos convencionales sin dependencia de servidores, blockchain o APIs comerciales. [Requisitos](POST_QUANTUM.md) y [perfiles](CRYPTOGRAPHIC_POLICY.md) obligatorios en planificación. Conservar aprobación fase por fase. El alcance documental individual del MVP se mantiene.

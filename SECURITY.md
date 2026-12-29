@@ -22,3 +22,7 @@ Generación con biblioteca mantenida y aleatoriedad del SO. Usar [Keychain](http
 En PKI validar [ruta, extensiones y CRL](https://www.rfc-editor.org/rfc/pdfrfc/rfc5280.txt.pdf#page=4), uso y política. [OCSP](https://www.rfc-editor.org/pdfrfc/rfc6960.txt.pdf#page=7) solo con autorización y cliente separado. Paquetes sin conexión firmados, numerados, con fecha de emisión y caducidad, rechazo de retrocesos y procedimiento ante reloj incierto. Si faltan datos frescos, estado desconocido. [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161) requiere autoridad y validación independiente. Evaluar validez histórica por separado de situación actual.
 
 Sin secretos ni documentos reales en incidencias públicas. Antes de distribuir habilitar canal confidencial y proceso de respuesta, firmar entregas con clave distinta de las de usuario, fijar dependencias y generar SBOM por plataforma.
+
+## Migración
+
+Aplicar [claves](KEY_MANAGEMENT.md), [confianza aislada](OFFLINE_TRUST.md), [política](CRYPTOGRAPHIC_POLICY.md) y [preservación](LONG_TERM_VALIDATION.md). La exigencia local de perfil es independiente del documento. Diferenciar resultados históricos y actuales. Sin evidencia suficiente, no declarar vigencia.

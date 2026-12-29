@@ -18,3 +18,7 @@ Semanas efectivas de una persona técnica con experiencia a tiempo completo, con
 Desde la aprobación hasta MVP interno de un sistema: 12–18 semanas. Hasta 1.3: 24–39. Hasta 1.6: 47–80. Con 2.0: 63–110. Un segundo sistema de escritorio temprano puede añadir 3–6 semanas. Móviles y acreditación propia sin estimación.
 
 Propuesta de primer objetivo comercial Windows por validar en entrevistas. El Mac Intel es equipo de desarrollo previsto, sujeto a comprobar herramientas. No hay compatibilidad demostrada. El piloto interno no se distribuye públicamente.
+
+## Extensión transversal de 0.1
+
+0.0 aprobada. 0.1 incluye selector de ejemplos y consulta de seguridad. En 1.0 implementar contratos modulares, validar perfil estándar, ensayar ML-DSA y SLH-DSA con vectores y mantener bloqueados perfiles sin interoperabilidad. 1.1 exige gestión offline y coste medido de lotes. 1.2 contrasta CMS, X.509 y perfiles híbridos con lectores externos. 1.3 exige paridad de lector web o diagnóstico de soporte insuficiente. 1.4 preserva evidencias al comparar. 1.5 renueva evidencia, conserva originales y ensaya WORM. 1.6 revisa firma y política de distribución. 2.0 evalúa ML-KEM en protocolos de intercambio y compatibilidad HSM. Los plazos previos son referencias del alcance inicial. Reestimar con pruebas antes de comprometer fechas.

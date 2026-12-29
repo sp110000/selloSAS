@@ -1,5 +1,3 @@
-# Estado · 0.0.0 · 28-12-2026
+# 0.1.0 · 28-12-2026
 
-Entregable documental para decisión. Investigación pública, matriz competitiva, evaluación jurídica preliminar, arquitectura propuesta y plan de aceptación. Sin aplicación ni pruebas de producto. Sin contratación ni despliegue. No se han validado compras, marca, sistemas operativos, integración JOSE ni auditorías.
-
-Rama selloSAS. Dominio futuro sello.historiasclinicas.net. No crear DNS, CNAME, workflows ni publicar. Presupuesto de infraestructura consumido por el proyecto en esta fase: 0 COP. Estimaciones comerciales reservadas para dirección.
+Dirección aprobó 0.0. Continúa 0.1 con emblema de Santander, ocho pantallas y dos temas. Directriz poscuántica integrada a la planificación. Prototipo visual en revisión, sin firma, carga, almacenamiento ni verificación operativa. Sin cambios DNS, despliegue ni compras. Pendientes aprobación visual, marca, validación comercial, soporte real y pruebas independientes.

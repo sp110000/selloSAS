@@ -1,7 +1,6 @@
 # Continuidad
 
-1. Leer README, PROJECT_MASTER, decisiones, estado, cambios y última aprobación del fundador. Verificar rama selloSAS y conservar cambios ajenos.
-2. Si 0.0 sigue abierta, resolver observaciones sin iniciar 0.1. Separar las decisiones sobre piloto, primer SO, confianza y estrategia de nombre.
-3. Solo con aprobación de 0.0 iniciar identidad y prototipos para nueva aprobación. No programar la aplicación en 0.1. Antes de 1.0 decidir visibilidad de fuentes y política de licencias.
-4. Actualizar documentos y pruebas en cada entrega. Mantener presupuestos internos en documentos privados de dirección.
-5. Antes de un futuro despliegue avisar a Santiago para que cree personalmente sello.historiasclinicas.net. Esperar autorización de publicación y confirmación DNS. No desplegar al aprobar una fase.
+1. Mantener rama selloSAS y decisiones de 0.0 aprobadas. Leer README, CURRENT_STATUS y DECISIONS. Revisar prototipo y directriz poscuántica. Mantener el emblema de Santander.
+2. Resolver observaciones en 0.1 hasta aprobación expresa de Santiago. No iniciar 1.0 ni implementar criptografía antes de esa aprobación.
+3. Después de aprobación, resolver publicación del código comercial, fijar políticas y versiones, ensayar proveedor aislado y vectores, verificar compatibilidad del formato histórico y medir en equipo objetivo.
+4. Actualizar documentación, pruebas y limitaciones en cada entrega. Antes de desplegar avisar a Santiago para que cree personalmente sello.historiasclinicas.net y esperar autorización de publicación.

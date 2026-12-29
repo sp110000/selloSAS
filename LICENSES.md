@@ -16,3 +16,7 @@ Preselección documental. No se instaló ni auditó ningún binario. Confirmar e
 Para rasterizar evaluar [PDFium](https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE) con sus avisos transitivos y proceso aislado. Excluir dependencias AGPL de distribución cerrada hasta resolver obligaciones o licencia comercial. Separar procesos no exime por sí mismo de obligaciones.
 
 Cada entrega debe incluir versiones bloqueadas, origen, hashes de paquetes, inventario SPDX o CycloneDX, avisos, revisión de vulnerabilidades, responsable y fecha de actualización. Repositorio público no implica autorización general de reutilización. Pendiente decidir licencia propia del verificador, derechos de contribución y ubicación del código comercial antes de iniciar 1.0.
+
+## Evaluación poscuántica
+
+Véase [evaluación de proveedores](POST_QUANTUM.md). OpenSSL 3.5 LTS es candidato sujeto a evaluación, liboqs queda en laboratorio. No se han agregado dependencias de producto.

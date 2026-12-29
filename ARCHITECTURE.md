@@ -1,4 +1,4 @@
-# Arquitectura propuesta para aprobación
+# Arquitectura aprobada en 0.0 y ampliada en 0.1
 
 Flutter/Dart → FFI mínima versionada → motor Rust sin red → archivos elegidos y almacén del sistema. La UI recibe progreso y resultados tipados. Ninguna clave privada cruza a Dart. Sin servidor local obligatorio, activación remota ni recursos de terceros.
 
@@ -30,3 +30,7 @@ Instalador y política precargados, distribución de actualizaciones firmadas po
 ## Extensiones
 
 PDF sobre copia incremental. Analizar revisiones y permisos de modificación por firma con Acrobat y DSS. PAdES B-B primero, luego B-T, LT y LTA con tiempo y revocación. CAdES, XAdES y ASiC según demanda. Forense comparará bytes, páginas, texto y OCR con parámetros y versiones registrados. Custodia exige cifrado, recuperación, roles y retención WORM comprobada. API futura autenticada en infraestructura del cliente con autorización por operación.
+
+## Extensión obligatoria
+
+El contrato Ed25519 anterior constituye el perfil convencional inicial. Separar motor, registro, formato, proveedor, confianza y política según [agilidad](CRYPTO_AGILITY.md). Aplicar la [matriz](INTEROPERABILITY.md) por versión. Preservar los bytes de documentos históricos. Ningún algoritmo global fijo ni combinación propia.

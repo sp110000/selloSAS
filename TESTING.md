@@ -17,3 +17,15 @@ En 0.0 solo se verifican documentos. Las pruebas siguientes están diseñadas y 
 | T11 1.5 | Restaurar respaldo y simular pérdida de medio y denegación de borrado bajo retención | Recuperación medida y límites de custodia documentados. |
 
 Objetivos iniciales sin medir: memoria adicional del motor inferior a 128 MiB para un archivo de 10 GiB, cancelación percibida en dos segundos salvo E/S bloqueada, cero falsas aceptaciones críticas. Registrar rendimiento respecto de lectura secuencial del mismo disco. Priorizar Mac Intel i5 con 16 GB y HDD y PC de 8 GB. No extrapolar resultados entre sistemas.
+
+## Resultado 0.1 · diseño
+
+Se ejecutó el HTML local en Chromium 133 sin interfaz gráfica. Matriz de ocho pantallas por dos temas a 1360 y 390 px de ancho, 32 combinaciones sin desbordamiento horizontal de página ni errores JS detectados. Se recorrieron tres perfiles, tres accesos desde Inicio, cuatro filtros de historial y el aviso de operación de muestra. Sin solicitudes HTTP/HTTPS observadas desde la página en el recorrido. Esto no constituye auditoría de red, prueba en dispositivos físicos ni prueba criptográfica.
+
+Repetir abriendo el HTML, alternando el tema y recorriendo cada opción a ambos anchos. Confirmar el título activo y comparar ancho de documento con viewport. En Verificar alternar perfiles. En Historial esperar 5, 2, 2 y 1 registros. En Firma comprobar aviso de diseño.
+
+## Ensayos criptográficos pendientes de 1.0 en adelante
+
+Usar [vectores NIST ACVP](https://github.com/usnistgov/ACVP-Server/tree/master/gen-val/json-files) fijando revisión, parámetros y archivos de resultado. Ejecutar generación, firma, validación positiva y negativa de ML-DSA y SLH-DSA. Para ML-KEM ensayar encapsulación y desencapsulación cuando se incorpore intercambio. Contrastar con segunda implementación y ejemplos de los RFC, bloquear degradación y política expirada, probar claves ajenas, documento alterado, confianza retirada, perfil incompleto y lectura entre versiones. Ejecutar T01–T11 por perfil aplicable.
+
+En Mac Intel Core i5, RAM 16 GB, HDD 500 GB, registrar SO, versiones, bytes de entrada y evidencia, tiempo por fase, pico RSS, rendimiento por lote y fallos, con y sin conectividad, inspección de tráfico y evidencias sintéticas. Sin medidas reales todavía.

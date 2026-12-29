@@ -15,3 +15,7 @@ Activos principales: originales, claves, lista de confianza, manifiestos, inform
 | Error humano, alta | Resultados separados, texto comprensible | Confundir identidad con veracidad. Prueba de comprensión con receptores. |
 
 Aceptar riesgo residual corresponde al propietario institucional. Bloquear distribución ante falsa aceptación, pérdida del original, exposición de secreto o conexión inesperada.
+
+## Riesgos de transición
+
+Críticos: degradación de perfil, omisión de componente y sustitución de claves. Exigir política mínima local y validación íntegra del mecanismo reconocido. Altos: retroceso de listas, confusión de versiones, memoria agotada por entradas grandes, lectores históricos inseguros y confianza convencional residual. Limitar recursos, aislar lectores, controlar secuencias y exponer cobertura real. Comprobar con corpus defensivo antes de habilitar.

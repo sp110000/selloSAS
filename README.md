@@ -1,6 +1,6 @@
-# SELLO · 0.0.0
+# SELLO · 0.1.0
 
-**La confianza deja huella.** Marca provisional colombiana. Estudio del 28 de diciembre de 2026, sujeto a aprobación de dirección. Este repositorio aún no contiene una aplicación ejecutable.
+**La confianza deja huella.** Marca provisional colombiana. Fase 0.0 aprobada y fase 0.1 en revisión. Sin motor operativo.
 
 **Recomendación** — validar un piloto de intercambio de expedientes entre dos equipos aislados. El emisor conserva los originales. El receptor recibe archivos y evidencias separadas, y coteja la clave por un canal independiente. Un resultado favorable se limita a los bytes y a la política de confianza indicada.
 
@@ -13,3 +13,9 @@
 | ¿Qué sigue? | [Ruta](ROADMAP.md) · [Diseño pendiente](DESIGN_SYSTEM.md) · [Estado](CURRENT_STATUS.md) · [Continuidad](NEXT_SESSION.md) · [Cambios](CHANGELOG.md) |
 
 Abrir los Markdown en GitHub sobre la rama selloSAS. Sin instalación, servicios ni credenciales. Fuentes enlazadas en contexto. La investigación documental no equivale a pruebas de producto, dictamen jurídico o certificación.
+
+## Diseño y transición criptográfica
+
+Descargar [SELLO_0.1.html](design/SELLO_0.1.html) y abrir localmente. Ocho pantallas, dos temas y selector de perfiles en Verificar. Ejemplos de diseño sin operaciones criptográficas.
+
+[Estándares y proveedores](POST_QUANTUM.md) · [Motor](CRYPTO_AGILITY.md) · [Perfiles](CRYPTOGRAPHIC_POLICY.md) · [Claves](KEY_MANAGEMENT.md) · [Confianza offline](OFFLINE_TRUST.md) · [Conservación](LONG_TERM_VALIDATION.md) · [Interoperabilidad](INTEROPERABILITY.md)

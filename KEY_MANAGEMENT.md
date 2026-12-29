@@ -1,0 +1,7 @@
+# Claves y credenciales
+
+Generar claves localmente con proveedor mantenido y fuente segura del sistema. Separar persona, institución, propósito, perfil y versión. Registrar clave pública, identificador, titular declarado, autoridad, estado, fechas y motivo del cambio. Ningún secreto en registros, repositorio, interfaz o informe.
+
+Preferir proveedores no exportables. Comprobar capacidades de Keychain, DPAPI de usuario, Secret Service o PKCS#11 para la operación exacta. Proteger un secreto cifrado en reposo no equivale a ejecutarlo dentro de hardware. Sin soporte ni política de almacenamiento aprobada, denegar creación y firma. Para compuestas gestionar el conjunto según estándar y retirar el conjunto si se compromete un componente.
+
+Importar certificados públicos con validación de estructura y uso, sin confiar automáticamente. PKCS#12 solo por canal local controlado, sin volcar secretos y con restricciones de importación del proveedor. Confirmar huella completa por canal independiente. Rotar antes del vencimiento, conservar verificadores públicos y registrar pérdida, exposición y retirada. Sin exportación privada en MVP. La recuperación de identidad autoriza una clave nueva.
