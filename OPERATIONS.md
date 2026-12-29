@@ -1,4 +1,4 @@
-# SELLO · Manual de operación 1.4.0
+# SELLO · Manual de operación 1.5.0
 
 ## Superficie publicada
 
@@ -40,3 +40,7 @@ Desde 1.3.0 ejecutar también web/test_verifica.py con la misma versión de Play
 A partir de 1.4.0 ejecutar test_forensic.py antes y después de la publicación. El agente de pruebas necesita Node y las dependencias de web para fabricar el corpus. Conservar release.sha256 junto a la revisión distribuida. No publicar los archivos de ensayo ni las dependencias de desarrollo. Los modelos y ejecutables locales están dentro del HTML. Para actualizar una copia antigua, hacer respaldo de claves, comprobar la nueva descarga y mantener la misma ruta y perfil. No borrar datos de navegador.
 
 Usar de preferencia una copia local revisada en Chrome actualizado y un perfil de pruebas sin extensiones. El navegador recibe material no confiable y procesa imágenes y fuentes. Ante un consumo excesivo cancelar, cerrar la pestaña si es necesario y conservar los originales. Recopilar solo versión, navegador y dimensiones de prueba. Nunca solicitar documentos sensibles para reproducir incidencias.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+Consultar la [guía de Custodia](CUSTODY.md). Antes de migrar, probar en un perfil vacío la restauración del respaldo cifrado con su control y frase. Generar un respaldo nuevo tras cambios. El respaldo de las claves de firma y la recuperación de lotes no incluyen la bóveda. Ejecutar web/test_custody.py tanto localmente como desde el origen publicado.

@@ -56,3 +56,7 @@ Orden de validación Windows, macOS, Linux, verificador web, Android, iOS. Mante
 ## 1.4.0 · 29 de diciembre de 2026
 
 1.4.0 cubre el cotejo forense inicial con referencia. Para ampliar, validar documentos reales anonimizados y reunir evidencia de precisión y consumo antes de ofrecer análisis pericial. Pendientes registro geométrico, OCR multilingüe y análisis profundo de objetos PDF. No iniciar 1.5 sin aprobación.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+Custodia web en piloto individual. Antes de explotación institucional quedan control de acceso multiusuario, rotación, almacenamiento WORM, recuperación operativa con cuotas limitadas y validación en hardware de referencia. Fase 1.6 de distribución sujeta a aprobación.

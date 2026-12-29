@@ -64,3 +64,7 @@ Verificar envía un PDF único al lector PAdES y las parejas de archivos al work
 ## 1.4.0 · 29 de diciembre de 2026
 
 Forense se ejecuta en el cliente estático. PDF.js utiliza workers Blob para analizar documentos, canvas para rasterización, Tesseract LSTM en WebAssembly en un worker independiente y jsdiff para texto. La interfaz permite seleccionar páginas y exportar hallazgos. No se modifica la CLI. La descarga integra el motor y el modelo de español. Conservar la política de conexiones deshabilitadas.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+web/custody-ui.js separa las vistas del almacenamiento en web/custody-store.js. Una transacción IndexedDB compara el encabezado anterior y escribe el nuevo con sus objetos. Si cambió en otra ventana, se exige reabrir. Cada versión se procesa en bloques de 1 MiB con AES-256-GCM y un IV aleatorio de 96 bits por operación. Los datos autenticados enlazan identificador, posición y tamaño. El registro JWS incluye SHA-256 de los originales, secuencia y huella del evento previo. Su envoltura cifrada autentica también el JWE de las claves. No hay nuevas dependencias.

@@ -21,3 +21,7 @@ Copia .sello-key versión sello.key.v1. El token JWE se conserva cifrado con su 
 ## 1.2.0 · 29 de diciembre de 2026
 
 PKCS#12 protegido de un solo uso. Se vacía el selector y el campo de contraseña, se limpia la copia de bytes del contenedor en el worker y se termina ese worker. No se guarda el PFX en el almacén de claves web. No se garantiza borrado de todas las copias internas. No exportar llaves sujetas a restricciones institucionales.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+La bóveda utiliza claves distintas de las de firma documental. JWE con PBES2-HS512+A256KW, 600 000 iteraciones y A256GCM protege el secreto AES y la clave privada Ed25519. La sesión importa claves operativas no extraíbles. Durante la generación y apertura existe material de clave temporal en memoria. No hay depósito central, recuperación ni rotación automática. Conservar la frase por separado.

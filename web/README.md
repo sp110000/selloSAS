@@ -1,4 +1,4 @@
-# SELLO · Edición local 1.4.0
+# SELLO · Edición local 1.5.0
 
 [Abrir SELLO](https://sello.historiasclinicas.net/) y pulsar Descargar para usar sin internet. Guarda SELLO.html, ábrelo en Chromium desde una ubicación estable y verifica el resumen de release.sha256 por un canal independiente antes del uso. La copia local requiere volver a descargar cada actualización. Las muestras públicas se encuentran en motor/vectors. Para probar sin firmar, en Verificar elige Poscuántico y selecciona ejemplo.txt y ML-DSA-65.jws de las muestras. Puedes repetirlo con Estándar y Ed25519.jws. Las huellas de muestra son públicas y solo sirven para pruebas.
 
@@ -85,3 +85,7 @@ Para cotejar una firma utiliza Verificar. El resultado forense no acredita al em
 ### Ensayo sin red
 
 Instala dependencias en web con npm ci --ignore-scripts --no-audit --no-fund. Ejecuta npm run build y sha256sum -c release.sha256. Con Playwright, Chromium y pdftotext disponibles, ejecuta CHROMIUM=/ruta/al/navegador python test_forensic.py. SELLO_LIVE=1 activa la descarga y comprobación de la versión publicada antes de desconectar el contexto. Solo se usan archivos sintéticos. Node genera los PDF del ensayo. El usuario final solo necesita el HTML y un navegador compatible.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+Consultar la [guía de Custodia](../CUSTODY.md). Antes de migrar, probar en un perfil vacío la restauración del respaldo cifrado con su control y frase. Generar un respaldo nuevo tras cambios. El respaldo de las claves de firma y la recuperación de lotes no incluyen la bóveda. Ejecutar web/test_custody.py tanto localmente como desde el origen publicado.

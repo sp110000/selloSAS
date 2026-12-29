@@ -43,3 +43,7 @@ Sustituir documento, evidencia y QR a la vez puede conservar coherencia matemát
 ## 1.4.0 · 29 de diciembre de 2026
 
 Fuentes, objetos comprimidos, imágenes grandes, PDFs dañados y archivos con capas pueden provocar vistas incompletas o consumo elevado. Se limita la resolución y hay cancelación y temporizador de inactividad. La decodificación inicial y las tareas sincrónicas pueden agotar memoria o bloquear antes de llegar a esos controles. No tratar esta versión como entorno aislado acreditado para evidencia hostil.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+Considerar borrado de datos del sitio, regresión a una instantánea anterior, copia de perfiles, historial bifurcado, divulgación de notas, extensiones y código web comprometido. Las huellas de cierre deben proceder de un medio externo confiable. Una frase compartida impide atribuir operaciones a individuos. Ensayar restauración periódica y limitar el acceso al equipo.

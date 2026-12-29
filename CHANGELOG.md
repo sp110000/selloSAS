@@ -35,3 +35,7 @@ SELLO Verifica admite documentos con firma integrada o separada, generación y l
 ## 1.4.0 · 29 de diciembre de 2026
 
 Nueva vista Forense, comparación de páginas, texto y valores, mapa PNG, superposición, OCR español local y exportación PDF y JSON. El acceso Comparar conserva su operación SHA-256.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+Custodia local con selección y arrastre, versiones, revisión, prórrogas, recuperación cifrada y auditoría JWS. Diez pantallas en la prueba móvil. Prueba de recuperación incluida en la validación y en la publicación.

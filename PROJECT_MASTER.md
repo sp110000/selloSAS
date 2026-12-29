@@ -55,3 +55,7 @@ Se retoma el desarrollo en la fase 1.3 tras la indicación de continuar. Se mant
 ## 1.4.0 · 29 de diciembre de 2026
 
 La indicación de continuar se interpretó como aprobación de 1.3 e inicio de 1.4. La edición mantiene procesamiento local y activos de lectura en el HTML, sin APIs ni licencias de pago. Mantener pendiente la autorización de 1.5.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+La continuación de desarrollo tras 1.4 se interpretó como autorización para el piloto web [Custodia](CUSTODY.md). Sin servicios contratados ni modificaciones al motor nativo. Se mantiene la aprobación para 1.6.

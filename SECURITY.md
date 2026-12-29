@@ -54,3 +54,7 @@ Un QR es entrada no confiable. El lector restringe formato y tamaño y no navega
 ## 1.4.0 · 29 de diciembre de 2026
 
 La política de contenidos incorpora wasm-unsafe-eval para WebAssembly y fuentes de datos o Blob. Los scripts siguen restringidos por SHA-256 y las conexiones por connect-src none. El renderizado no ejecuta el JavaScript incrustado en un documento. El aislamiento de workers no protege frente a todos los fallos del navegador. Las copias de análisis, las huellas y los informes requieren protección.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+[Custodia](CUSTODY.md) es un piloto individual. No usar como única copia de documentos sensibles. La extracción entrega bytes sin cifrar y el registro público contiene metadatos sensibles. La revisión de firmas no acredita al titular. El reloj local no aporta evidencia temporal independiente.

@@ -64,3 +64,9 @@ En Chromium pasaron check.py, concurrency.py, recovery.py y test_verifica.py. En
 ## 1.4.0 · 29 de diciembre de 2026
 
 En Chromium local, test_forensic.py comprobó una modificación de un píxel con coordenadas [73,28,73,28], imagen idéntica, cambios numéricos de texto, imágenes con OCR, PDF con páginas en otra posición, modificada, añadida y eliminada, dos PDF compuestos por imágenes con OCR, exportación de mapa, lectura del informe mediante pdftotext, JSON, cancelación y ancho de 390 px. Regresión local correcta de check.py, test_pdf.py y test_verifica.py. El corpus determinista es pequeño y no mide sensibilidad o precisión forense en documentos reales. Ver web/README.md.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+Desde web, compilar con npm ci --ignore-scripts y npm run build. Comprobar sha256sum -c release.sha256. Con Playwright y CHROMIUM apuntando al ejecutable de Chrome, ejecutar python test_custody.py. Repetir con SELLO_LIVE=1 desde la versión publicada. Dos perfiles temporales, cada uno desconectado tras la carga. Archivo de más de 1 MiB y versión vacía, revisión de plazos, bloqueo, frase errónea, huella ajena, JWS alterado, respaldo modificado, control atrasado, rechazo de sobrescritura, recuperación byte por byte, ancho 390 px y corrupción directa de un objeto sintético. La prueba observa solicitudes HTTP del navegador. No equivale a una auditoría de red del sistema.
+
+En web ejecutar python test_custody_tabs.py para comprobar el rechazo de escrituras desde una pestaña con estado desactualizado y la reapertura posterior.

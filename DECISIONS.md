@@ -43,3 +43,7 @@ Mantener QR externo para evitar reescribir un documento firmado. Usar referencia
 ## 1.4.0 · 29 de diciembre de 2026
 
 Integrar español y OCR local para mantener redes aisladas. Preferir análisis por página con renderizado bajo demanda, sin subir capturas. Comparar contenido rasterizado y texto extraído por separado del SHA-256 de los originales. Mostrar posiciones cambiadas sin atribuir intención ni garantizar correspondencia.
+
+## 1.5.0 · 29 de diciembre de 2026
+
+Separar la auditoría de los documentos. Usar un registro firmado exportable y una huella pública cotejada externamente. Exigir control al restaurar y rechazar la sustitución de bóvedas. No borrar documentos al alcanzar su fecha de revisión. Elegir IndexedDB en el piloto sin costes de servidor ni integraciones remotas.
