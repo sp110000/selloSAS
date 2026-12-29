@@ -1,7 +1,9 @@
-# SELLO Verifica 1.3.0 · 29 de diciembre de 2026
+# SELLO Forense 1.4.0 · 29 de diciembre de 2026
 
-[Aplicación](https://sello.historiasclinicas.net/) y [copia para uso offline](https://sello.historiasclinicas.net/SELLO.html). Desarrollo en selloSAS, revisión de producto 6d1e6a245192f6e4b92332741c694e556a1d74c0. Publicación protegida desde main 6d1570da7c6304344ed43c7bede81e683389dca6. Ambos archivos responden HTTP 200 y coinciden con SHA-256 f1181751881f867102429ad9a9837e0c83a655f7945f8a80e2e80163d798f7aa.
+[Aplicación](https://sello.historiasclinicas.net/) y [copia offline](https://sello.historiasclinicas.net/SELLO.html) con SHA-256 b5af2eab17d35d8b1f825131ba1f6529f7fb3cd6d02440a5af323ec701589c74, 13.531.378 bytes. Revisión de producto 6c2c9e214def62c7002fa2e7624364713c50f692 en selloSAS. Publicación desde main 8d8d6b6a416d4fa732349298f79805bbf3a9e6c1.
 
-[Despliegue](https://github.com/sp110000/selloSAS/actions/runs/52479952594) con compilación, publicación y comprobaciones exitosas. [Prueba desde el dominio](https://github.com/sp110000/selloSAS/actions/runs/52479952594/job/162352854850) con red del navegador desactivada después de cargar la aplicación. Pasaron firmas Ed25519 y ML-DSA-65, PAdES y cofirma, lectura de los tres tipos de QR y exportación de informes. Sin costes externos añadidos.
+[Construcción y publicación](https://github.com/sp110000/selloSAS/actions/runs/52599683963) exitosas. La fase posterior marcó fallo al solicitar el cuerpo HTML expulsado de la caché del inspector. Los dos archivos se comprobaron byte por byte por separado. a1739a93d479e6a43807da15632c5401e0c9536e corrige las pruebas comprobando la respuesta HTTP antes de una navegación independiente. No se cambió el HTML publicado.
 
-Piloto con PKI sintética y códigos digitales. No equivale a validación con acreditación institucional o cámaras físicas. Consultar web/README.md. Fase 1.3 entregada para aprobación.
+[Repetición en producción satisfactoria](https://github.com/sp110000/selloSAS/actions/runs/52600601158) con Chrome desconectado una vez abierta la página. Pasaron JWS, PAdES, QR, informes, comparación de texto y píxeles, estructura de páginas y OCR de imágenes y escaneos sintéticos. Mantener live_check.py en próximas distribuciones.
+
+Sin servicios de pago añadidos. Piloto sin acreditación pericial. Consultar FORENSICS.md y web/README.md. Pendiente aprobación de 1.4.
