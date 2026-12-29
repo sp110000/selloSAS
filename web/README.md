@@ -1,4 +1,4 @@
-# SELLO · Edición local 1.2.0
+# SELLO · Edición local 1.3.0
 
 [Abrir SELLO](https://sello.historiasclinicas.net/) y pulsar Descargar para usar sin internet. Guarda SELLO.html, ábrelo en Chromium desde una ubicación estable y verifica el resumen de release.sha256 por un canal independiente antes del uso. La copia local requiere volver a descargar cada actualización. Las muestras públicas se encuentran en motor/vectors. Para probar sin firmar, en Verificar elige Poscuántico y selecciona ejemplo.txt y ML-DSA-65.jws de las muestras. Puedes repetirlo con Estándar y Ed25519.jws. Las huellas de muestra son públicas y solo sirven para pruebas.
 
@@ -47,3 +47,27 @@ Los documentos PDF se leen en memoria en un worker independiente. El máximo ope
 ### Ensayo reproducible
 
 Desde web ejecutar npm ci --ignore-scripts --no-audit --no-fund, npm run build y sha256sum -c release.sha256. Con Python, Playwright, pyHanko 0.38.2, Chromium y poppler-utils ejecutar CHROMIUM=/ruta/al/navegador python test_pdf.py. Para la misma prueba sobre el sitio publicado usar SELLO_LIVE=1. Solo se usan claves de prueba generadas localmente en cada ejecución y se desconecta el contexto antes de seleccionar los archivos. Nunca usar credenciales reales en CI. La instalación inicial requiere red o una caché preparada.
+
+## SELLO Verifica · 1.3.0
+
+En Verificar, arrastra un único PDF con firmas integradas o el documento y su .jws. Para una firma separada selecciona el perfil esperado. Si recibiste la huella de clave por una vía independiente, escríbela en el campo de emisor. Para comprobar la cadena de un PDF con una raíz institucional usa Firma PDF → Verificar PDF y proporciona una CA X.509 independiente. La verificación directa de PDF no presupone ninguna raíz.
+
+### Cómo utilizar el QR
+
+Quien firma puede guardar la imagen PNG desde Resultados o desde el resultado de Firma PDF. Al verificar, utiliza Leer QR de imagen y selecciona un PNG, JPEG o WebP de hasta 16 MiB. Una fotografía nítida debe conservar el código completo y el margen blanco. No se solicita acceso a la cámara ni se abren enlaces codificados en la imagen. No se inserta una imagen nueva en el PDF ya firmado.
+
+| Perfil | Material para verificar | Contenido del QR v1 |
+|---|---|---|
+| Ed25519 | Original + QR, sin añadir .jws | SELLO:1:ED: seguido del JWS compacto |
+| ML-DSA-65 | Original + .jws + QR | SELLO:1:ML: seguido de SHA-256 de los bytes del JWS |
+| PDF firmado | PDF + QR | SELLO:1:PDF: seguido de SHA-256 del PDF completo |
+
+Los dos resúmenes se codifican en hexadecimal minúsculo. El QR de firma separada poscuántica requiere el archivo de evidencia porque la firma completa excede la capacidad de un solo código. Una cofirma PDF genera otra revisión y requiere un QR nuevo. El código no es un certificado, no establece vigencia y no permite reconstruir el archivo desde una impresión. No confíes en una huella recibida únicamente junto al documento. El perfil de verificación debe confirmarse si difiere del que indica el código.
+
+### Informes
+
+Informe PDF genera un resumen legible sin firma y con hora local. Para lotes se conserva el orden de los archivos. El JSON permite consultar los campos sin la transliteración de la fuente PDF. Los informes pueden contener identificadores, nombres de certificados o huellas. Guarda los originales y las evidencias para repetir la comprobación.
+
+### Pruebas
+
+Reutiliza el entorno de test_pdf.py y ejecuta python web/test_verifica.py con CHROMIUM configurado. Usa SELLO_LIVE=1 para cargar el sitio publicado y comparar el resumen antes de bloquear la red. La prueba genera documentos, credenciales temporales e imágenes QR y comprueba los textos de los informes con pdftotext.

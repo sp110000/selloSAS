@@ -47,3 +47,7 @@ Autorización del fundador para publicación y estabilización. Entrega pública
 ## 1.2.0 · 29 de diciembre de 2026
 
 Santiago aprobó 1.1 y autorizó implementación y despliegue de 1.2. El alcance cubre PAdES local con credenciales existentes. No incluye emisión de certificados institucionales ni acreditación.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+Se retoma el desarrollo en la fase 1.3 tras la indicación de continuar. Se mantiene la identidad aprobada, la ejecución offline y la separación entre integridad y confianza. La propuesta de análisis forense corresponde a 1.4.

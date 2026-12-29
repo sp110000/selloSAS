@@ -48,3 +48,7 @@ Orden de validación Windows, macOS, Linux, verificador web, Android, iOS. Mante
 ## 1.2.0 · 29 de diciembre de 2026
 
 1.2.0 implementa firma, cofirma, revisión PDF y carga de certificados. Pendientes ensayos con proveedores institucionales y visores adicionales antes de uso sensible. No avanzar a 1.3 sin aprobación.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+1.3 incorpora lectura de imágenes QR, flujo ciudadano e informes. Pendientes pruebas ópticas y de accesibilidad con usuarios. Mantener la aprobación antes de 1.4.

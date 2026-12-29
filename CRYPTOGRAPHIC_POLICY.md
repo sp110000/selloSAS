@@ -25,3 +25,7 @@ La selección es explícita en ambos clientes. Se rechaza la discrepancia de per
 ## 1.2.0 · 29 de diciembre de 2026
 
 PDF usa PAdES B-B con SHA-256 y certificado X.509 de firma. JWS v1 conserva Ed25519 y ML-DSA-65. No hay sustitución automática de perfil ni firma híbrida. Firma de aprobación y certificación de documento son operaciones distintas.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+QR v1 no añade algoritmos de firma. La referencia SHA-256 del PDF cubre la revisión completa y la de ML-DSA-65 identifica el .jws exacto. Para Ed25519 se verifica directamente la evidencia JWS leída de la imagen. El código no cambia automáticamente de perfil.

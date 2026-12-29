@@ -21,3 +21,7 @@ Rust con [dependencias fijadas](motor/Cargo.lock), OpenSSL de sistema 3.5.10 ví
 ## 1.2.0 · 29 de diciembre de 2026
 
 Cliente PDF con @libpdf/core 0.5.4 (MIT), pkijs 3.4.3 y asn1js 3.1.0 (BSD-3-Clause). Versiones transitivas en web/package-lock.json y avisos incorporados en Ajustes. npm audit del cliente sin alertas conocidas en la ejecución local. pyHanko y Poppler se usan para pruebas, no se distribuyen en el HTML. Revisar avisos y licencias antes de distribución comercial.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+Se fijan qrcode-generator 2.0.4 y jsqr 1.4.0. Licencias y atribuciones incluidas en Ajustes. npm audit --omit=dev informó cero vulnerabilidades conocidas en la ejecución local. Esto no sustituye una auditoría independiente.

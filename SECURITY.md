@@ -46,3 +46,7 @@ Uso público piloto con claves de prueba. Se mantienen los límites para documen
 ## 1.2.0 · 29 de diciembre de 2026
 
 Se mantiene el uso piloto. Elegir una raíz independiente. Comprobar huellas y autorización del titular por separado. Sin información de revocación ni hora acreditada se informa incertidumbre. No firmar un documento cuyo contenido no haya sido revisado. El informe JSON puede incluir datos personales. Mantener fuera de Git los PFX, contraseñas, documentos e informes de clientes.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+Un QR es entrada no confiable. El lector restringe formato y tamaño y no navega a enlaces. Se exige la firma o su evidencia además del original. La imagen no se usa como anclaje de identidad. La confianza se evalúa por separado. No se deben compartir informes ni QR de documentos privados por canales abiertos.

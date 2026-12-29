@@ -1,5 +1,5 @@
-# Continuidad · 1.2.0
+# Continuidad · 1.3.0
 
-Mantener desarrollo en selloSAS y publicación protegida en main. Leer CURRENT_STATUS.md, OPERATIONS.md y web/README.md. Conservar el lector JWS v1 y el HTML autónomo. Repetir las pruebas de PDF antes y después de cualquier publicación con credenciales sintéticas. No solicitar contraseñas ni claves de clientes.
+Leer CURRENT_STATUS.md, OPERATIONS.md y web/README.md. Desarrollo en selloSAS, distribución en main fijando el commit validado en los dos checkout. Ejecutar check.py, test_pdf.py, test_verifica.py, recovery.py y concurrency.py. Verificar después de publicar que smoke.py y las pruebas SELLO_LIVE=1 pasan.
 
-Priorizar validación con cadenas intermedias y políticas reales de entidades, comprobadores adicionales, rendimiento en Mac Intel y revisión de seguridad del procesamiento PDF. El resultado criptográfico no establece la identidad ni habilita contratación. Solicitar aprobación de la fase 1.2 antes de iniciar 1.3. Sin compras de servicios.
+Antes de uso sensible, medir impresiones y fotografías, accesibilidad, interoperabilidad con proveedores reales y rendimiento en Mac Intel. Revisar riesgos en THREAT_MODEL.md. No incorporar claves privadas, contraseñas ni documentos de producción. Esperar aprobación de 1.3 para iniciar SELLO FORENSE.

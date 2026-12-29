@@ -27,3 +27,7 @@ Despliegue solicitado por Santiago. Página y descarga estática con verificaci�
 ## 1.2.0 · 29 de diciembre de 2026
 
 Firma PDF local, cofirmas, credenciales PKCS#12, anclaje opcional de confianza X.509, informe de revisiones, hoja de constancia opcional y pruebas de despliegue con PKI de laboratorio.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+SELLO Verifica admite documentos con firma integrada o separada, generación y lectura de QR de imagen, referencia de revisión, informes PDF y JSON y ensayos de regresión sin red.

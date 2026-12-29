@@ -1,4 +1,4 @@
-# SELLO · Manual de operación 1.2.0
+# SELLO · Manual de operación 1.3.0
 
 ## Superficie publicada
 
@@ -30,3 +30,7 @@ Firmar separadamente preserva el contenido original. El archivo JWS acompaña al
 La edición 1.2 añade firma incremental con certificado institucional aportado localmente. La salida es otro PDF con las revisiones previas preservadas. Usar Firma PDF para comprobarlo y Proteger para evidencias JWS separadas. Ver web/README.md para formatos, restricciones y pruebas. Una reversión a 1.1.1 elimina la opción PDF de la interfaz. Conservar las copias firmadas para verificación independiente.
 
 El flujo de producción ejecuta web/test_pdf.py antes de subir el artefacto y después de publicarlo con SELLO_LIVE=1. La prueba en vivo comprueba el resumen de la aplicación, desconecta Chrome y usa PKI sintética. Si se cambia de navegador, proveedor PKCS#12 o política de CA, repetir las pruebas de aceptación con credenciales institucionales de laboratorio.
+
+## Verificación de QR e informes
+
+Desde 1.3.0 ejecutar también web/test_verifica.py con la misma versión de Playwright. Se comprueba generación y lectura en Chrome antes y después de la publicación. Las imágenes de prueba se generan digitalmente. Falta medir lectura de impresiones, fotografías con inclinación, baja iluminación y degradación. Para soporte no solicitar documentos privados, informes ni códigos reales. Probar con datos desechables. No usar un QR de una revisión anterior para validar un PDF cofirmado.

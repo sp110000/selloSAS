@@ -35,3 +35,7 @@ Ventanas concurrentes pueden perder claves si escriben sobre la misma revisión.
 ## 1.2.0 · 29 de diciembre de 2026
 
 Se consideran certificados equivocados, credenciales caducadas, documentos manipulados y revisiones posteriores. Se limita el tiempo del worker y se exige cobertura de la última revisión al cofirmar. Una firma anterior no protege contenido añadido después. Una página de constancia copiada carece de valor sin validación de los bytes. La memoria disponible, los motores de PDF y los dispositivos comprometidos siguen siendo riesgos.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+Sustituir documento, evidencia y QR a la vez puede conservar coherencia matemática con una clave desconocida. Solicitar la huella o raíz por una vía independiente. Una imagen puede revelar una firma pública o un resumen correlacionable. El máximo comprimido es 16 MiB, la decodificación puede consumir más memoria. Las pruebas sintéticas no miden rendimiento en fotografías reales.

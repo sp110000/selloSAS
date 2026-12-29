@@ -24,3 +24,7 @@ Lectura bidireccional comprobada entre Rust/OpenSSL y Chromium/Noble para los do
 ## 1.2.0 · 29 de diciembre de 2026
 
 Comprobadas salidas del navegador con pyHanko y pdfsig. Perfil implementado y límites en web/README.md. No se ha probado Acrobat ni una credencial de una entidad acreditada. El verificador integrado no es un validador universal de PAdES.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+El contenido SELLO:1 es un formato de transporte específico de la aplicación, explicado en web/README.md. No es un estándar de verificación de terceros. No cambia PAdES ni los archivos de evidencia JWS. Los informes PDF son copias informativas sin firma.

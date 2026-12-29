@@ -56,3 +56,7 @@ Distribución por Pages en origen dedicado. Dos archivos idénticos permiten uso
 ## 1.2.0 · 29 de diciembre de 2026
 
 Se añade un segundo worker a la aplicación web local. LibPDF realiza guardado incremental y firma CAdES. PKIjs valida el CMS y construye una cadena con la raíz elegida para esa operación. La ruta PDF no pasa por el motor JWS ni por servicios del alojamiento. Las pruebas separadas usan pyHanko y Poppler.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+Verificar envía un PDF único al lector PAdES y las parejas de archivos al worker JWS. qr.js genera y decodifica códigos de la aplicación en memoria. report.js usa un worker PDF temporal. El núcleo Rust conserva el formato JWS v1 y no se modifica.

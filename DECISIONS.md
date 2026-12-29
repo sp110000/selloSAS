@@ -35,3 +35,7 @@ Santiago confirmó el subdominio y autorizó publicar. Conservar la restricción
 ## 1.2.0 · 29 de diciembre de 2026
 
 Mantener PDF separado de JWS y añadir la constancia únicamente en la primera revisión firmada para evitar superposiciones. B-B evita dependencia de TSA. Cadenas limitadas al material local suministrado. Las comprobaciones de vigencia y confianza no sustituyen revocación.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+Mantener QR externo para evitar reescribir un documento firmado. Usar referencia de la evidencia cuando esta no cabe en un QR. Los informes PDF locales facilitan lectura e impresión. No hay registro público, identificadores de rastreo ni API.

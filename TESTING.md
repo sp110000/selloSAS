@@ -56,3 +56,7 @@ En Linux Chromium se repitieron check.py, recovery.py y concurrency.py. Se verif
 [Prueba de integración](https://github.com/sp110000/selloSAS/actions/runs/52468409136). El navegador sin red generó un PDF firmado con RSA 2048 y hoja adicional. ECDSA P-256 cofirmó sin alterar el prefijo previo. pyHanko validó integridad y confianza contra una CA sintética y pdfsig confirmó las firmas. Se probaron ausencia de firma, clave incorrecta, expiración, falta de raíz, raíz distinta, cofirma con hoja adicional, PDF malformado, un byte cambiado y datos añadidos. Pasaron las regresiones locales check.py, recovery.py y concurrency.py. Ver web/README.md.
 
 La [prueba posterior al despliegue](https://github.com/sp110000/selloSAS/actions/runs/52468470432/job/162314576745) confirmó en Chrome Ed25519 y ML-DSA-65, firma PDF RSA y cofirma EC con red bloqueada después de abrir el sitio. Ambos validadores confirmaron integridad de las revisiones en las muestras generadas.
+
+## 1.3.0 · 29 de diciembre de 2026
+
+En Chromium pasaron check.py, concurrency.py, recovery.py y test_verifica.py. En la [compilación de selloSAS](https://github.com/sp110000/selloSAS/actions/runs/52479891359) Chrome completó PAdES y los tres formatos de QR con la red del navegador desactivada. Se contrastaron claves indicadas y desconocidas, intercambio de evidencia ML-DSA, PDF distinto y contenido textual del informe. Se usaron imágenes PNG digitales de prueba. No se ensayaron capturas de cámara reales.
