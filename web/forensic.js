@@ -179,6 +179,6 @@ export class Investigation {
  }
  summary(){
   const omit=page=>{if(page){const {id,text,...rest}=page;return {...rest,n:page.n+1}}}
-  return {version:'1.4.0',files:this.sources.map(s=>s.info),ocr:this.withOCR,rows:this.rows.map(({a,b,...rest})=>({...rest,a:omit(a),b:omit(b)}))}
+  return {version:'1.5.0',files:this.sources.map(s=>s.info),ocr:this.withOCR,rows:this.rows.map(({a,b,...rest})=>({...rest,a:omit(a),b:omit(b)}))}
  }
 }

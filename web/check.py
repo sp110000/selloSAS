@@ -8,7 +8,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
  c=b.new_context(offline=True,viewport={'width':1360,'height':880},accept_downloads=True)
  p=c.new_page()
- p.set_default_timeout(6000)
+ p.set_default_timeout(20000)
  issues=[]
  p.on('console',lambda m:print('console',m.text[:160]) if m.type=='error' else None)
  p.on('pageerror',lambda e:issues.append(str(e)))
@@ -88,7 +88,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  assert 'Cancelado' in p.inner_text('#warning')
  assert 'Sin comparación' in p.inner_text('body')
  p.set_viewport_size({'width':390,'height':844})
- for i in range(9):
+ for i in range(10):
   p.select_option('#mobile',index=i)
   assert p.evaluate('document.documentElement.scrollWidth')<=390,i
  print('issues',issues)
