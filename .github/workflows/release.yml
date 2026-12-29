@@ -25,7 +25,7 @@ jobs:
           echo "Destino $(jq -r '[.build_type,.source.branch,.source.path,.https_enforced]|join(" ")' "$RUNNER_TEMP/site.json")" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
         with:
-          ref: 6d1e6a245192f6e4b92332741c694e556a1d74c0 # selloSAS
+          ref: 6c2c9e214def62c7002fa2e7624364713c50f692 # selloSAS
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -45,6 +45,7 @@ jobs:
           export CHROMIUM="$(command -v google-chrome)"
           python web/test_pdf.py
           python web/test_verifica.py
+          python web/test_forensic.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
@@ -69,7 +70,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6d1e6a245192f6e4b92332741c694e556a1d74c0 # selloSAS
+          ref: 6c2c9e214def62c7002fa2e7624364713c50f692 # selloSAS
           persist-credentials: false
       - run: |
           python -m pip install playwright==1.56.0
@@ -87,3 +88,5 @@ jobs:
           export CHROMIUM="$(command -v google-chrome)"
           SELLO_LIVE=1 python web/test_pdf.py
           SELLO_LIVE=1 python web/test_verifica.py
+          npm ci --prefix web --ignore-scripts --no-audit --no-fund
+          SELLO_LIVE=1 python web/test_forensic.py
