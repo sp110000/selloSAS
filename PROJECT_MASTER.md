@@ -59,3 +59,7 @@ La indicación de continuar se interpretó como aprobación de 1.3 e inicio de 1
 ## 1.5.0 · 29 de diciembre de 2026
 
 La continuación de desarrollo tras 1.4 se interpretó como autorización para el piloto web [Custodia](CUSTODY.md). Sin servicios contratados ni modificaciones al motor nativo. Se mantiene la aprobación para 1.6.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+Directriz presidencial 004 registrada. Santiago Polo autoriza 1.6 con rediseño y Estudio. Se mantiene el emblema original y sigue pendiente el cierre de distribución.

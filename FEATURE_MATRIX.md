@@ -19,3 +19,7 @@ Las capacidades completas quedan registradas por requisito en [trazabilidad](REQ
 ## Actualización del 28-12-2026 · beta
 
 La matriz 0.1.1 describe el prototipo histórico. Ver web/README.md para las siete vistas operativas del MVP. No se han habilitado funciones simuladas del prototipo.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+Estudio en beta de acceso abierto. Ver SELLO_ESTUDIO.md. Sin pagos, imposición de planes o autorización empresarial.

@@ -27,3 +27,7 @@ Descargar [SELLO_0.1.1.html](design/SELLO_0.1.1.html). Abrir sin servidor. Trece
 ## Directriz 003
 
 [Alcance](FEATURE_MATRIX.md) · [Trazabilidad](REQUIREMENTS_TRACEABILITY.md) · [Comparación](COMPETITIVE_MATRIX.md) · [Cyte](CYTE_RESEARCH.md) · [Pruebas](BENCHMARKS.md) · [Modelo comercial](BUSINESS_MODEL.md)
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+La rama de desarrollo incluye [Estudio](SELLO_ESTUDIO.md). El dominio mantiene la versión 1.5.0.

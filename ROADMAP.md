@@ -60,3 +60,7 @@ Orden de validación Windows, macOS, Linux, verificador web, Android, iOS. Mante
 ## 1.5.0 · 29 de diciembre de 2026
 
 Custodia web en piloto individual. Antes de explotación institucional quedan control de acceso multiusuario, rotación, almacenamiento WORM, recuperación operativa con cuotas limitadas y validación en hardware de referencia. Fase 1.6 de distribución sujeta a aprobación.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+Estudio 1–5 en beta, 6–10 parciales, 11–14 pendientes o en validación. Resta la distribución firmada e instaladores de 1.6. Sin inicio de 2.0.

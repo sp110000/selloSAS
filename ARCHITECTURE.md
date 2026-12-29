@@ -68,3 +68,7 @@ Forense se ejecuta en el cliente estático. PDF.js utiliza workers Blob para ana
 ## 1.5.0 · 29 de diciembre de 2026
 
 web/custody-ui.js separa las vistas del almacenamiento en web/custody-store.js. Una transacción IndexedDB compara el encabezado anterior y escribe el nuevo con sus objetos. Si cambió en otra ventana, se exige reabrir. Cada versión se procesa en bloques de 1 MiB con AES-256-GCM y un IV aleatorio de 96 bits por operación. Los datos autenticados enlazan identificador, posición y tamaño. El registro JWS incluye SHA-256 de los originales, secuencia y huella del evento previo. Su envoltura cifrada autentica también el JWE de las claves. No hay nuevas dependencias.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+La interfaz web utiliza SVG, Canvas y almacenamiento de navegador existentes. El worker PDF añade la imagen antes de la firma. Flutter, Skia, HarfBuzz y resvg quedan diferidos para evitar nuevos binarios en esta beta.

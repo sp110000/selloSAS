@@ -70,3 +70,7 @@ En Chromium local, test_forensic.py comprobó una modificación de un píxel con
 Desde web, compilar con npm ci --ignore-scripts y npm run build. Comprobar sha256sum -c release.sha256. Con Playwright y CHROMIUM apuntando al ejecutable de Chrome, ejecutar python test_custody.py. Repetir con SELLO_LIVE=1 desde la versión publicada. Dos perfiles temporales, cada uno desconectado tras la carga. Archivo de más de 1 MiB y versión vacía, revisión de plazos, bloqueo, frase errónea, huella ajena, JWS alterado, respaldo modificado, control atrasado, rechazo de sobrescritura, recuperación byte por byte, ancho 390 px y corrupción directa de un objeto sintético. La prueba observa solicitudes HTTP del navegador. No equivale a una auditoría de red del sistema.
 
 En web ejecutar python test_custody_tabs.py para comprobar el rechazo de escrituras desde una pestaña con estado desactualizado y la reapertura posterior.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+Consultar SEAL_TESTING.md para el circuito de pruebas desde la plantilla hasta pdfsig y el verificador nativo.

@@ -764,3 +764,7 @@ IDs por sección y orden de los elementos enumerados. La línea base conserva la
 | D003.35.7 | Interoperabilidad internacional. | [PROJECT_MASTER](PROJECT_MASTER.md) | Documentado | DOC | Revisión documental | Pendiente |
 | D003.35.8 | Independencia del proveedor. | [PROJECT_MASTER](PROJECT_MASTER.md) | Documentado | DOC | Revisión documental | Pendiente |
 | D003.35.9 | Ausencia de costos tecnológicos obligatorios por documento. | [PROJECT_MASTER](PROJECT_MASTER.md) | Documentado | DOC | Revisión documental | Pendiente |
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+DP004 · §§1–6, 27 → studio.js y app.js, parcial. §§7–12 y 28 → VECTOR_ENGINE, TEMPLATE_SYSTEM, ORNAMENT_ENGINE. §§13–17 → DYNAMIC_FIELDS y SEAL_EXPORT, faltan SVG externo, captura y automatización. §§18–24 → SEAL_IDENTITY, SEAL_PERMISSIONS y SEAL_PROJECT_FORMAT, sin autorización institucional ni lotes. §§25–26, 29 → SEAL_TESTING y DEPENDENCIES. §§30–35 → PROJECT_MASTER y ROADMAP. Evidencia en web/test_studio.py y CURRENT_STATUS.md.

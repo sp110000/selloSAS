@@ -39,3 +39,7 @@ Nueva vista Forense, comparación de páginas, texto y valores, mapa PNG, superp
 ## 1.5.0 · 29 de diciembre de 2026
 
 Custodia local con selección y arrastre, versiones, revisión, prórrogas, recuperación cifrada y auditoría JWS. Diez pantallas en la prueba móvil. Prueba de recuperación incluida en la validación y en la publicación.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+Estudio web, marca simplificada, 40 composiciones, exportación y preparación de copias PDF. Disponible para ensayo offline.

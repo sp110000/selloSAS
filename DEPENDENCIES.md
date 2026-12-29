@@ -29,3 +29,7 @@ Se fijan qrcode-generator 2.0.4 y jsqr 1.4.0. Licencias y atribuciones incluidas
 ## 1.4.0 · 29 de diciembre de 2026
 
 PDF.js pdfjs-dist 6.5.438, tesseract.js-core 6.1.2, @tesseract.js-data/spa 1.0.0 con 4.0.0_best_int y diff 10.0.1. Versiones fijadas en web/package-lock.json. Incluidos avisos locales. npm audit --omit=dev sin alertas conocidas al ejecutar el ensayo. Auditar procedencia de los datos y obligaciones de redistribución antes de venta.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+Se reutilizan qrcode-generator, jsQR y @libpdf/core fijados en web/package-lock.json. Sin CDN. No se modificaron los proveedores criptográficos.

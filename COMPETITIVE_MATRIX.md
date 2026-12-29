@@ -41,3 +41,7 @@ V verificado independientemente · D documentado por fabricante · A anunciado c
 |Firma Perú|?|?|?|?|?|D|D|?|
 
 Fuentes y alcance por fila en [Cyte](CYTE_RESEARCH.md), [otros proveedores](COMPETITORS.md) y [SELLO](FEATURE_MATRIX.md). Fuentes web sin número de compilación confirmado, salvo el prototipo SELLO 0.1.1. Revisión directa de [Xertify](https://xertify.co/), [Certicámara](https://web.certicamara.com/) y [GSE](https://www.gse.com.co/). Para promover a V registrar versión, licencia, fecha, corpus, operador, salida y repetición autorizada. Las incógnitas no son desventajas.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+Medir en piloto el paso de sello editable a PDF firmado localmente. No se afirma superioridad frente a otros productos.

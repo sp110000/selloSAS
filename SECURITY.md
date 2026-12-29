@@ -58,3 +58,7 @@ La política de contenidos incorpora wasm-unsafe-eval para WebAssembly y fuentes
 ## 1.5.0 · 29 de diciembre de 2026
 
 [Custodia](CUSTODY.md) es un piloto individual. No usar como única copia de documentos sensibles. La extracción entrega bytes sin cifrar y el registro público contiene metadatos sensibles. La revisión de firmas no acredita al titular. El reloj local no aporta evidencia temporal independiente.
+
+## 1.6.0-beta.1 · Estudio · 2026-12-29
+
+Archivos .sello y versiones de texto en claro. No incluir secretos. Proyectos con imágenes requieren exportación explícita y custodia separada. No se acepta SVG externo. El sello no acredita al titular. Usar solo datos de prueba.
