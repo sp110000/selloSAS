@@ -36,6 +36,13 @@ jobs:
           npm run build
           sha256sum -c release.sha256
           cp dist/index.html dist/SELLO.html
+      - name: Prueba PDF sin red con certificados desechables
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install playwright==1.56.0 pyHanko==0.38.2
+          export CHROMIUM="$(command -v google-chrome)"
+          python web/test_pdf.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist

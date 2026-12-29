@@ -88,7 +88,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  assert 'Cancelado' in p.inner_text('#warning')
  assert 'Sin comparación' in p.inner_text('body')
  p.set_viewport_size({'width':390,'height':844})
- for i in range(7):
+ for i in range(8):
   p.select_option('#mobile',index=i)
   assert p.evaluate('document.documentElement.scrollWidth')<=390,i
  print('issues',issues)

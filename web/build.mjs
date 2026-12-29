@@ -1,13 +1,13 @@
 import {build} from 'esbuild'
-import {readFileSync as read,writeFileSync,mkdirSync} from 'node:fs'
+import {readdirSync,readFileSync as read,writeFileSync,mkdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 const base=read('../design/SELLO_0.1.1.html','utf8')
 const logo=base.match(/const logo='([^']+)'/)[1]
 const css=base.split('<style>')[1].split('</style>')[0]
 const pack=async(entry,define={})=>(await build({entryPoints:[entry],bundle:true,write:false,format:'iife',minify:true,charset:'utf8',target:'es2022',define})).outputFiles[0].text
-const deps=['@noble/curves','@noble/hashes','@noble/post-quantum','jose','fflate']
-const licenses=deps.map(name=>name+'\n'+read('node_modules/'+name+'/LICENSE'+(name==='jose'?'.md':''),'utf8')).join('\n\n')
-const js=(await pack('app.js',{ENGINE:JSON.stringify(await pack('engine.js')),NOTICES:JSON.stringify(licenses)})).replace(/<\/script/gi,'<\\/script')
+const deps=Object.keys(JSON.parse(read('package-lock.json','utf8')).packages).filter(x=>x&&!x.includes('esbuild'))
+const licenses=deps.map(path=>path+'\n'+read(path+'/'+readdirSync(path).find(f=>/^license/i.test(f)),'utf8')).join('\n\n')
+const js=(await pack('app.js',{PDF_ENGINE:JSON.stringify(await pack("pades.js")),ENGINE:JSON.stringify(await pack('engine.js')),NOTICES:JSON.stringify(licenses)})).replace(/<\/script/gi,'<\\/script')
 const hash=createHash('sha256').update(js).digest('base64')
 const csp="default-src 'none'; script-src 'sha256-"+hash+"'; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
 mkdirSync('dist',{recursive:true})
