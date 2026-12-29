@@ -38,3 +38,7 @@ No hay aprobación de uso crítico. Claves de sesión accesibles a otros proceso
 ## Actualización del 28-12-2026 · beta
 
 Para beta se admiten claves desechables. No usar con documentos sensibles. El CSP del HTML restringe scripts por hash y prohíbe conexiones. No protege contra sustitución del HTML completo. Distribuir su resumen por vía independiente. Revisar licencias y dependencias transitivas antes de publicación.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+Uso público piloto con claves de prueba. Se mantienen los límites para documentos sensibles. Descarga verificable con web/release.sha256. Respaldo cifrado también requiere custodia. Ver OPERATIONS.md para incidentes, canales de distribución y restricciones del alojamiento.

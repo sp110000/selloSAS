@@ -13,3 +13,7 @@ Secret Service, Keychain y Credential Manager seleccionados por destino. Ensayo 
 ## Actualización del 28-12-2026 · beta
 
 CLI con bóveda age scrypt log N 17 y frase por terminal. Web con semilla cifrada por JWE PBES2-HS512+A256KW, 600000 iteraciones y A256GCM. Rotar en navegador elimina la clave privada previa local. Las firmas existentes siguen siendo verificables. No hay sincronización de retiradas ni recuperación de frases.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+Copia .sello-key versión sello.key.v1. El token JWE se conserva cifrado con su frase original. Al restaurar se exige el algoritmo, huella independiente y descifrado correcto, y se deriva la identidad para cotejarla antes de guardar. La retirada no anula respaldos externos. Ver web/README.md.

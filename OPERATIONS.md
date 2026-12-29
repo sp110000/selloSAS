@@ -1,0 +1,26 @@
+# SELLO · Manual de operación 1.1.1
+
+## Superficie publicada
+
+La página https://sello.historiasclinicas.net/ ofrece una edición local gratuita para pilotos. La descarga SELLO.html y la raíz son los mismos bytes. El alojamiento sirve archivos estáticos. El navegador descarga el cliente, por lo que el alojamiento ve la petición de visita. Ninguna operación del motor requiere subir documentos. Se puede limitar el contacto con el alojamiento al aprovisionamiento inicial de la copia offline.
+
+El piloto no debe recibir secretos reales o evidencia sensible hasta completar revisión de seguridad y validación operativa institucional. Mantener el sitio sin transacciones ni SaaS comercial. Revisar [límites de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) antes de cambiar el alcance. Para producción institucional construir desde una revisión revisada y distribuir en infraestructura propia con HTTPS, cabeceras de aislamiento y control de actualizaciones. El control de marco en JavaScript no sustituye frame-ancestors en una cabecera HTTP.
+
+## Responsabilidades de lanzamiento
+
+1. En selloSAS modificar web, mantener el lector JWS v1 y ejecutar las pruebas de web/README.md. Usar solo archivos de prueba. Si hay cambios en el motor esperar la matriz native. Validar la compilación reproducible con Node 24 y package-lock.json. Rechazar dependencias sin revisión de mantenimiento y licencia.
+2. Conservar el último HTML aprobado y obtener el SHA-256 de dist/index.html dentro de web. Comparar por dos vías y actualizar release.sha256. Confirmar coincidencia en GitHub Actions. No mostrar material secreto en trazas.
+3. Solo main puede publicar en el entorno github-pages. Su archivo .github/workflows/release.yml fija el commit de selloSAS en ambos checkout. Ajustar ambas referencias a la misma revisión autorizada. No cambiar políticas de rama. No publicar raíz del repositorio, prototipos ni vectores privados. El artefacto contiene exclusivamente index.html y SELLO.html.
+4. Comprobar construcción, publicación y prueba posterior por separado. La prueba consulta HTTPS, exige respuesta 200 y resumen exacto de ambos archivos, desconecta el navegador y verifica los dos ejemplos con huella. Un fallo posterior a publicar no revierte automáticamente el sitio. Comparar respuesta, artefacto y logs antes de actuar.
+5. Para revertir, fijar la revisión anterior revisada en el flujo de publicación, comprobar otra vez la descarga y probar lectura de claves y evidencias desechables. No borrar almacenamiento de los usuarios. El procedimiento documentado aún requiere simulacro de reversión. Las copias guardadas fuera del sitio deben actualizarse por separado.
+
+## Gestión de incidentes
+
+- Si el resumen cambia sin autorización, suspender la distribución afectada, preservar registro de revisión y horas, determinar alcance y aislar orígenes comprometidos. No solicitar archivos de clientes, frases ni copias privadas como diagnóstico.
+- Si se sospecha exposición de claves, detener firma, identificar huellas afectadas, retirar claves y publicar nueva política por vía independiente. Conservar evidencias antiguas y registrar qué periodo carece de garantía temporal. Evaluar notificaciones con el responsable de protección de datos.
+- Ante fallo de almacenamiento, evitar borrar datos o reinstalar hasta comprobar el respaldo cifrado. Ante fallo del servicio, verificar desde la copia local y los anclajes independientes. Si no se dispone de estado de revocación reciente, mantenerlo como desconocido.
+- Para soporte utilizar algoritmo, versión, sistema, navegador y un caso mínimo sintético. El informe JSON contiene huellas y debe tratarse como información potencialmente vinculable. Sin telemetría ni soporte remoto automático.
+
+## Límites de uso
+
+Firmar separadamente preserva el contenido original. El archivo JWS acompaña al original. Los archivos con extensión .jws se clasifican como evidencias en la interfaz. La identidad legal, la vigencia del documento, la fecha acreditada, la veracidad y el cumplimiento institucional no se infieren de la coincidencia de una firma. Probar reloj, rotación, retiro, rendimiento de disco y restauración en cada institución antes de firmar documentos reales.

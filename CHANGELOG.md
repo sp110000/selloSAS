@@ -19,3 +19,7 @@ Fase 0.1 aprobada. Rust, CLI, claves del SO, dos perfiles de firma externa, lect
 ## Actualización del 28-12-2026 · beta
 
 Motor 1.0 beta 1 con age, políticas firmadas, pruebas de persistencia y matriz CI. MVP 1.1 beta con interfaz local, recuperación opcional, firma y verificación cruzada. Sin despliegue.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+Despliegue solicitado por Santiago. Página y descarga estática con verificación SHA-256, control de marco y contexto seguro, copias JWE, coordinación de escrituras, recuperación entre perfiles y prueba pública tras publicación.

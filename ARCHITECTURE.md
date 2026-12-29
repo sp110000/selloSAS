@@ -48,3 +48,7 @@ Toda extensión se firma como binario, incluidos CSV y DICOM. Exponer capacidade
 ## Actualización del 28-12-2026 · beta
 
 Rust CLI y HTML estático intercambian el JWS SELLO v1. La aplicación ES2022 usa un worker con Noble y jose y no invoca Rust. Esta separación permite distribuir un archivo sin servidor ni compilación en el destino. Exige pruebas cruzadas en cada cambio de perfil. Las bóvedas no son intercambiables. Flutter y FFI siguen como objetivo de escritorio.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+Distribución por Pages en origen dedicado. Dos archivos idénticos permiten uso HTTPS y descarga. Backend ausente. Almacenamiento de cada origen aislado, intercambio de claves web mediante copia cifrada únicamente. Para integración institucional, el CLI administra políticas firmadas y la web aún solo coteja huellas.

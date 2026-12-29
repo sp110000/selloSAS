@@ -27,3 +27,7 @@ Conservar 0.0 y D08. Incorporar ocho módulos y API, distribución aislada, cons
 ## Actualización del 28-12-2026 · beta
 
 Adoptar el mismo formato estricto para dos proveedores independientes. Se añade age con scrypt como alternativa explícita al llavero y un cliente local autocontenido para el MVP. Compromiso aceptado en beta técnica de mantener dos validadores y comparar resultados en ambas direcciones.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+Santiago confirmó el subdominio y autorizó publicar. Conservar la restricción de GitHub Pages a main. Esta rama solo fija la revisión de selloSAS en el flujo de distribución. Consultar OPERATIONS.md.

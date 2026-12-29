@@ -40,3 +40,7 @@ Orden de validación Windows, macOS, Linux, verificador web, Android, iOS. Mante
 ## Actualización del 28-12-2026 · beta
 
 1.1 beta corre como HTML local en escritorio mientras se valida la integración del llavero de cada SO. El siguiente hito es validar destinos y seguridad de distribución. El empaquetado nativo, PAdES y verificador ciudadano completo siguen pendientes.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+1.1.1 disponible para piloto. Priorizar ejercicios de recuperación y revisión de seguridad antes de habilitar uso sensible. Pendientes los entregables corporativos y de interoperabilidad indicados en NEXT_SESSION.md.

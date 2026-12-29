@@ -27,3 +27,7 @@ QR copiado o expediente incompleto requiere cotejo de campos y cobertura del man
 ## Actualización del 28-12-2026 · beta
 
 Se consideran sustitución de página, extensiones, robo de la bóveda cifrada, recuperación de firmas de un lote y reversión del reloj. Usar origen aislado, frase aleatoria y revisión administrativa externa. Recuperación optativa con revalidación y borrado. Sin garantía ante compromiso del sistema anfitrión.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+Ventanas concurrentes pueden perder claves si escriben sobre la misma revisión. Web Locks y comprobación de revisión protegen la actualización dentro del mismo origen. Una copia cifrada extraviada conserva valor para terceros. Mantener frase única de alta entropía, inventario y retirada distribuida.

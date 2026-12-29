@@ -44,3 +44,9 @@ Con Python, Playwright y Chromium 133 disponibles, ejecutar desde la raíz `CHRO
 Reproducir con [motor](motor/README.md) y [cliente](web/README.md). En Linux x86-64 pasaron cargo test offline (3), Clippy, 115 invocaciones de sesión y tests/persistence.py para bóveda, reapertura en proceso independiente, frase incorrecta, sustitución, rotación, retirada, revisión, vigencia, propósito y alteración. El modo sesión y la bóveda se prueban por separado. La batería de sesión precede al último ajuste de lectura de política, cubierto por persistencia. CI externa no confirmada.
 
 En Chromium sin conexión, web/check.py terminó sin errores de página ni solicitudes HTTP(S) observadas. Incluye vectores históricos, intercambio con CLI, frase errónea, clave desconocida y discrepante, cambio de contenido, ZIP, informe, recarga, recuperación con cambio del mismo tamaño, limpieza, pausa y cancelación y ancho de 390 px. Sin medición de equipos Apple, Windows ni tráfico físico.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+[Matriz nativa](https://github.com/sp110000/selloSAS/actions/runs/52441731232) con OpenSSL bundled. Cada uno de los tres sistemas completó 3 pruebas Rust y 115 invocaciones CLI con llavero temporal o del agente de CI. No demuestra persistencia tras reinicio del SO ni rendimiento en Mac Intel.
+
+En Linux Chromium se repitieron check.py, recovery.py y concurrency.py. Se verificó restauración en un segundo perfil, rechazo de frase errónea, huella equivocada, restauración sobre identidad activa o retirada, almacén dañado y contención de dos ventanas. npm audit no informó avisos web en el momento del ensayo. La primera prueba HTTPS de la actualización encontró dos botones Verificar y falló en el selector. Se precisó el control y se [confirmó el dominio real](https://github.com/sp110000/selloSAS/actions/runs/52443355566) con Chrome, ambas descargas y verificación sin red. Ver web/README.md.

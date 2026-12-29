@@ -39,3 +39,7 @@ Alcance ampliado por [requisito](REQUIREMENTS_TRACEABILITY.md). Se preservan los
 ## Actualización del 28-12-2026 · beta
 
 Nueva autorización para llegar al MVP. La orden mantiene procesamiento local y operación sin servicios pagos. No autoriza producción.
+
+## Versión 1.1.1 · 28 de diciembre de 2026
+
+Autorización del fundador para publicación y estabilización. Entrega pública 1.1.1 para evaluación. Las funciones institucionales conservan sus criterios de aceptación.

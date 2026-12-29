@@ -1,5 +1,5 @@
-# Continuidad · selloSAS
+# Continuidad · 1.1.1
 
-Revisar estado remoto y CI nativa antes de afirmar compatibilidad. Reproducir motor/README.md y web/README.md. Probar recuperación tras reinicio real en Secret Service, macOS y Windows, retiradas y fallos de permisos. Medir Intel i5 con HDD de 500 GB y 16 GB de RAM. Corregir la advertencia futura de proc-macro-error2 tras revisar actualizaciones. Auditar dependencias y respaldos cifrados. Mantener perfiles híbridos desactivados.
+Leer OPERATIONS.md y comprobar la revisión de publicación, el SHA-256 y los tres jobs de main. Respetar la separación entre desarrollo en selloSAS y publicación autorizada. Reproducir smoke.py con las muestras públicas.
 
-Para publicar hace falta que Santiago confirme creación de sello.historiasclinicas.net y autorice producción. Ya se le avisó. Preparar alojamiento estático gratuito, comprobar DNS, TLS, aislamiento, recuperación y funcionamiento local. Preservar el resto de historiasclinicas.net. Sin autorización para 1.2 ni instalación de servicios pagos.
+Prioridad antes de ampliar funciones: simulacro de reversión y pérdida de dispositivo, validación en Mac Intel con disco físico, accesibilidad, Firefox y Safari, revisión independiente de cliente, formato y gestión de claves. Mantener pendiente migración desde proc-macro-error2. No extrapolar pruebas sintéticas ni la matriz hospedada. Mantener presupuesto cero. Para 1.2 validar alcance y licencias de PDF y certificados antes de comprometer interoperabilidad.
