@@ -21,11 +21,11 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/site.json"
           jq '{cname,build_type,source,https_enforced}' "$RUNNER_TEMP/site.json"
-          jq -e '.cname=="sello.historiasclinicas.net"' "$RUNNER_TEMP/site.json"
+          jq -e '.cname=="sello.historiasclinicas.net" and .https_enforced==true' "$RUNNER_TEMP/site.json"
           echo "Destino $(jq -r '[.build_type,.source.branch,.source.path,.https_enforced]|join(" ")' "$RUNNER_TEMP/site.json")" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
         with:
-          ref: 851575858efdc889846d706adfaf126adb0fb789 # selloSAS
+          ref: e98c4ac1cae624640f71dddfac4cf012605ff22e # selloSAS
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -52,3 +52,22 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deploy
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e98c4ac1cae624640f71dddfac4cf012605ff22e # selloSAS
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright==1.56.0
+          export CHROMIUM="$(command -v google-chrome)"
+          for attempt in 1 2 3 4; do
+            if python web/smoke.py; then exit 0; fi
+            sleep 15
+          done
+          exit 1
