@@ -1,0 +1,54 @@
+name: SELLO Pages
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/release.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: sello-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Confirmar destino
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/site.json"
+          jq '{cname,build_type,source,https_enforced}' "$RUNNER_TEMP/site.json"
+          jq -e '.cname=="sello.historiasclinicas.net"' "$RUNNER_TEMP/site.json"
+          echo "Destino $(jq -r '[.build_type,.source.branch,.source.path,.https_enforced]|join(" ")' "$RUNNER_TEMP/site.json")" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        with:
+          ref: 851575858efdc889846d706adfaf126adb0fb789 # selloSAS
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compilar y comprobar versión validada
+        working-directory: web
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          sha256sum -c release.sha256
+          cp dist/index.html dist/SELLO.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/dist
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
