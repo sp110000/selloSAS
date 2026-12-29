@@ -31,3 +31,7 @@ Adoptar el mismo formato estricto para dos proveedores independientes. Se añade
 ## Versión 1.1.1 · 28 de diciembre de 2026
 
 Santiago confirmó el subdominio y autorizó publicar. Conservar la restricción de GitHub Pages a main. Esta rama solo fija la revisión de selloSAS en el flujo de distribución. Consultar OPERATIONS.md.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+Mantener PDF separado de JWS y añadir la constancia únicamente en la primera revisión firmada para evitar superposiciones. B-B evita dependencia de TSA. Cadenas limitadas al material local suministrado. Las comprobaciones de vigencia y confianza no sustituyen revocación.

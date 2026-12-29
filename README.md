@@ -1,8 +1,8 @@
-# SELLO · 1.1.1
+# SELLO · 1.2.0
 
 **La confianza deja huella.** [Abrir la edición local](https://sello.historiasclinicas.net/) · [Uso y respaldo](web/README.md) · [Operación y reversión](OPERATIONS.md) · [Motor nativo](motor/README.md) · [Mediciones](BENCHMARKS.md).
 
-Versión pública de evaluación. Usar muestras y claves desechables. Firma separada con Ed25519 o ML-DSA-65. La versión nativa es 1.0.0-beta.1. Las dos versiones leen evidencias SELLO JWS v1.
+Versión pública de evaluación. Usar muestras y claves desechables. Firma PDF permite integrar PAdES B-B con un certificado PKCS#12. Firma separada con Ed25519 o ML-DSA-65. La versión nativa es 1.0.0-beta.1. Las dos versiones leen evidencias SELLO JWS v1.
 
 **Recomendación** — validar un piloto de intercambio de expedientes entre dos equipos aislados. El emisor conserva los originales. El receptor recibe archivos y evidencias separadas, y coteja la clave por un canal independiente. Un resultado favorable se limita a los bytes y a la política de confianza indicada.
 

@@ -23,3 +23,7 @@ Motor 1.0 beta 1 con age, políticas firmadas, pruebas de persistencia y matriz 
 ## Versión 1.1.1 · 28 de diciembre de 2026
 
 Despliegue solicitado por Santiago. Página y descarga estática con verificación SHA-256, control de marco y contexto seguro, copias JWE, coordinación de escrituras, recuperación entre perfiles y prueba pública tras publicación.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+Firma PDF local, cofirmas, credenciales PKCS#12, anclaje opcional de confianza X.509, informe de revisiones, hoja de constancia opcional y pruebas de despliegue con PKI de laboratorio.

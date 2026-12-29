@@ -31,3 +31,7 @@ Se consideran sustitución de página, extensiones, robo de la bóveda cifrada, 
 ## Versión 1.1.1 · 28 de diciembre de 2026
 
 Ventanas concurrentes pueden perder claves si escriben sobre la misma revisión. Web Locks y comprobación de revisión protegen la actualización dentro del mismo origen. Una copia cifrada extraviada conserva valor para terceros. Mantener frase única de alta entropía, inventario y retirada distribuida.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+Se consideran certificados equivocados, credenciales caducadas, documentos manipulados y revisiones posteriores. Se limita el tiempo del worker y se exige cobertura de la última revisión al cofirmar. Una firma anterior no protege contenido añadido después. Una página de constancia copiada carece de valor sin validación de los bytes. La memoria disponible, los motores de PDF y los dispositivos comprometidos siguen siendo riesgos.

@@ -52,3 +52,7 @@ Rust CLI y HTML estático intercambian el JWS SELLO v1. La aplicación ES2022 us
 ## Versión 1.1.1 · 28 de diciembre de 2026
 
 Distribución por Pages en origen dedicado. Dos archivos idénticos permiten uso HTTPS y descarga. Backend ausente. Almacenamiento de cada origen aislado, intercambio de claves web mediante copia cifrada únicamente. Para integración institucional, el CLI administra políticas firmadas y la web aún solo coteja huellas.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+Se añade un segundo worker a la aplicación web local. LibPDF realiza guardado incremental y firma CAdES. PKIjs valida el CMS y construye una cadena con la raíz elegida para esa operación. La ruta PDF no pasa por el motor JWS ni por servicios del alojamiento. Las pruebas separadas usan pyHanko y Poppler.

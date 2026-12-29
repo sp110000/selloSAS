@@ -17,3 +17,7 @@ Ficha obligatoria por artefacto: nombre, función, versión y hash, licencia y a
 ## 1.0.0-alpha.1
 
 Rust con [dependencias fijadas](motor/Cargo.lock), OpenSSL de sistema 3.5.10 vía openssl 0.10.83, keyring 3.6.3, serde, base64, tempfile, zeroize y libc. D-Bus compilado en Linux. [Node de prueba](motor/tests/package-lock.json) queda fuera del núcleo. No se han contratado servicios. Revisar licencias transitivas, parches, SBOM y CBOM antes de distribución.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+Cliente PDF con @libpdf/core 0.5.4 (MIT), pkijs 3.4.3 y asn1js 3.1.0 (BSD-3-Clause). Versiones transitivas en web/package-lock.json y avisos incorporados en Ajustes. npm audit del cliente sin alertas conocidas en la ejecución local. pyHanko y Poppler se usan para pruebas, no se distribuyen en el HTML. Revisar avisos y licencias antes de distribución comercial.

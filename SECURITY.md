@@ -42,3 +42,7 @@ Para beta se admiten claves desechables. No usar con documentos sensibles. El CS
 ## Versión 1.1.1 · 28 de diciembre de 2026
 
 Uso público piloto con claves de prueba. Se mantienen los límites para documentos sensibles. Descarga verificable con web/release.sha256. Respaldo cifrado también requiere custodia. Ver OPERATIONS.md para incidentes, canales de distribución y restricciones del alojamiento.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+Se mantiene el uso piloto. Elegir una raíz independiente. Comprobar huellas y autorización del titular por separado. Sin información de revocación ni hora acreditada se informa incertidumbre. No firmar un documento cuyo contenido no haya sido revisado. El informe JSON puede incluir datos personales. Mantener fuera de Git los PFX, contraseñas, documentos e informes de clientes.

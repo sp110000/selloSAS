@@ -1,7 +1,5 @@
-# 1.1.1 · 28 de diciembre de 2026
+# SELLO 1.2.0 · 29 de diciembre de 2026
 
-Santiago autorizó el despliegue y la estabilización. Edición local publicada [aquí](https://sello.historiasclinicas.net/). El código se desarrolla en selloSAS. La política de GitHub Pages permite que solo main seleccione una revisión para publicar. Sin cambios de DNS ni reglas de protección. Ver [operación](OPERATIONS.md).
+[Aplicación y descarga local](https://sello.historiasclinicas.net/) con PAdES B-B en navegador, firma y cofirma X.509 y JWS en módulo separado. Revisión de producto 5ef0f3c3d2ff1f5ab317f6618d071b3605f51435, distribución d112973be5b067c2c16a4d16b2a1961990159252. SHA-256 169af386d9e148e2fd3febd93b0536b349e129912314e2237f1055f38f311b41 de ambos HTML. [Registro de publicación](https://github.com/sp110000/selloSAS/actions/runs/52468470432).
 
-Núcleo Rust 1.0 beta 1 probado en los tres sistemas de CI. Cliente web separado y compatible a través de JWS v1. Copias JWE con comprobación de huella y prevención de escrituras concurrentes. Retirada web solo local. Sin auditoría externa, acreditación, instalador firmado, PAdES ni SLA. No autorizar todavía datos sensibles. Sin coste incremental de servicios en estos ensayos.
-
-[Publicación validada](https://github.com/sp110000/selloSAS/actions/runs/52443467533) desde d1a45a431c81dc7041ade8583901353a7121159c. SHA-256 0fd9baef545a0c328e3b8cccd56f5812485562d9bb7e0c400088c89a0cba5f32. Construcción, publicación y verificación del origen final correctas.
+Motor Rust 1.0 beta 1 sin cambios. PDF funciona en el navegador, sin instalar ese motor. La prueba usa una CA temporal de laboratorio. Sin certificados comerciales incluidos, sin costes de API o servidor añadidos, sin validación en Acrobat ni acreditación. Pendiente aprobación presidencial.

@@ -1,4 +1,4 @@
-# SELLO · Edición local 1.1.1
+# SELLO · Edición local 1.2.0
 
 [Abrir SELLO](https://sello.historiasclinicas.net/) y pulsar Descargar para usar sin internet. Guarda SELLO.html, ábrelo en Chromium desde una ubicación estable y verifica el resumen de release.sha256 por un canal independiente antes del uso. La copia local requiere volver a descargar cada actualización. Las muestras públicas se encuentran en motor/vectors. Para probar sin firmar, en Verificar elige Poscuántico y selecciona ejemplo.txt y ML-DSA-65.jws de las muestras. Puedes repetirlo con Estándar y Ed25519.jws. Las huellas de muestra son públicas y solo sirven para pruebas.
 
@@ -27,3 +27,23 @@ La aplicación rechaza restauraciones sobre una clave activa o una retirada loca
 ## Controles de lanzamiento
 
 Con Playwright ejecutar python recovery.py y python concurrency.py con el mismo entorno de check.py. batch.py genera localmente 10.000 archivos sintéticos por algoritmo, ajustable mediante BATCH. smoke.py comprueba el sitio publicado, los dos resúmenes de distribución y la verificación tras desconectar el contexto. Requiere que release.sha256 corresponda a lo desplegado.
+
+## Firma PDF · 1.2.0
+
+1. Abre Firma PDF. Selecciona un PDF sin cifrar y un contenedor .p12 o .pfx protegido con contraseña. Debe incluir la clave privada, primero el certificado de firma y después los certificados intermedios necesarios. No envíes esa clave ni su contraseña al destinatario.
+2. Si tienes una raíz de confianza obtenida de forma independiente, carga su certificado X.509 de CA en formato DER o PEM. SELLO comprueba la ruta local antes de emitir la firma. Sin raíz, puede firmar y verificar integridad, pero deja la confianza sin confirmar.
+3. La firma predeterminada es invisible. Para una constancia visible, marca la casilla al firmar por primera vez. Se añade una página al final antes de firmar. La hoja forma parte del documento firmado. No es una imagen superpuesta, un campo gráfico arrastrable ni prueba por sí misma.
+4. Descarga el PDF firmado. Para cofirmar, carga el resultado con otra credencial y deja la casilla sin marcar. Cada firma cubre su propia revisión. La aplicación comprueba las firmas anteriores y la conservación de los bytes originales.
+5. En Firma PDF elige Verificar PDF y vuelve a cargar el documento. No hace falta la clave privada. Examina la revisión, huella del certificado, vigencia y cadena. El informe JSON contiene nombres y huellas, trátalo como información personal. Revisa los cambios de contenido entre revisiones aparte.
+
+Proteger y Verificar siguen destinados a las evidencias .jws. ML-DSA-65 no está integrado dentro del PDF. La opción de raíz espera una CA autofirmada, no un certificado de usuario final. Una raíz extraída del propio PDF no acredita confianza. Una cadena válida tampoco determina la autoridad del titular para obligar a una institución.
+
+### Alcance de interoperabilidad
+
+Emisión de firmas de aprobación PAdES B-B con SHA-256 y subfiltro ETSI.CAdES.detached. El lector se limita al subconjunto implementado, con una firma CMS por campo, SigningCertificateV2 con resumen SHA-256 implícito y Contents hexadecimal continuo. No certifica conformidad normativa de un PDF externo. No se evalúan cambios semánticos permitidos, todas las políticas X.509, revocación, TSA, certificados cualificados ni conservación B-LT o B-LTA. La fecha se basa en el reloj local. Se rechazan documentos cifrados, reconstruidos por recuperación de emergencia o incompatibles con guardado incremental. Para la firma se rechaza un catálogo con Perms.
+
+Los documentos PDF se leen en memoria en un worker independiente. El máximo operativo depende del equipo. El procesamiento se cancela a los 120 segundos. El límite para el PKCS#12 es 8 MiB y para una raíz 1 MiB. No se promete compatibilidad con contenedores antiguos, llaves no exportables, tarjetas, HSM ni almacenes del SO desde el navegador. Para instituciones que prohíben exportar claves, no usar esta modalidad. No se garantiza borrado físico de RAM por el navegador.
+
+### Ensayo reproducible
+
+Desde web ejecutar npm ci --ignore-scripts --no-audit --no-fund, npm run build y sha256sum -c release.sha256. Con Python, Playwright, pyHanko 0.38.2, Chromium y poppler-utils ejecutar CHROMIUM=/ruta/al/navegador python test_pdf.py. Para la misma prueba sobre el sitio publicado usar SELLO_LIVE=1. Solo se usan claves de prueba generadas localmente en cada ejecución y se desconecta el contexto antes de seleccionar los archivos. Nunca usar credenciales reales en CI. La instalación inicial requiere red o una caché preparada.

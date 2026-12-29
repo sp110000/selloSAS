@@ -21,3 +21,7 @@ La política activa define versiones aceptadas, fechas de retiro, requisitos de 
 ## Actualización del 28-12-2026 · beta
 
 La selección es explícita en ambos clientes. Se rechaza la discrepancia de perfil y la evidencia de propósito incorrecto. Una huella discordante impide confiar en la clave aunque la firma sea correcta.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+PDF usa PAdES B-B con SHA-256 y certificado X.509 de firma. JWS v1 conserva Ed25519 y ML-DSA-65. No hay sustitución automática de perfil ni firma híbrida. Firma de aprobación y certificación de documento son operaciones distintas.

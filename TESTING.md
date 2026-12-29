@@ -50,3 +50,9 @@ En Chromium sin conexión, web/check.py terminó sin errores de página ni solic
 [Matriz nativa](https://github.com/sp110000/selloSAS/actions/runs/52441731232) con OpenSSL bundled. Cada uno de los tres sistemas completó 3 pruebas Rust y 115 invocaciones CLI con llavero temporal o del agente de CI. No demuestra persistencia tras reinicio del SO ni rendimiento en Mac Intel.
 
 En Linux Chromium se repitieron check.py, recovery.py y concurrency.py. Se verificó restauración en un segundo perfil, rechazo de frase errónea, huella equivocada, restauración sobre identidad activa o retirada, almacén dañado y contención de dos ventanas. npm audit no informó avisos web en el momento del ensayo. La primera prueba HTTPS de la actualización encontró dos botones Verificar y falló en el selector. Se precisó el control y se [confirmó el dominio real](https://github.com/sp110000/selloSAS/actions/runs/52443355566) con Chrome, ambas descargas y verificación sin red. Ver web/README.md.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+[Prueba de integración](https://github.com/sp110000/selloSAS/actions/runs/52468409136). El navegador sin red generó un PDF firmado con RSA 2048 y hoja adicional. ECDSA P-256 cofirmó sin alterar el prefijo previo. pyHanko validó integridad y confianza contra una CA sintética y pdfsig confirmó las firmas. Se probaron ausencia de firma, clave incorrecta, expiración, falta de raíz, raíz distinta, cofirma con hoja adicional, PDF malformado, un byte cambiado y datos añadidos. Pasaron las regresiones locales check.py, recovery.py y concurrency.py. Ver web/README.md.
+
+La [prueba posterior al despliegue](https://github.com/sp110000/selloSAS/actions/runs/52468470432/job/162314576745) confirmó en Chrome Ed25519 y ML-DSA-65, firma PDF RSA y cofirma EC con red bloqueada después de abrir el sitio. Ambos validadores confirmaron integridad de las revisiones en las muestras generadas.

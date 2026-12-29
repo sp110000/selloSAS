@@ -1,4 +1,4 @@
-# SELLO · Manual de operación 1.1.1
+# SELLO · Manual de operación 1.2.0
 
 ## Superficie publicada
 
@@ -24,3 +24,9 @@ El piloto no debe recibir secretos reales o evidencia sensible hasta completar r
 ## Límites de uso
 
 Firmar separadamente preserva el contenido original. El archivo JWS acompaña al original. Los archivos con extensión .jws se clasifican como evidencias en la interfaz. La identidad legal, la vigencia del documento, la fecha acreditada, la veracidad y el cumplimiento institucional no se infieren de la coincidencia de una firma. Probar reloj, rotación, retiro, rendimiento de disco y restauración en cada institución antes de firmar documentos reales.
+
+## Verificación de PDF
+
+La edición 1.2 añade firma incremental con certificado institucional aportado localmente. La salida es otro PDF con las revisiones previas preservadas. Usar Firma PDF para comprobarlo y Proteger para evidencias JWS separadas. Ver web/README.md para formatos, restricciones y pruebas. Una reversión a 1.1.1 elimina la opción PDF de la interfaz. Conservar las copias firmadas para verificación independiente.
+
+El flujo de producción ejecuta web/test_pdf.py antes de subir el artefacto y después de publicarlo con SELLO_LIVE=1. La prueba en vivo comprueba el resumen de la aplicación, desconecta Chrome y usa PKI sintética. Si se cambia de navegador, proveedor PKCS#12 o política de CA, repetir las pruebas de aceptación con credenciales institucionales de laboratorio.

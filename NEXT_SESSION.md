@@ -1,5 +1,5 @@
-# Continuidad · 1.1.1
+# Continuidad · 1.2.0
 
-Leer OPERATIONS.md y comprobar la revisión de publicación, el SHA-256 y los tres jobs de main. Respetar la separación entre desarrollo en selloSAS y publicación autorizada. Reproducir smoke.py con las muestras públicas.
+Mantener desarrollo en selloSAS y publicación protegida en main. Leer CURRENT_STATUS.md, OPERATIONS.md y web/README.md. Conservar el lector JWS v1 y el HTML autónomo. Repetir las pruebas de PDF antes y después de cualquier publicación con credenciales sintéticas. No solicitar contraseñas ni claves de clientes.
 
-Prioridad antes de ampliar funciones: simulacro de reversión y pérdida de dispositivo, validación en Mac Intel con disco físico, accesibilidad, Firefox y Safari, revisión independiente de cliente, formato y gestión de claves. Mantener pendiente migración desde proc-macro-error2. No extrapolar pruebas sintéticas ni la matriz hospedada. Mantener presupuesto cero. Para 1.2 validar alcance y licencias de PDF y certificados antes de comprometer interoperabilidad.
+Priorizar validación con cadenas intermedias y políticas reales de entidades, comprobadores adicionales, rendimiento en Mac Intel y revisión de seguridad del procesamiento PDF. El resultado criptográfico no establece la identidad ni habilita contratación. Solicitar aprobación de la fase 1.2 antes de iniciar 1.3. Sin compras de servicios.

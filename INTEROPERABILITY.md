@@ -20,3 +20,7 @@ Evaluar ASiC-E según [ETSI EN 319 162-1](https://www.etsi.org/deliver/etsi_en/3
 ## Actualización del 28-12-2026 · beta
 
 Lectura bidireccional comprobada entre Rust/OpenSSL y Chromium/Noble para los dos perfiles JWS v1. No se extiende a otras serializaciones JOSE, certificados, PAdES ni otros navegadores.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+Comprobadas salidas del navegador con pyHanko y pdfsig. Perfil implementado y límites en web/README.md. No se ha probado Acrobat ni una credencial de una entidad acreditada. El verificador integrado no es un validador universal de PAdES.

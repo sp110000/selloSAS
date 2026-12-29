@@ -44,3 +44,7 @@ Orden de validación Windows, macOS, Linux, verificador web, Android, iOS. Mante
 ## Versión 1.1.1 · 28 de diciembre de 2026
 
 1.1.1 disponible para piloto. Priorizar ejercicios de recuperación y revisión de seguridad antes de habilitar uso sensible. Pendientes los entregables corporativos y de interoperabilidad indicados en NEXT_SESSION.md.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+1.2.0 implementa firma, cofirma, revisión PDF y carga de certificados. Pendientes ensayos con proveedores institucionales y visores adicionales antes de uso sensible. No avanzar a 1.3 sin aprobación.

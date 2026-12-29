@@ -17,3 +17,7 @@ CLI con bóveda age scrypt log N 17 y frase por terminal. Web con semilla cifrad
 ## Versión 1.1.1 · 28 de diciembre de 2026
 
 Copia .sello-key versión sello.key.v1. El token JWE se conserva cifrado con su frase original. Al restaurar se exige el algoritmo, huella independiente y descifrado correcto, y se deriva la identidad para cotejarla antes de guardar. La retirada no anula respaldos externos. Ver web/README.md.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+PKCS#12 protegido de un solo uso. Se vacía el selector y el campo de contraseña, se limpia la copia de bytes del contenedor en el worker y se termina ese worker. No se guarda el PFX en el almacén de claves web. No se garantiza borrado de todas las copias internas. No exportar llaves sujetas a restricciones institucionales.

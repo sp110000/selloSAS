@@ -43,3 +43,7 @@ Nueva autorización para llegar al MVP. La orden mantiene procesamiento local y 
 ## Versión 1.1.1 · 28 de diciembre de 2026
 
 Autorización del fundador para publicación y estabilización. Entrega pública 1.1.1 para evaluación. Las funciones institucionales conservan sus criterios de aceptación.
+
+## 1.2.0 · 29 de diciembre de 2026
+
+Santiago aprobó 1.1 y autorizó implementación y despliegue de 1.2. El alcance cubre PAdES local con credenciales existentes. No incluye emisión de certificados institucionales ni acreditación.
