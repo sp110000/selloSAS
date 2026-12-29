@@ -95,12 +95,25 @@ async function inspect(pdf,data,root){
  requirePdf(new Set(records.map(x=>x.coverage)).size===records.length,'Firmas duplicadas en una misma revisión.')
  return records
 }
-export async function processPdf({file,pfx,password,ca,mode,visible}){
+export async function processPdf({file,pfx,password,ca,mode,visible,png,mm,where,pages}){
  const root=await anchor(ca)
  const meta={revocation:'Desconocida',time:'Sin sello temporal acreditado',root:root?hex(await hash(root.toSchema().toBER(false))):null}
  let source=await bytes(file)
  const pdf=await load(source)
  const prior=await inspect(pdf,source,root)
+ if(mode==='stamp'){
+  requirePdf(!prior.length&&!/\/(ByteRange|DocMDP)\b/.test(new TextDecoder('latin1').decode(source)),'Este PDF contiene firmas o restricciones. Usa el original sin firmar.')
+  const all=pdf.getPages(),size=mm*72/25.4,image=pdf.embedPng(png)
+  requirePdf(all.length>0)
+  for(const page of pages===2?all:[pages?all.at(-1):all[0]]){
+   const w=page.width-size,h=page.height-size
+   requirePdf(w>=36&&h>=36&&!page.rotation,'Página girada o demasiado pequeña.')
+   page.drawImage(image,{width:size,height:size,x:where===2?w/2:where%2?18:w-18,y:where===2?h/2:where>2?h-18:18})
+  }
+  const out=await pdf.save()
+  await load(out)
+  return {out}
+ }
  const covered=prior.at(-1)?.coverage===source.length
  if(mode==='verify')return {...meta,records:prior,covered,digest:hex(await hash(source)).toLowerCase()}
  requirePdf(mode==='sign'&&pfx&&password,'Selecciona un PKCS#12 protegido y escribe su contraseña.')
