@@ -31,3 +31,7 @@ Firma PDF local, cofirmas, credenciales PKCS#12, anclaje opcional de confianza X
 ## 1.3.0 · 29 de diciembre de 2026
 
 SELLO Verifica admite documentos con firma integrada o separada, generación y lectura de QR de imagen, referencia de revisión, informes PDF y JSON y ensayos de regresión sin red.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+Nueva vista Forense, comparación de páginas, texto y valores, mapa PNG, superposición, OCR español local y exportación PDF y JSON. El acceso Comparar conserva su operación SHA-256.

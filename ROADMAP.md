@@ -52,3 +52,7 @@ Orden de validación Windows, macOS, Linux, verificador web, Android, iOS. Mante
 ## 1.3.0 · 29 de diciembre de 2026
 
 1.3 incorpora lectura de imágenes QR, flujo ciudadano e informes. Pendientes pruebas ópticas y de accesibilidad con usuarios. Mantener la aprobación antes de 1.4.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+1.4.0 cubre el cotejo forense inicial con referencia. Para ampliar, validar documentos reales anonimizados y reunir evidencia de precisión y consumo antes de ofrecer análisis pericial. Pendientes registro geométrico, OCR multilingüe y análisis profundo de objetos PDF. No iniciar 1.5 sin aprobación.

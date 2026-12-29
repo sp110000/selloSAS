@@ -51,3 +51,7 @@ Santiago aprobó 1.1 y autorizó implementación y despliegue de 1.2. El alcance
 ## 1.3.0 · 29 de diciembre de 2026
 
 Se retoma el desarrollo en la fase 1.3 tras la indicación de continuar. Se mantiene la identidad aprobada, la ejecución offline y la separación entre integridad y confianza. La propuesta de análisis forense corresponde a 1.4.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+La indicación de continuar se interpretó como aprobación de 1.3 e inicio de 1.4. La edición mantiene procesamiento local y activos de lectura en el HTML, sin APIs ni licencias de pago. Mantener pendiente la autorización de 1.5.

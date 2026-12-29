@@ -1,4 +1,4 @@
-# SELLO · Manual de operación 1.3.0
+# SELLO · Manual de operación 1.4.0
 
 ## Superficie publicada
 
@@ -34,3 +34,9 @@ El flujo de producción ejecuta web/test_pdf.py antes de subir el artefacto y de
 ## Verificación de QR e informes
 
 Desde 1.3.0 ejecutar también web/test_verifica.py con la misma versión de Playwright. Se comprueba generación y lectura en Chrome antes y después de la publicación. Las imágenes de prueba se generan digitalmente. Falta medir lectura de impresiones, fotografías con inclinación, baja iluminación y degradación. Para soporte no solicitar documentos privados, informes ni códigos reales. Probar con datos desechables. No usar un QR de una revisión anterior para validar un PDF cofirmado.
+
+## Lanzamiento de Forense
+
+A partir de 1.4.0 ejecutar test_forensic.py antes y después de la publicación. El agente de pruebas necesita Node y las dependencias de web para fabricar el corpus. Conservar release.sha256 junto a la revisión distribuida. No publicar los archivos de ensayo ni las dependencias de desarrollo. Los modelos y ejecutables locales están dentro del HTML. Para actualizar una copia antigua, hacer respaldo de claves, comprobar la nueva descarga y mantener la misma ruta y perfil. No borrar datos de navegador.
+
+Usar de preferencia una copia local revisada en Chrome actualizado y un perfil de pruebas sin extensiones. El navegador recibe material no confiable y procesa imágenes y fuentes. Ante un consumo excesivo cancelar, cerrar la pestaña si es necesario y conservar los originales. Recopilar solo versión, navegador y dimensiones de prueba. Nunca solicitar documentos sensibles para reproducir incidencias.

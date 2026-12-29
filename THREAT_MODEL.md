@@ -39,3 +39,7 @@ Se consideran certificados equivocados, credenciales caducadas, documentos manip
 ## 1.3.0 · 29 de diciembre de 2026
 
 Sustituir documento, evidencia y QR a la vez puede conservar coherencia matemática con una clave desconocida. Solicitar la huella o raíz por una vía independiente. Una imagen puede revelar una firma pública o un resumen correlacionable. El máximo comprimido es 16 MiB, la decodificación puede consumir más memoria. Las pruebas sintéticas no miden rendimiento en fotografías reales.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+Fuentes, objetos comprimidos, imágenes grandes, PDFs dañados y archivos con capas pueden provocar vistas incompletas o consumo elevado. Se limita la resolución y hay cancelación y temporizador de inactividad. La decodificación inicial y las tareas sincrónicas pueden agotar memoria o bloquear antes de llegar a esos controles. No tratar esta versión como entorno aislado acreditado para evidencia hostil.

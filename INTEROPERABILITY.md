@@ -28,3 +28,7 @@ Comprobadas salidas del navegador con pyHanko y pdfsig. Perfil implementado y l�
 ## 1.3.0 · 29 de diciembre de 2026
 
 El contenido SELLO:1 es un formato de transporte específico de la aplicación, explicado en web/README.md. No es un estándar de verificación de terceros. No cambia PAdES ni los archivos de evidencia JWS. Los informes PDF son copias informativas sin firma.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+Los mapas usan PNG. El resumen PDF no contiene una firma. El JSON incluye huellas SHA-256 hexadecimales, metadatos y posiciones de página. No cambia los formatos JWS ni PAdES. Las representaciones dependen de fuentes disponibles y navegador.

@@ -60,3 +60,7 @@ La [prueba posterior al despliegue](https://github.com/sp110000/selloSAS/actions
 ## 1.3.0 · 29 de diciembre de 2026
 
 En Chromium pasaron check.py, concurrency.py, recovery.py y test_verifica.py. En la [compilación de selloSAS](https://github.com/sp110000/selloSAS/actions/runs/52479891359) Chrome completó PAdES y los tres formatos de QR con la red del navegador desactivada. Se contrastaron claves indicadas y desconocidas, intercambio de evidencia ML-DSA, PDF distinto y contenido textual del informe. Se usaron imágenes PNG digitales de prueba. No se ensayaron capturas de cámara reales.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+En Chromium local, test_forensic.py comprobó una modificación de un píxel con coordenadas [73,28,73,28], imagen idéntica, cambios numéricos de texto, imágenes con OCR, PDF con páginas en otra posición, modificada, añadida y eliminada, dos PDF compuestos por imágenes con OCR, exportación de mapa, lectura del informe mediante pdftotext, JSON, cancelación y ancho de 390 px. Regresión local correcta de check.py, test_pdf.py y test_verifica.py. El corpus determinista es pequeño y no mide sensibilidad o precisión forense en documentos reales. Ver web/README.md.

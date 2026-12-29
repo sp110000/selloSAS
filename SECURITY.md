@@ -50,3 +50,7 @@ Se mantiene el uso piloto. Elegir una raíz independiente. Comprobar huellas y a
 ## 1.3.0 · 29 de diciembre de 2026
 
 Un QR es entrada no confiable. El lector restringe formato y tamaño y no navega a enlaces. Se exige la firma o su evidencia además del original. La imagen no se usa como anclaje de identidad. La confianza se evalúa por separado. No se deben compartir informes ni QR de documentos privados por canales abiertos.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+La política de contenidos incorpora wasm-unsafe-eval para WebAssembly y fuentes de datos o Blob. Los scripts siguen restringidos por SHA-256 y las conexiones por connect-src none. El renderizado no ejecuta el JavaScript incrustado en un documento. El aislamiento de workers no protege frente a todos los fallos del navegador. Las copias de análisis, las huellas y los informes requieren protección.

@@ -60,3 +60,7 @@ Se añade un segundo worker a la aplicación web local. LibPDF realiza guardado 
 ## 1.3.0 · 29 de diciembre de 2026
 
 Verificar envía un PDF único al lector PAdES y las parejas de archivos al worker JWS. qr.js genera y decodifica códigos de la aplicación en memoria. report.js usa un worker PDF temporal. El núcleo Rust conserva el formato JWS v1 y no se modifica.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+Forense se ejecuta en el cliente estático. PDF.js utiliza workers Blob para analizar documentos, canvas para rasterización, Tesseract LSTM en WebAssembly en un worker independiente y jsdiff para texto. La interfaz permite seleccionar páginas y exportar hallazgos. No se modifica la CLI. La descarga integra el motor y el modelo de español. Conservar la política de conexiones deshabilitadas.

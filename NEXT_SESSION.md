@@ -1,5 +1,5 @@
-# Continuidad · 1.3.0
+# Continuidad · 1.4.0
 
-Leer CURRENT_STATUS.md, OPERATIONS.md y web/README.md. Desarrollo en selloSAS, distribución en main fijando el commit validado en los dos checkout. Ejecutar check.py, test_pdf.py, test_verifica.py, recovery.py y concurrency.py. Verificar después de publicar que smoke.py y las pruebas SELLO_LIVE=1 pasan.
+Revisar CURRENT_STATUS.md, OPERATIONS.md, FORENSICS.md y web/README.md. Mantener desarrollo en selloSAS y publicación autorizada mediante main. No incorporar al repositorio evidencias privadas ni claves. Verificar todos los perfiles y repetir el corpus forense en el origen publicado y fuera de línea.
 
-Antes de uso sensible, medir impresiones y fotografías, accesibilidad, interoperabilidad con proveedores reales y rendimiento en Mac Intel. Revisar riesgos en THREAT_MODEL.md. No incorporar claves privadas, contraseñas ni documentos de producción. Esperar aprobación de 1.3 para iniciar SELLO FORENSE.
+Priorizar mediciones en Mac Intel y validación de documentos con inclinación, compresión, fuentes especiales, formularios y escaneos complejos. Mantener separadas integridad, análisis visual, identidad y contenido. Esperar aprobación para iniciar Custodia 1.5.

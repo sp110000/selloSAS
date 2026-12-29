@@ -1,4 +1,4 @@
-# SELLO · Edición local 1.3.0
+# SELLO · Edición local 1.4.0
 
 [Abrir SELLO](https://sello.historiasclinicas.net/) y pulsar Descargar para usar sin internet. Guarda SELLO.html, ábrelo en Chromium desde una ubicación estable y verifica el resumen de release.sha256 por un canal independiente antes del uso. La copia local requiere volver a descargar cada actualización. Las muestras públicas se encuentran en motor/vectors. Para probar sin firmar, en Verificar elige Poscuántico y selecciona ejemplo.txt y ML-DSA-65.jws de las muestras. Puedes repetirlo con Estándar y Ed25519.jws. Las huellas de muestra son públicas y solo sirven para pruebas.
 
@@ -71,3 +71,17 @@ Informe PDF genera un resumen legible sin firma y con hora local. Para lotes se 
 ### Pruebas
 
 Reutiliza el entorno de test_pdf.py y ejecuta python web/test_verifica.py con CHROMIUM configurado. Usa SELLO_LIVE=1 para cargar el sitio publicado y comparar el resumen antes de bloquear la red. La prueba genera documentos, credenciales temporales e imágenes QR y comprueba los textos de los informes con pdftotext.
+
+## SELLO Forense · 1.4.0
+
+1. En Forense selecciona el original y la copia a revisar. También puedes soltarlos juntos, revisar el orden e intercambiarlos. Comparar conserva el cotejo rápido SHA-256 para cualquier archivo y ofrece un acceso al análisis detallado.
+2. Usa dos PDF, imágenes PNG, JPEG, BMP o WebP, o dos textos UTF-8 con extensión TXT, CSV, JSON, XML, MD o LOG. Las imágenes se tratan como una página. Puedes comparar una imagen con un PDF. Las animaciones y estructuras internas de contenedores no se analizan.
+3. Para documentos escaneados, activa OCR en español antes de analizar. Se aplica a las páginas sin texto extraíble. La primera inicialización puede tardar más. Revisa los caracteres reconocidos, especialmente cifras, fechas y nombres. Las columnas, la orientación y la calidad de entrada influyen.
+4. Revisa cada pareja en Páginas comparadas. Alterna entre Original, Copia, Mapa y Superponer. En esta última opción el deslizador controla la opacidad. El mapa rojo identifica píxeles diferentes en la representación. El marco muestra los extremos globales en coordenadas de imagen, no polígonos independientes. Los cambios de texto se marcan como supresiones e inserciones.
+5. Guarda el mapa PNG por pareja, el informe PDF de resumen o los datos JSON con huellas, metadatos disponibles, dimensiones y coordenadas. Son resultados informativos sin firma. Los archivos pueden contener información sensible. Limpiar descarta la selección y la sesión de análisis.
+
+Para cotejar una firma utiliza Verificar. El resultado forense no acredita al emisor ni determina autenticidad, intención o fraude. La documentación técnica y las limitaciones constan en FORENSICS.md.
+
+### Ensayo sin red
+
+Instala dependencias en web con npm ci --ignore-scripts --no-audit --no-fund. Ejecuta npm run build y sha256sum -c release.sha256. Con Playwright, Chromium y pdftotext disponibles, ejecuta CHROMIUM=/ruta/al/navegador python test_forensic.py. SELLO_LIVE=1 activa la descarga y comprobación de la versión publicada antes de desconectar el contexto. Solo se usan archivos sintéticos. Node genera los PDF del ensayo. El usuario final solo necesita el HTML y un navegador compatible.

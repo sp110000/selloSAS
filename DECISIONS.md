@@ -39,3 +39,7 @@ Mantener PDF separado de JWS y añadir la constancia únicamente en la primera r
 ## 1.3.0 · 29 de diciembre de 2026
 
 Mantener QR externo para evitar reescribir un documento firmado. Usar referencia de la evidencia cuando esta no cabe en un QR. Los informes PDF locales facilitan lectura e impresión. No hay registro público, identificadores de rastreo ni API.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+Integrar español y OCR local para mantener redes aisladas. Preferir análisis por página con renderizado bajo demanda, sin subir capturas. Comparar contenido rasterizado y texto extraído por separado del SHA-256 de los originales. Mostrar posiciones cambiadas sin atribuir intención ni garantizar correspondencia.

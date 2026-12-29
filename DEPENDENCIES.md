@@ -25,3 +25,7 @@ Cliente PDF con @libpdf/core 0.5.4 (MIT), pkijs 3.4.3 y asn1js 3.1.0 (BSD-3-Clau
 ## 1.3.0 · 29 de diciembre de 2026
 
 Se fijan qrcode-generator 2.0.4 y jsqr 1.4.0. Licencias y atribuciones incluidas en Ajustes. npm audit --omit=dev informó cero vulnerabilidades conocidas en la ejecución local. Esto no sustituye una auditoría independiente.
+
+## 1.4.0 · 29 de diciembre de 2026
+
+PDF.js pdfjs-dist 6.5.438, tesseract.js-core 6.1.2, @tesseract.js-data/spa 1.0.0 con 4.0.0_best_int y diff 10.0.1. Versiones fijadas en web/package-lock.json. Incluidos avisos locales. npm audit --omit=dev sin alertas conocidas al ejecutar el ensayo. Auditar procedencia de los datos y obligaciones de redistribución antes de venta.
