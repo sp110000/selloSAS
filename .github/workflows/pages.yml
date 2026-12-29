@@ -1,4 +1,4 @@
-name: SELLO Pages
+name: SELLO validar compilación
 on:
   push:
     branches: [selloSAS]
@@ -21,7 +21,7 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/site.json"
           jq '{cname,build_type,source,https_enforced}' "$RUNNER_TEMP/site.json"
-          jq -e '.cname=="sello.historiasclinicas.net"' "$RUNNER_TEMP/site.json"
+          jq -e '.cname=="sello.historiasclinicas.net" and .https_enforced==true' "$RUNNER_TEMP/site.json"
           echo "Destino $(jq -r '[.build_type,.source.branch,.source.path,.https_enforced]|join(" ")' "$RUNNER_TEMP/site.json")" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
         with:
@@ -39,15 +39,3 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
-  publish:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deploy

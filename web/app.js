@@ -22,7 +22,30 @@ const ids=[0,1,2,3,5,6,7]
 const algs=['Ed25519','ML-DSA-65']
 let page=0,alg=storage.get('alg',algs[0]),dark=storage.get('dark',false),files=[],rows=[],busy=false,paused=false,worker,abort,warning='',pin='',offset=0
 if(!algs.includes(alg))alg=algs[0]
-const keys=()=>storage.get('keys',[])
+const validKey=k=>k&&algs.includes(k.alg)&&typeof k.fp==='string'&&/^[\w-]{43}$/.test(k.fp)&&
+ (k.retired===true||(typeof k.token==='string'&&k.token.length<4096&&k.token.split('.').length===5))
+let corrupt=false
+function keys(){
+ try{
+  const raw=localStorage.getItem('sello1:keys')
+  const list=raw===null?[]:JSON.parse(raw)
+  if(!Array.isArray(list)||!list.every(validKey)||algs.some(a=>list.filter(k=>k.alg===a&&!k.retired).length>1))throw Error()
+  return list
+ }catch{corrupt=true;return []}
+}
+function revision(){
+ const v=JSON.stringify(keys())
+ if(corrupt)throw Error('Almacén inaccesible o dañado. No se sobrescribió. Comprueba los permisos y tu copia de seguridad.')
+ return v
+}
+let shown
+async function commitKeys(prev,next){
+ if(!navigator.locks)throw Error('El navegador no permite coordinar cambios de claves. Usa un navegador compatible.')
+ await navigator.locks.request('sello-keys',()=>{
+  if(cancelled||revision()!==prev)throw Error('El almacén cambió o se canceló la operación. Vuelve a revisar tus claves.')
+  storage.set('keys',next)
+ })
+}
 const current=()=>keys().find(k=>k.alg===alg&&!k.retired)
 function nav(n){page=n;warning='';render();window.scrollTo(0,0)}
 function themes(){return '<div class="seg">'+['Claro','Oscuro'].map((x,i)=>'<button aria-label="'+x+'" aria-pressed="'+(!!i===dark)+'" data-action="theme'+i+'">'+icon(9+i)+'<span>'+x+'</span></button>').join('')+'</div>'}
@@ -30,11 +53,13 @@ function profile(){return '<label>Perfil de protección<select id="profile">'+al
 const title=(t,p)=>'<h1>'+t+'</h1><p>'+p+'</p>'
 const password='<label>Frase de protección<input type="password" id="password" autocomplete="off" spellcheck="false"></label>'
 function identity(){
- return title('Identidad','Estas claves solo están disponibles en este navegador.')+box('<div class="modes">'+profile()+'</div><p>Usa una frase única de al menos 16 caracteres. La necesitarás para cada lote.</p><p class="notice">Si borras los datos del navegador o pierdes tu frase, no podrás volver a firmar con esta clave. No uses una ventana privada.</p><div class="section">'+password+'<label>Repite la frase<input id="confirm" type="password" autocomplete="off"></label></div>'+btn('create',current()?'Rotar clave':'Crear clave',8,'btn'))+
- keys().map((k,i)=>box(line('<div>'+keyView(k)+'</div>',tag(k.retired?'Retirada localmente':'Disponible',k.retired?'neutral':'ok'))+'<div class="actions left">'+btn('public'+i,'Guardar huella',12)+(k.retired?'':btn('retire'+i,'Retirar',null,'link'))+'</div>')).join('')+
+ return title('Identidad','Estas claves solo están disponibles en este navegador.')+box('<div class="modes">'+profile()+'</div><p>Usa una frase única de al menos 16 caracteres. La necesitarás para cada lote.</p><p class="notice">Guarda una copia cifrada tras crear la clave y conserva la frase por separado. Si pierdes la frase no hay recuperación. Evita la navegación privada.</p><div class="section">'+password+'<label>Repite la frase<input id="confirm" type="password" autocomplete="off"></label></div>'+btn('create',current()?'Rotar clave':'Crear clave',8,'btn'))+
+ keys().map((k,i)=>box(line('<div>'+keyView(k)+'</div>',tag(k.retired?'Retirada localmente':'Disponible',k.retired?'neutral':'ok'))+'<div class="actions left">'+btn('public'+i,'Guardar huella',12)+(k.retired?'':btn('backup'+i,'Copia cifrada',8)+btn('retire'+i,'Retirar',null,'link'))+'</div>')).join('')+
+ box('<h2>Restaurar una clave</h2>'+help('Selecciona la copia cifrada del perfil elegido. Introduce su frase original arriba, una sola vez. Confirma la huella que guardaste por separado. No se reemplazarán claves activas ni se reactivarán claves retiradas aquí.')+'<label>Copia de SELLO<input type="file" id="backup" accept=".sello-key"></label><label>Huella esperada<input id="expected" autocomplete="off" spellcheck="false"></label>'+btn('restore','Restaurar',8))+
  help('Comparte la huella por una vía distinta de la usada para enviar el documento. El nombre del emisor no queda acreditado por una clave local.')
 }
-function home(){return title('Protección documental','Protege, verifica y compara archivos en tu equipo.')+'<div class="hero">'+waves()+btn('zoom',seal,null,'sealbtn')+'<h2>Arrastra aquí tus archivos</h2><p>O elige una acción para seleccionarlos</p><div class="actions">'+btn('page1','Proteger',8,'btn')+btn('page2','Verificar',2)+btn('page3','Comparar',3)+'</div></div>'+
+const offline=()=>location.protocol==='https:'?'<a class="offline" download="SELLO.html" href="./SELLO.html">Descargar para usar sin internet</a>':''
+function home(){return offline()+title('Protección documental','Protege, verifica y compara archivos en tu equipo.')+'<div class="hero">'+waves()+btn('zoom',seal,null,'sealbtn')+'<h2>Arrastra aquí tus archivos</h2><p>O elige una acción para seleccionarlos</p><div class="actions">'+btn('page1','Proteger',8,'btn')+btn('page2','Verificar',2)+btn('page3','Comparar',3)+'</div></div>'+
  line('<h2>Actividad de esta sesión</h2>',rows.length?btn('page5','Ver resultados',11,'link'):'')+
  (rows.length?preview(rows.slice(-3).reverse()):box(line('<div>'+icon(2)+'<h3>Todo se procesa en tu equipo</h3><p>Conserva el original y su archivo de firma juntos. Puedes comprobarlos sin conexión.</p></div>',btn('page4','Mis claves',5,'link'))))+
  help('La firma permite detectar cambios posteriores. No impide que alguien edite una copia.')}
@@ -64,10 +89,12 @@ function results(){
  line(offset?btn('prev','Anterior'):'',offset+40<rows.length?btn('next','Siguiente'):'')+
  '<p>Una diferencia puede indicar que se eligió otro archivo. No demuestra fraude.</p>':box('Aún no hay resultados.'))
 }
-function settings(){return title('Ajustes','SELLO · MVP local 1.1 beta')+box(line('<h3>Apariencia</h3>',themes()))+box('<h2>Datos locales</h2><p>Las claves se guardan cifradas en este perfil del navegador. Los originales no se suben. La recuperación opcional guarda evidencias sin originales.</p><p>Esta versión crea evidencias separadas. No inserta firmas PDF ni consulta certificados en línea.</p>'+btn('purge','Borrar avances de lotes')+btn('licenses','Licencias de software',12,'link'))}
+function settings(){return title('Ajustes','SELLO · Edición local 1.1.1')+box(line('<h3>Apariencia</h3>',themes()))+box('<h2>Datos locales</h2><p>Las claves se guardan cifradas en este perfil del navegador. Los originales no se suben. La recuperación opcional guarda evidencias sin originales.</p><p>Esta versión crea evidencias separadas. No inserta firmas PDF ni consulta certificados en línea.</p>'+btn('purge','Borrar avances de lotes')+btn('licenses','Licencias de software',12,'link'))}
 function render(){
+ shown=JSON.stringify(keys())
+ if(corrupt)warning='Almacén local inaccesible o dañado. Se bloqueó la escritura de claves. Aún puedes verificar archivos.'
  document.body.className=dark?'dark':''
- app.innerHTML='<aside><div class="brand">'+seal+'SELLO</div><div class="group">ESPACIO DE TRABAJO</div>'+pages.map((x,i)=>(i===4?'<div class="group">GESTIÓN</div>':i===6?'<div class="end">':'')+btn('page'+i,x,ids[i],i===page?'active':'')).join('')+'<small>SELLO · 1.1 beta<br>La confianza deja huella.</small></div></aside><main><header><div class="flex crumb">'+icon(ids[page])+pages[page]+'</div><select id="mobile" aria-label="Pantalla">'+pages.map((v,i)=>'<option '+(page===i?'selected':'')+'>'+v+'</option>').join('')+'</select><div class="flex"><span class="tag">'+icon(8)+'Modo local</span>'+themes()+'</div></header><section class="content">'+[home,selection,selection,selection,identity,results,settings][page]()+'<p id="warning" class="notice" role="alert">'+esc(warning)+'</p></section></main>'
+ app.innerHTML='<aside><div class="brand">'+seal+'SELLO</div><div class="group">ESPACIO DE TRABAJO</div>'+pages.map((x,i)=>(i===4?'<div class="group">GESTIÓN</div>':i===6?'<div class="end">':'')+btn('page'+i,x,ids[i],i===page?'active':'')).join('')+'<small>SELLO · 1.1.1<br>La confianza deja huella.</small></div></aside><main><header><div class="flex crumb">'+icon(ids[page])+pages[page]+'</div><select id="mobile" aria-label="Pantalla">'+pages.map((v,i)=>'<option '+(page===i?'selected':'')+'>'+v+'</option>').join('')+'</select><div class="flex"><span class="tag">'+icon(8)+'Modo local</span>'+themes()+'</div></header><section class="content">'+[home,selection,selection,selection,identity,results,settings][page]()+'<p id="warning" class="notice" role="alert">'+esc(warning)+'</p></section></main>'
 }
 function show(html,zoom=false){dialog.className=zoom?'zoom':'';dialog.innerHTML=html+btn('close','Cerrar',null,'link');dialog.showModal()}
 function progress(){dialog.className='';dialog.innerHTML='<h2 id="progress">Procesando en el equipo</h2><progress max="1"></progress><p id="detail" aria-live="polite"></p>'+btn('pause','Pausar')+btn('stop','Cancelar',null,'link');dialog.showModal()}
@@ -97,8 +124,28 @@ function tasks(){
  return jobs
 }
 let cancelled=false
+async function restore(){
+ const f=$('#backup').files[0],pass=$('#password').value,fp=$('#expected').value.trim()
+ if(current())throw Error('Este perfil ya tiene una clave activa.')
+ if(!f||f.size>8192||!pass||!/^[\w-]{43}$/.test(fp))throw Error('Revisa la copia, la frase y la huella de 43 caracteres.')
+ const prev=revision()
+ if(prev!==shown||keys().some(k=>k.fp===fp))throw Error('Almacén modificado o clave retirada en este navegador.')
+ busy=true;cancelled=false
+ try{
+  const data=JSON.parse(await f.text())
+  if(data.type!=='sello.key.v1'||!validKey(data)||data.retired||data.alg!==alg||data.fp!==fp)throw Error('Copia, perfil o huella incorrectos.')
+  const vault={alg,fp,token:data.token}
+  worker=new Worker(workerURL);progress()
+  await ask({op:'unlock',password:pass,alg,vault})
+  await commitKeys(prev,[vault,...JSON.parse(prev)])
+  warning='Clave restaurada y huella comprobada.'
+ }catch(e){if(e instanceof SyntaxError)throw Error('Formato de copia incorrecto.');throw e}
+ finally{worker?.terminate();worker=null;busy=false;dialog.close();render()}
+}
 async function operate(create){
  if(busy)return
+ const prevKeys=create||page===1?revision():null
+ if(prevKeys!==null&&shown!==prevKeys)throw Error('Las claves cambiaron. Actualiza la página.')
  const pass=$('#password')?.value
  if(create){
   if(!pass||pass.length<16||pass!==$('#confirm').value)throw Error('Las frases deben coincidir y tener al menos 16 caracteres.')
@@ -114,7 +161,7 @@ async function operate(create){
   if(create){
    const v=await ask({op:'create',password:pass,alg})
    const prev=keys().map(k=>k.alg===alg?{alg:k.alg,fp:k.fp,retired:true}:k)
-   storage.set('keys',[v,...prev])
+   await commitKeys(prevKeys,[v,...prev])
    warning='Clave creada en este navegador. Comparte solo la huella pública.'
    return
   }
@@ -136,6 +183,7 @@ async function operate(create){
      key='checkpoint:'+vault.fp+':'+btoa(String.fromCharCode(...id))
     }
     const result=await ask({op:['','sign','verify','compare'][page],file,ev,alg,pin,cached:key&&storage.get(key)})
+    if(page===1&&revision()!==prevKeys){warning='Clave modificada durante el lote. Operación detenida.';break}
     if(key)try{storage.set(key,result.jws)}catch{warning='Sin espacio para recuperar todo el lote. Descarga las firmas ahora.'}
     rows.push({name:file.name,...result})
    }catch(e){if(cancelled)break;rows.push({name:file.name,status:e.message,level:'bad'})}
@@ -178,6 +226,16 @@ async function action(id){
  if(id==='licenses')return show('<pre>'+esc(NOTICES)+'</pre>')
  if(id==='zoom')return show(seal,true)
  if(id==='folder'||id==='pick')return $(id==='pick'?'#picker':'#folder').click()
+ if(id==='restore')return restore()
+ if(id.startsWith('backup')||id.startsWith('retire')||id.startsWith('public')){
+  if(revision()!==shown)throw Error('Las claves cambiaron. Recarga la página.')
+  if(id.startsWith('backup')){
+   const {alg,fp,token}=keys()[n]
+   if(confirm('Esta copia cifrada contiene tu clave privada. No la compartas. Una retirada local no anula otras copias. ¿Guardar?'))
+    save('SELLO-'+alg+'-'+fp.slice(0,8)+'.sello-key',JSON.stringify({type:'sello.key.v1',alg,fp,token}))
+   return
+  }
+ }
  if(id==='create'||id==='run')return operate(id==='create')
  if(id==='clear')files=[]
  if(id.startsWith('remove'))files.splice(n,1)
@@ -189,10 +247,10 @@ async function action(id){
   const a=keys(),k=a[n]
   if(!confirm('¿Eliminar definitivamente esta clave privada? La retirada solo afecta a este navegador.'))return
   a[n]={fp:k.fp,alg:k.alg,retired:true}
-  storage.set('keys',a)
+  cancelled=false;await commitKeys(shown,a)
  }
  if(id.startsWith('save'))return download(rows[n])
- if(id==='report')return save('SELLO-informe.json',JSON.stringify({version:'1.1-beta',horaLocal:new Date().toString(),identidad:'sin acreditar',tiempo:'sin acreditar',revocacion:'sin evaluar',resultados:rows.map(({name,jws,...r},i)=>({orden:i+1,...r}))},null,2),'application/json')
+ if(id==='report')return save('SELLO-informe.json',JSON.stringify({version:'1.1.1',horaLocal:new Date().toString(),identidad:'sin acreditar',tiempo:'sin acreditar',revocacion:'sin evaluar',resultados:rows.map(({name,jws,...r},i)=>({orden:i+1,...r}))},null,2),'application/json')
  if(id==='all'){
   const selected=rows.filter(r=>r.jws)
   if(selected.length===1)return download(selected[0])
@@ -207,11 +265,19 @@ document.addEventListener('change',e=>{
  const x=e.target
  if(x.id==='profile'){alg=x.value;pin='';try{storage.set('alg',alg)}catch{}render()}
  if(x.id==='mobile')nav(x.selectedIndex)
- if(x.files){add(Array.from(x.files));x.value=''}
+ if(x.files&&x.id!=='backup'){add(Array.from(x.files));x.value=''}
 })
 document.addEventListener('input',e=>{if(e.target.id==='pin')pin=e.target.value.trim()})
 dialog.oncancel=()=>{if(busy)stop()}
+window.addEventListener('storage',e=>{
+ if(e.key==='sello1:keys'||e.key===null){
+  if(busy){stop();return}
+  warning='Claves modificadas en otra ventana. Revisa la identidad seleccionada.';render()
+ }
+})
 document.ondragover=e=>{e.preventDefault();$('.content').classList.add('drag')}
 document.ondragleave=e=>{if(!e.relatedTarget)$('.content').classList.remove('drag')}
 document.ondrop=e=>{e.preventDefault();$('.content').classList.remove('drag');add(Array.from(e.dataTransfer.files))}
-render()
+if(window.top!==window.self||!window.isSecureContext){
+ app.textContent='Abre SELLO directamente en una ventana segura con HTTPS o desde el archivo local.'
+}else render()
