@@ -1,5 +1,7 @@
-# SELLO 1.2.0 · 29 de diciembre de 2026
+# SELLO Verifica 1.3.0 · 29 de diciembre de 2026
 
-[Aplicación y descarga local](https://sello.historiasclinicas.net/) con PAdES B-B en navegador, firma y cofirma X.509 y JWS en módulo separado. Revisión de producto 5ef0f3c3d2ff1f5ab317f6618d071b3605f51435, distribución d112973be5b067c2c16a4d16b2a1961990159252. SHA-256 169af386d9e148e2fd3febd93b0536b349e129912314e2237f1055f38f311b41 de ambos HTML. [Registro de publicación](https://github.com/sp110000/selloSAS/actions/runs/52468470432).
+[Aplicación](https://sello.historiasclinicas.net/) y [copia para uso offline](https://sello.historiasclinicas.net/SELLO.html). Desarrollo en selloSAS, revisión de producto 6d1e6a245192f6e4b92332741c694e556a1d74c0. Publicación protegida desde main 6d1570da7c6304344ed43c7bede81e683389dca6. Ambos archivos responden HTTP 200 y coinciden con SHA-256 f1181751881f867102429ad9a9837e0c83a655f7945f8a80e2e80163d798f7aa.
 
-Motor Rust 1.0 beta 1 sin cambios. PDF funciona en el navegador, sin instalar ese motor. La prueba usa una CA temporal de laboratorio. Sin certificados comerciales incluidos, sin costes de API o servidor añadidos, sin validación en Acrobat ni acreditación. Pendiente aprobación presidencial.
+[Despliegue](https://github.com/sp110000/selloSAS/actions/runs/52479952594) con compilación, publicación y comprobaciones exitosas. [Prueba desde el dominio](https://github.com/sp110000/selloSAS/actions/runs/52479952594/job/162352854850) con red del navegador desactivada después de cargar la aplicación. Pasaron firmas Ed25519 y ML-DSA-65, PAdES y cofirma, lectura de los tres tipos de QR y exportación de informes. Sin costes externos añadidos.
+
+Piloto con PKI sintética y códigos digitales. No equivale a validación con acreditación institucional o cámaras físicas. Consultar web/README.md. Fase 1.3 entregada para aprobación.
