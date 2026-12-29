@@ -62,3 +62,7 @@ La política de contenidos incorpora wasm-unsafe-eval para WebAssembly y fuentes
 ## 1.6.0-beta.1 · Estudio · 2026-12-29
 
 Archivos .sello y versiones de texto en claro. No incluir secretos. Proyectos con imágenes requieren exportación explícita y custodia separada. No se acepta SVG externo. El sello no acredita al titular. Usar solo datos de prueba.
+
+## 1.6.0-beta.2 · 29 de diciembre de 2026
+
+La autenticación con Custodia se realiza al guardar o recuperar diseños. El bloqueo de la bóveda no borra el proyecto en edición ni sus versiones en memoria. El trazo manuscrito es copiable. El editor no comprueba la identidad de quien lo dibuja. Usar datos sintéticos en el piloto.

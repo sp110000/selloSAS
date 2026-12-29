@@ -64,3 +64,7 @@ Custodia web en piloto individual. Antes de explotación institucional quedan co
 ## 1.6.0-beta.1 · Estudio · 2026-12-29
 
 Estudio 1–5 en beta, 6–10 parciales, 11–14 pendientes o en validación. Resta la distribución firmada e instaladores de 1.6. Sin inicio de 2.0.
+
+## 1.6.0-beta.2 · 29 de diciembre de 2026
+
+DP004 §§17, 20 y 22 avanzan en beta 2. Faltan pruebas táctiles físicas, previsualización multipágina individual, controles de acceso institucional y recuperación automática.

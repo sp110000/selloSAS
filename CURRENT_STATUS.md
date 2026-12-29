@@ -1,7 +1,7 @@
-# SELLO 1.6.0-beta.1 · Directriz 004 · 2026-12-29
+# SELLO 1.6.0-beta.2 · 29 de diciembre de 2026
 
-Rama selloSAS, producto 5257f6cfc573db45fa08a9ef84217c6fbc57fb6b. SHA-256 del HTML 707c01274ca4c19a1e629874f29f376bc2bdef698c3614d0a415d95a1e129245. [Compilación validada](https://github.com/sp110000/selloSAS/actions/runs/52605399580). La web pública sigue en 1.5.0. No se desplegó esta beta.
+Producto 93f86cfa8106ba4afca8da833100435d1f83166d en selloSAS. SHA-256 892408364ddd447f1fc5c000293c001967d48a3e9eb46a8fc5069dc818e5f14e. [Compilación y regresión](https://github.com/sp110000/selloSAS/actions/runs/52606797119) satisfactorias. Dominio en 1.5.0. Sin coste nuevo.
 
-Pruebas locales de Chromium sin red. Pasaron test_studio.py, check.py, concurrency.py, recovery.py, test_pdf.py, test_verifica.py, test_forensic.py, test_custody.py y test_custody_tabs.py. pdfsig confirmó la firma del PDF estampado con certificado de prueba y avisó de base NSS no disponible. No acredita confianza. El motor nativo verificó ambos JWS con la huella correcta tras sincronizar la prueba con la creación de claves.
+Pasaron localmente test_position.py y test_studio.py con captura de ratón, recuperación de trazo cifrado, cotejo de posición con Poppler, PAdES y verificación nativa Ed25519 y ML-DSA-65. pdfsig avisó sobre NSS, se comprobó la firma matemática con certificado sintético. test_verifica.py agotó el tiempo de espera en una ejecución local y pasó al repetir y en CI. También pasaron check.py, PDF, Forense y Custodia.
 
-Ver SELLO_ESTUDIO.md y NEXT_SESSION.md. Guardado manual, sin roles ni uso institucional validado. Fase 1.6 abierta. Ningún coste nuevo.
+Fase 1.6 abierta. Usar muestras sintéticas. Ver SELLO_ESTUDIO.md y SEAL_TESTING.md.

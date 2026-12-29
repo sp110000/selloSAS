@@ -1,3 +1,3 @@
-# Continuidad · Directriz 004
+# Continuidad · beta 2
 
-Continuar en selloSAS sobre 1.6.0-beta.1. Leer SELLO_ESTUDIO.md y SEAL_TESTING.md. Priorizar persistencia cifrada con recuperación, composición visual sobre PDF, campos, control de permisos y lotes. Verificar QR físicos y equipos modestos. Mantener el dominio en 1.5 hasta estabilizar. Faltan instaladores y actualizaciones firmadas.
+Mantener la rama selloSAS y el motor actual. Revisar CURRENT_STATUS.md. Priorizar autoguardado cifrado con recuperación de sesiones, campos dinámicos, visualización por página y lotes. Validar lápiz y táctil en hardware real, Mac Intel, QR impresos y compatibilidad de versiones. Siguen pendientes roles institucionales y distribución con instaladores y actualizaciones firmadas. Conservar 1.5 en producción hasta estabilizar.

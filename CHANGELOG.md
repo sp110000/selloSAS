@@ -43,3 +43,7 @@ Custodia local con selección y arrastre, versiones, revisión, prórrogas, recu
 ## 1.6.0-beta.1 · Estudio · 2026-12-29
 
 Estudio web, marca simplificada, 40 composiciones, exportación y preparación de copias PDF. Disponible para ensayo offline.
+
+## 1.6.0-beta.2 · 29 de diciembre de 2026
+
+Captura manuscrita, archivo cifrado de diseños por versiones y posicionamiento sobre una página PDF. Integración de test_position.py en la compilación de la rama.
