@@ -1,4 +1,5 @@
 """Probar la página publicada, con datos públicos y sin credenciales."""
+from live_check import open_release
 from playwright.sync_api import sync_playwright,expect
 import hashlib,json,os,tempfile
 from pathlib import Path
@@ -12,9 +13,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  p=ctx.new_page()
  failures=[]
  p.on('pageerror',lambda e:failures.append(str(e)))
- res=p.goto(site)
- assert res.status==200 and p.url==site
- assert hashlib.sha256(res.body()).hexdigest()==digest
+ res=open_release(p,site,digest)
  with p.expect_download() as ev:p.locator('a.offline').click()
  assert hashlib.sha256(ev.value.path().read_bytes()).hexdigest()==digest
  ctx.set_offline(True)

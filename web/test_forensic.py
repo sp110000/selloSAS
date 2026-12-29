@@ -1,4 +1,5 @@
 """Corpus sintético local, con variaciones conocidas."""
+from live_check import open_release
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,9 +15,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
  p.on('console',lambda m:print(m.type,m.text[:200]) if m.type in ('error','warning') else None)
  if os.getenv('SELLO_LIVE')=='1':
   url='https://sello.historiasclinicas.net/'
-  response=p.goto(url)
-  assert response.status==200 and p.url==url
-  assert hashlib.sha256(response.body()).hexdigest()==(root/'release.sha256').read_text().split()[0]
+  open_release(p,url,(root/'release.sha256').read_text().split()[0])
  else:p.goto((root/'dist/index.html').as_uri())
  c.set_offline(True)
  p.on('request',lambda r:issues.append(r.url) if r.url.startswith('http') else None)

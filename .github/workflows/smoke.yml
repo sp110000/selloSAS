@@ -1,4 +1,4 @@
-name: Validación de SELLO en producción
+name: SELLO · validar versión publicada
 on:
   push:
     branches: [selloSAS]
@@ -8,12 +8,22 @@ permissions:
 jobs:
   published:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - run: |
-          python -m pip install playwright==1.56.0
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          npm ci --prefix web --ignore-scripts --no-audit --no-fund
+          python -m pip install playwright==1.56.0 pyHanko==0.38.2
           export CHROMIUM="$(command -v google-chrome)"
+          export SELLO_LIVE=1
           python web/smoke.py
+          python web/test_pdf.py
+          python web/test_verifica.py
+          python web/test_forensic.py

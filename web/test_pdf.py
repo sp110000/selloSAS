@@ -1,4 +1,5 @@
 """Pruebas de firma sobre una PKI sintética en navegador sin red."""
+from live_check import open_release
 from playwright.sync_api import sync_playwright,expect
 from fixtures import generate
 from pathlib import Path
@@ -40,9 +41,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
  directory=Path(__file__).resolve().parent
  if site:
   url='https://sello.historiasclinicas.net/'
-  response=p.goto(url)
-  assert response.status==200 and p.url==url
-  assert hashlib.sha256(response.body()).hexdigest()==(directory/'release.sha256').read_text().split()[0]
+  open_release(p,url,(directory/'release.sha256').read_text().split()[0])
   c.set_offline(True)
   assert issues==[url],issues
   issues.clear()
