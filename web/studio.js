@@ -1,3 +1,4 @@
+import {handwriting,preview,projectVault} from './studio-tools.js'
 import qr from 'qrcode-generator'
 import jsQR from 'jsqr'
 const cats='Republicano Institucional Neoclásico Jurídico Notarial Académico Médico Científico Corporativo Minimalista Contemporáneo Geométrico Heráldico Diplomático Archivístico Personal'.split(' ')
@@ -79,21 +80,22 @@ export function studio({$,btn,save,pdf,send}){
  const B=(id,name,main=false)=>btn('st'+id,name,null,main?'btn':'outline')
  const key='sello1:studio:'
  const snap=()=>JSON.stringify(p)
- const paint=()=>{if($('#studio'))$('#studio').innerHTML=body()}
+ let position=null
+ const paint=()=>{position=null;if($('#studio'))$('#studio').innerHTML=body()}
  const input=(k,label,value,type='text')=>'<label>'+label+'<input type="'+type+'" data-prop="'+k+'" value="'+xml(value)+'" '+(type==='number'?'step="any"':'maxlength="300"')+'></label>'
  const view=()=>'<div id="studio">'+body()+'</div>'
  function body(){
   const l=p.layers[index]
   const top='<div class="line"><h1>Estudio</h1><div class="actions">'+['Editar','Plantillas','Mis sellos'].map((t,i)=>B('tab'+i,t,t===tab)).join('')+'</div></div>'
   if(tab==='Plantillas')return top+'<p>40 diseños editables · Muestras sin acreditación</p><div class="gallery">'+Array.from({length:40},(_,i)=>'<button data-action="sttpl'+i+'">'+svg(template(i),'t'+i+'x')+'<strong>'+xml(template(i).name)+'</strong></button>').join('')+'</div>'
-  if(tab==='Mis sellos')return top+'<label>Importar proyecto .sello<input type="file" id="stOpen"></label><p>Proyectos locales en claro. Guarda los diseños sensibles en Custodia.</p>'+Object.keys(localStorage).filter(k=>k.startsWith(key)).sort().reverse().map(k=>B('read'+k.slice(key.length).replace(/\D/g,''),xml(parse(localStorage[k]).name)+' · '+new Date(+k.slice(key.length)).toLocaleString())).join('')
-  return top+'<div class="actions left">'+B('new','Nuevo')+B('save','Guardar versión local')+B('undo','Deshacer')+B('redo','Rehacer')+B('pro',pro?'Modo simple':'Modo profesional')+B('export','Proyecto .sello')+'</div>'+
+  if(tab==='Mis sellos')return top+B('recover','Abrir desde Custodia',true)+'<label>Importar proyecto .sello<input type="file" id="stOpen"></label><p>Proyectos locales en claro. Guarda los diseños sensibles en Custodia.</p>'+Object.keys(localStorage).filter(k=>k.startsWith(key)).sort().reverse().map(k=>B('read'+k.slice(key.length).replace(/\D/g,''),xml(parse(localStorage[k]).name)+' · '+new Date(+k.slice(key.length)).toLocaleString())).join('')
+  return top+'<div class="actions left">'+B('new','Nuevo')+B('vault','Guardar cifrado',true)+B('save','Guardar versión local')+B('undo','Deshacer')+B('redo','Rehacer')+B('pro',pro?'Modo simple':'Modo profesional')+B('export','Proyecto .sello')+'</div>'+
   '<div class="desk"><section>'+input('name','Nombre del diseño',p.name)+'<h3>Capas</h3>'+p.layers.map((v,i)=>B('pick'+i,(v.locked?'🔒 ':'')+(v.hidden?'◌ ':'')+v.kind,i===index)).join('')+
-  '<label>Añadir elemento<select id="stKind">'+kinds.slice(0,-1).map(k=>'<option>'+k+'</option>').join('')+'</select></label>'+B('add','+ Insertar')+'<label>Logo o firma autorizada<input type="file" id="stImage" accept="image/png,image/jpeg,image/webp"></label></section>'+
+  '<label>Añadir elemento<select id="stKind">'+kinds.slice(0,-1).map(k=>'<option>'+k+'</option>').join('')+'</select></label>'+B('add','+ Insertar')+B('ink','Dibujar firma')+'<label>Logo o firma autorizada<input type="file" id="stImage" accept="image/png,image/jpeg,image/webp"></label></section>'+
   '<section><div class="stage '+(grid?'gridOn':'')+'"><div id="artboard">'+svg(p)+'</div></div><div class="actions">'+B('minus','−')+zoom+' %'+B('plus','+')+B('grid','Cuadrícula')+'</div><p>'+p.mm+' mm · '+dpi+' ppp · Sin acreditación · Guardado manual en claro</p><div class="actions">'+['SVG','PNG','JPG','WEBP'].map(t=>B(t,t)).join('')+'</div></section>'+
   '<section>'+input('mm','Tamaño en mm',p.mm,'number')+'<label>Resolución<select id="stDpi">'+[96,150,300,600,1200].map(n=>'<option '+(dpi===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
   (l?'<h3>'+l.kind+'</h3>'+B('lock',l.locked?'Desbloquear':'Bloquear')+B('hide',l.hidden?'Mostrar':'Ocultar')+(l.locked?'':(['Texto','Superior','Inferior','QR'].includes(l.kind)?input('text','Contenido',l.text):'')+input('color','Tinta',l.color,'color')+Object.entries({size:'Tamaño',...(pro?{x:'X',y:'Y',angle:'Rotación',opacity:'Opacidad',stroke:'Grosor',count:'Repeticiones',seed:'Semilla'}:{})}).map(([k,v])=>input(k,v,l[k],'number')).join('')+B('dup','Duplicar')+B('up','Subir')+B('delete','Eliminar')):'')+'</section></div>'+
-  '<div class="box pad"><h2>Aplicar a una copia PDF</h2><p>El dibujo por sí solo no autentica el documento. Revisa la copia antes de firmar. Se rechazan PDF con firmas previas.</p><input type="file" id="stPdf" accept=".pdf"><div class="modes"><label>Páginas<select id="stPage"><option>Primera</option><option>Última</option><option>Todas</option></select></label><label>Posición<select id="stPos"><option>Inferior derecha</option><option>Inferior izquierda</option><option>Centro</option><option>Superior derecha</option><option>Superior izquierda</option></select></label></div><div class="actions">'+B('copy','Descargar copia')+B('sign','Continuar a PAdES',true)+B('jws','Ed25519 / ML-DSA-65')+'</div></div>'
+  '<div class="box pad"><h2>Aplicar a una copia PDF</h2><p>El dibujo por sí solo no autentica el documento. Revisa la copia antes de firmar. Se rechazan PDF con firmas previas.</p><input type="file" id="stPdf" accept=".pdf"><div class="modes"><label>Páginas<select id="stPage"><option>Primera</option><option>Última</option><option>Todas</option></select></label><label>Posición<select id="stPos"><option>Inferior derecha</option><option>Inferior izquierda</option><option>Centro</option><option>Superior derecha</option><option>Superior izquierda</option><option disabled>Personalizada</option></select></label></div>'+B('preview','Posicionar sobre la página')+'<div id="stProof"></div><div class="actions">'+B('copy','Descargar copia')+B('sign','Continuar a PAdES',true)+B('jws','Ed25519 / ML-DSA-65')+'</div></div>'
  }
  function refresh(){paint();const a=$('#artboard');if(a)a.style.width=zoom+'%'}
  function edit(fn){
@@ -103,6 +105,21 @@ export function studio({$,btn,save,pdf,send}){
  }
  async function action(id){
   const k=id.slice(2),l=p.layers[index],n=Number(k.match(/\d+$/)?.[0])
+  if(k==='vault'||k==='recover')return projectVault(k==='vault'?snap():null,raw=>{const next=parse(raw);edit(()=>{p=next;index=0;tab='Editar'})})
+  if(k==='ink')return handwriting(data=>{
+   try{edit(()=>{p.layers.push(layer('Imagen',data,65));index=p.layers.length-1})}
+   catch(e){$('#warning').textContent=e.message}
+  })
+  if(k==='preview'){
+   const file=$('#stPdf').files[0],pages=$('#stPage').selectedIndex
+   if(!file)throw Error('Selecciona un PDF.')
+   const host=document.createElement('div')
+   $('#stProof').replaceChildren(host)
+   position=null;$('#stPos').selectedIndex=0
+   const stamp=await bitmap(p,300)
+   if(host.isConnected)await preview(host,file,pages,p.mm,stamp,v=>{position={...v,file,pages};$('#stPos').selectedIndex=5})
+   return
+  }
   if(k.startsWith('tab'))tab=['Editar','Plantillas','Mis sellos'][n]
   else if(k.startsWith('pick'))index=n
   else if(k==='save'){if(p.layers.some(v=>v.kind==='Imagen'))throw Error('Exporta el proyecto y guárdalo cifrado en Custodia.');localStorage.setItem(key+Date.now(),snap());tab='Mis sellos'}
@@ -124,13 +141,15 @@ export function studio({$,btn,save,pdf,send}){
   }else if(['copy','sign','jws'].includes(k)){
    const file=$('#stPdf').files[0],where=$('#stPos').selectedIndex,pages=$('#stPage').selectedIndex,mm=p.mm
    if(!file||!p.layers.some(v=>!v.hidden))throw Error('Selecciona un PDF y un diseño visible.')
+   const placement=where===5?position:null
+   if(where===5&&(placement?.file!==file||placement.pages!==pages))throw Error('Repite la vista previa.')
    const c=await bitmap(p,300),png=new Uint8Array(await (await new Promise(r=>c.toBlob(r))).arrayBuffer())
    const w=new Worker(pdf.workerURL)
    try{
     const out=await new Promise((ok,fail)=>{
      const timer=setTimeout(()=>fail(Error('Tiempo agotado.')),60000)
      w.onmessage=({data})=>{clearTimeout(timer);data.error?fail(Error(data.error)):ok(data.out)}
-     w.onerror=()=>fail(Error('Error PDF.'));w.postMessage({mode:'stamp',file,png,mm,where,pages})
+     w.onerror=()=>fail(Error('Error PDF.'));w.postMessage({mode:'stamp',file,png,mm,where,pages,placement})
     })
     const copy=new File([out],'Sellado-'+file.name,{type:'application/pdf'})
     save(copy.name,copy,'application/pdf')
@@ -150,6 +169,11 @@ export function studio({$,btn,save,pdf,send}){
  }
  async function change(x){
   const k=x.dataset.prop,f=x.files?.[0]
+  if(['stPage','stPos','stPdf'].includes(x.id)){
+   position=null;$('#stProof').replaceChildren()
+   if($('#stPos').selectedIndex===5)$('#stPos').selectedIndex=0
+   return
+  }
   if(k)return edit(()=>{const obj=['mm','name'].includes(k)?p:p.layers[index];obj[k]=x.type==='number'?x.valueAsNumber:x.value})
   if(x.id==='stDpi'){dpi=+x.value;refresh()}
   if(!f)return

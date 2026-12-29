@@ -95,7 +95,7 @@ async function inspect(pdf,data,root){
  requirePdf(new Set(records.map(x=>x.coverage)).size===records.length,'Firmas duplicadas en una misma revisión.')
  return records
 }
-export async function processPdf({file,pfx,password,ca,mode,visible,png,mm,where,pages}){
+export async function processPdf({file,pfx,password,ca,mode,visible,png,mm,where,pages,placement}){
  const root=await anchor(ca)
  const meta={revocation:'Desconocida',time:'Sin sello temporal acreditado',root:root?hex(await hash(root.toSchema().toBER(false))):null}
  let source=await bytes(file)
@@ -108,6 +108,14 @@ export async function processPdf({file,pfx,password,ca,mode,visible,png,mm,where
   for(const page of pages===2?all:[pages?all.at(-1):all[0]]){
    const w=page.width-size,h=page.height-size
    requirePdf(w>=36&&h>=36&&!page.rotation,'Página girada o demasiado pequeña.')
+   if(placement){
+    const {x,y,width,height}=placement
+    requirePdf([x,y].every(v=>Number.isFinite(v)&&v>=0&&v<=1))
+    requirePdf([page.getMediaBox(),page.getCropBox()].every(r=>r.x===0&&r.y===0&&r.width===page.width&&r.height===page.height),'Márgenes PDF incompatibles con posicionamiento visual.')
+    if(pages!==2||page===all[0])requirePdf(Math.abs(width-page.width)<0.01&&Math.abs(height-page.height)<0.01,'La geometría del PDF cambió.')
+    page.drawImage(image,{width:size,height:size,x:x*w,y:(1-y)*h})
+    continue
+   }
    page.drawImage(image,{width:size,height:size,x:where===2?w/2:where%2?18:w-18,y:where===2?h/2:where>2?h-18:18})
   }
   const out=await pdf.save()

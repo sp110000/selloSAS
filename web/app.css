@@ -26,3 +26,8 @@ aside{overflow:auto}aside button.active,body .btn{background:#ff6a13;color:#1919
 #artboard g{cursor:move}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}.gallery button{display:block;height:auto;white-space:normal}.gallery button>svg{background:white;border-radius:12px;margin-bottom:10px}
 #studio .actions{flex-wrap:wrap}#studio .outline,#studio .btn{font-size:13px;padding:9px 12px}
 @media(max-width:1050px){.desk{grid-template-columns:1fr}.desk section:nth-child(2){grid-row:1}.stage{height:auto;max-height:450px}}
+#handwriting{width:min(960px,96vw);max-height:96vh;overflow:auto}#handwriting canvas{display:block;width:100%;background:white;outline:1px dashed #8292a1;touch-action:none;cursor:crosshair}
+#handwriting input[type=color]{height:56px}#handwriting .actions{flex-wrap:wrap}
+.proof{position:relative;width:min(100%,610px);margin:16px auto;box-shadow:0 2px 18px #11223337}
+.proof canvas{display:block;width:100%;height:auto}.proof canvas+canvas{position:absolute;touch-action:none;cursor:move;outline:2px dashed #ff6a13}
+#projectVault{width:min(540px,94vw);overflow-wrap:anywhere}#projectVault select{display:block;width:100%;margin-top:8px}#projectVault .actions{flex-wrap:wrap}
