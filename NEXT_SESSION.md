@@ -1,3 +1,3 @@
-# Continuidad · beta 5
+# Continuidad tras 1.6.0 web
 
-Leer CURRENT_STATUS.md, PADES_BATCH.md, DYNAMIC_FIELDS.md y distribution/LEEME.txt. Trabajar en selloSAS. Verificar el resultado de la ejecución 52666880544. Avanzar con reanudación cifrada entre sesiones sin persistir contraseñas ni PKCS#12, gestión de memoria, previsualización multipágina, actualización firmada con clave de distribución bajo control del titular y pruebas multiplataforma. Probar impresiones y equipos Mac Intel. No iniciar 2.0 hasta aprobar la fase 1.6.
+Revisar CURRENT_STATUS.md y la matriz de pruebas 52668947456. Trabajar en selloSAS. Para publicación desde main fijar las dos referencias de release.yml a la revisión probada. Mantener compatibilidad del lote, proyectos, borradores, respaldos y claves. Al preparar una próxima publicación, replicar en main el aislamiento de los validadores Python de pages.yml para evitar conflictos con pyOpenSSL preinstalado en los corredores. Continuar la distribución nativa, el firmado con clave oficial bajo control del titular, actualización autenticada y pruebas físicas. No iniciar Gobierno sin aprobación.

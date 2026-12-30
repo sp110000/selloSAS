@@ -74,3 +74,9 @@ El editor usa la clave AES no extraíble de la bóveda abierta con frase para ci
 ## Firma masiva
 
 Cada inicio o reanudación requiere consentimiento y nueva entrada de credenciales. El formulario se limpia al comenzar el procesamiento autorizado. El contenedor y la contraseña siguen disponibles durante el intento para que cada trabajador pueda abrir la clave. No se guardan en el progreso. Comprobar las copias y conservar el ZIP en un medio protegido. No hay garantía de borrado físico de la memoria. No se delega una autorización entre lotes.
+
+## Lote PAdES recuperable · 1.6
+
+La sesión de recuperación solo retiene la clave AES no extraíble de la bóveda. El manifiesto de trabajo está cifrado y autenticado con AES-GCM vinculado al identificador de la bóveda y la revisión aleatoria. Cada documento usa los mismos bloques verificados de Custodia con identificador independiente. Una transacción estricta sustituye el PDF pendiente por el firmado y registra el nuevo índice. Antes de cada escritura se compara la revisión para bloquear colisiones entre pestañas. Los documentos que ya terminaron se vuelven a verificar al abrir el lote.
+
+El PKCS#12, la contraseña de firma y la frase de la bóveda no se guardan en el avance. Los archivos PDF seleccionados sí quedan cifrados localmente, incluidas sus firmas y certificados públicos. El tamaño y la cantidad de objetos pueden quedar visibles. El mecanismo no detecta por sí solo una reversión completa del perfil del navegador. El borrado lógico no garantiza el borrado forense. Un lote corrupto puede quedar inaccesible. Mantener originales y respaldos por separado.

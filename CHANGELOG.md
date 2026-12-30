@@ -59,3 +59,7 @@ Estudio admite combinación CSV local, campos de texto y QR, fecha y hora locale
 ## 1.6.0-beta.5
 
 PAdES B-B por lotes desde Firma PDF y desde Estudio. Control de continuidad de certificado y raíz. Pausa, descarga parcial y empaquetado progresivo en memoria. [Manual](PADES_BATCH.md).
+
+## 1.6.0 web
+
+Integra Estudio, campos CSV, firma PAdES por lotes y recuperación cifrada opcional en la distribución pública. Archivo HTML autocontenido e instalador Python opcional con catálogo de huellas. No incluye firma del instalador ni agente automático de actualizaciones.

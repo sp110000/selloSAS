@@ -72,3 +72,7 @@ DP004 §§17, 20 y 22 avanzan en beta 2. Faltan pruebas táctiles físicas, prev
 ## Fase 1.6 · beta 5
 
 Firma PAdES por lotes y distribución offline con instalador Python experimental. Pendientes firma de distribución, empaquetado nativo, pruebas Windows y macOS, continuidad cifrada entre sesiones y revisión externa. Gobierno permanece en fase 2.0.
+
+## Publicación 1.6.0 web
+
+Beta 6 integrada en la edición web con recuperación entre sesiones. Objetivo web publicado. Siguen pendientes la distribución nativa firmada, el mecanismo autenticado de actualización, pruebas con dispositivos físicos y auditoría independiente. La publicación no concede acreditaciones institucionales. La fase Gobierno requiere autorización separada.

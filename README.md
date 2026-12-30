@@ -1,4 +1,4 @@
-# SELLO · 1.5.0
+# SELLO · 1.6.0 web
 
 **La confianza deja huella.** [Abrir la edición local](https://sello.historiasclinicas.net/) · [Uso y respaldo](web/README.md) · [Operación y reversión](OPERATIONS.md) · [Motor nativo](motor/README.md) · [Mediciones](BENCHMARKS.md).
 
@@ -30,4 +30,4 @@ Descargar [SELLO_0.1.1.html](design/SELLO_0.1.1.html). Abrir sin servidor. Trece
 
 ## 1.6.0-beta.1 · Estudio · 2026-12-29
 
-La rama de desarrollo incluye [Estudio](SELLO_ESTUDIO.md). El dominio mantiene la versión 1.5.0.
+La rama de desarrollo incluye [Estudio](SELLO_ESTUDIO.md). Consulta [Firma por lotes y recuperación](PADES_BATCH.md) y [Campos y CSV](DYNAMIC_FIELDS.md).

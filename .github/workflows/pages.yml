@@ -40,6 +40,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y poppler-utils
+          python -m venv "$RUNNER_TEMP/validation"
+          source "$RUNNER_TEMP/validation/bin/activate"
           python -m pip install playwright==1.56.0 pyHanko==0.38.2
           export CHROMIUM="$(command -v google-chrome)"
           python web/test_pdf.py
@@ -52,6 +54,8 @@ jobs:
           python web/test_merge.py
           python web/test_pades_batch.py
           python web/test_session.py
+          python web/test_batch_corruption.py
+          python web/test_batch_layout.py
           python distribution/test_install.py
       - uses: actions/upload-pages-artifact@v4
         with:

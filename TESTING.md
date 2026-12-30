@@ -78,3 +78,9 @@ Consultar SEAL_TESTING.md para el circuito de pruebas desde la plantilla hasta p
 ## PAdES masivo · beta 5
 
 Ejecutar python web/test_pades_batch.py tras compilar, con Playwright, CHROMIUM, Poppler y pyHanko 0.38.2. El ensayo genera una CA desechable. Comprueba contraseña errónea, raíz incorrecta, pausa y continuidad, rechazo de certificado cambiado, igualdad de bytes al reanudar, error en el segundo documento, ZIP parcial, preservación de originales y lotes RSA directos y EC generados por CSV. pdf_validation.py reúne las comprobaciones de pyHanko y pdfsig para el ensayo individual y por lotes. Revisar también las regresiones de test_merge.py, test_pdf.py, test_verifica.py, test_position.py, test_drafts.py, test_custody.py y test_forensic.py.
+
+## 1.6 · Reinicio de navegador
+
+Con Playwright, cryptography y Chromium instalados, compilar web y ejecutar python web/test_session.py. SELLO_LIVE=1 utiliza la raíz del dominio y verifica la huella antes de desconectar el navegador. La prueba inicia tres veces un contexto persistente en una carpeta temporal, usa una CA desechable, rechaza una frase equivocada y otro certificado, coteja las copias firmadas byte por byte y elimina el avance. No simula un corte eléctrico. portable.yml comprueba la instalación, recuperación, borradores y Custodia en corredores estándar de GitHub.
+
+test_batch_corruption.py altera un objeto de un perfil efímero y comprueba que el lote no se cargue. test_batch_layout.py admite SELLO_HTML con una ruta absoluta al HTML descargado. Comprueba el ancho de la interfaz de recuperación, sin inferir compatibilidad táctil. Ambos requieren Chromium y Playwright.

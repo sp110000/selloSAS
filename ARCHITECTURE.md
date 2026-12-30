@@ -76,3 +76,7 @@ La interfaz web utiliza SVG, Canvas y almacenamiento de navegador existentes. El
 ## 1.6.0-beta.2 · 29 de diciembre de 2026
 
 studio-tools.js reutiliza Investigation para renderizar la página y Vault para gestionar proyectos. Las coordenadas de arrastre se normalizan y el worker valida la geometría antes de dibujar. Pillow se requiere únicamente en pruebas.
+
+## 1.6 · Recuperación de firma
+
+batchStore reutiliza el almacén de Custodia bajo un prefijo independiente. Un único lote activo conserva originales pendientes y copias verificadas. La recuperación valida las etiquetas de cada bloque, SHA-256 del contenido, huella del firmante y cobertura de cada copia completada. La política de reanudación se comprueba dentro del worker antes de usar el firmante. El manifiesto no concede permisos de firma ni reproduce operaciones de autorización. Los borradores de Estudio y los respaldos siguen independientes.
