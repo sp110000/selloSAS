@@ -74,3 +74,7 @@ En web ejecutar python test_custody_tabs.py para comprobar el rechazo de escritu
 ## 1.6.0-beta.1 · Estudio · 2026-12-29
 
 Consultar SEAL_TESTING.md para el circuito de pruebas desde la plantilla hasta pdfsig y el verificador nativo.
+
+## PAdES masivo · beta 5
+
+Ejecutar python web/test_pades_batch.py tras compilar, con Playwright, CHROMIUM, Poppler y pyHanko 0.38.2. El ensayo genera una CA desechable. Comprueba contraseña errónea, raíz incorrecta, pausa y continuidad, rechazo de certificado cambiado, igualdad de bytes al reanudar, error en el segundo documento, ZIP parcial, preservación de originales y lotes RSA directos y EC generados por CSV. pdf_validation.py reúne las comprobaciones de pyHanko y pdfsig para el ensayo individual y por lotes. Revisar también las regresiones de test_merge.py, test_pdf.py, test_verifica.py, test_position.py, test_drafts.py, test_custody.py y test_forensic.py.

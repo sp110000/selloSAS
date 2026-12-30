@@ -70,3 +70,7 @@ La autenticación con Custodia se realiza al guardar o recuperar diseños. El bl
 ## Estudio · beta 3
 
 El editor usa la clave AES no extraíble de la bóveda abierta con frase para cifrar el borrador en IndexedDB. Cada escritura usa un IV aleatorio de 96 bits y autentica como datos adicionales el espacio de nombres, la revisión y la hora local. No se retiene la clave de firma en el editor. Identificadores, tamaño aproximado y fechas quedan visibles en el almacén. El control transaccional impide colisiones entre pestañas cooperantes. No permite detectar la restauración maliciosa de una revisión anterior completa. Detener el autoguardado deja el diseño en memoria. No hay garantía de borrado físico.
+
+## Firma masiva
+
+Cada inicio o reanudación requiere consentimiento y nueva entrada de credenciales. El formulario se limpia al comenzar el procesamiento autorizado. El contenedor y la contraseña siguen disponibles durante el intento para que cada trabajador pueda abrir la clave. No se guardan en el progreso. Comprobar las copias y conservar el ZIP en un medio protegido. No hay garantía de borrado físico de la memoria. No se delega una autorización entre lotes.

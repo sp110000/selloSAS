@@ -44,3 +44,7 @@ Usar de preferencia una copia local revisada en Chrome actualizado y un perfil d
 ## 1.5.0 · 29 de diciembre de 2026
 
 Consultar la [guía de Custodia](CUSTODY.md). Antes de migrar, probar en un perfil vacío la restauración del respaldo cifrado con su control y frase. Generar un respaldo nuevo tras cambios. El respaldo de las claves de firma y la recuperación de lotes no incluyen la bóveda. Ejecutar web/test_custody.py tanto localmente como desde el origen publicado.
+
+## Distribución beta 5
+
+Empaquetar web/dist/index.html con el nombre SELLO_1.6.0_beta5.html junto con distribution/instalar.py, distribution/LEEME.txt y PADES_BATCH.md. Ejecutar python distribution/test_install.py tras compilar. Añadir como argumento una copia auténtica de la beta 4 para comprobar la reversión. No ejecutar revisiones futuras con la tabla de hashes de otra distribución. No sustituye una actualización firmada.

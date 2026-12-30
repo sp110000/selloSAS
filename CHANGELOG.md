@@ -55,3 +55,7 @@ Autoguardado opcional de cambios confirmados en Estudio. Recuperación desde Mis
 ## 1.6.0-beta.4
 
 Estudio admite combinación CSV local, campos de texto y QR, fecha y hora locales, intervalos, vista del sello por registro, ZIP con huellas y firma separada opcional desde Proteger. Sin dependencias nuevas.
+
+## 1.6.0-beta.5
+
+PAdES B-B por lotes desde Firma PDF y desde Estudio. Control de continuidad de certificado y raíz. Pausa, descarga parcial y empaquetado progresivo en memoria. [Manual](PADES_BATCH.md).

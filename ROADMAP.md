@@ -68,3 +68,7 @@ Estudio 1–5 en beta, 6–10 parciales, 11–14 pendientes o en validación. Re
 ## 1.6.0-beta.2 · 29 de diciembre de 2026
 
 DP004 §§17, 20 y 22 avanzan en beta 2. Faltan pruebas táctiles físicas, previsualización multipágina individual, controles de acceso institucional y recuperación automática.
+
+## Fase 1.6 · beta 5
+
+Firma PAdES por lotes y distribución offline con instalador Python experimental. Pendientes firma de distribución, empaquetado nativo, pruebas Windows y macOS, continuidad cifrada entre sesiones y revisión externa. Gobierno permanece en fase 2.0.

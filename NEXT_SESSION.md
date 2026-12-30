@@ -1,3 +1,3 @@
-# Continuidad · beta 4
+# Continuidad · beta 5
 
-Desarrollar en selloSAS. Revisar DYNAMIC_FIELDS.md, SEAL_TESTING.md y CURRENT_STATUS.md. Priorizar ajuste y desbordamiento de texto, previsualización individual sobre página, reanudación del lote y procesamiento incremental con presión de memoria. Validar Mac Intel, dispositivos táctiles e impresión física. Faltan roles institucionales, instaladores y actualización firmada. No iniciar 2.0. La beta se entrega offline.
+Leer CURRENT_STATUS.md, PADES_BATCH.md, DYNAMIC_FIELDS.md y distribution/LEEME.txt. Trabajar en selloSAS. Verificar el resultado de la ejecución 52666880544. Avanzar con reanudación cifrada entre sesiones sin persistir contraseñas ni PKCS#12, gestión de memoria, previsualización multipágina, actualización firmada con clave de distribución bajo control del titular y pruebas multiplataforma. Probar impresiones y equipos Mac Intel. No iniciar 2.0 hasta aprobar la fase 1.6.
