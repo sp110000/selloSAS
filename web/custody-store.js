@@ -194,9 +194,15 @@ export class Vault {
  }
  get files(){return entries(this.events)}
  until(e){return this.events.findLast(x=>x.action==='prórroga'&&x.target===e.id)?.until??e.until}
- async append(action,fields={},records=[]){
-  const events=[...this.events,{seq:this.events.length+1,at:new Date().toISOString(),custodian:this.events[0]?.custodian,
-   previous:this.tip??null,action,...fields}]
+ append(action,fields={},records=[]){return this.commitAll([[action,fields]],records)}
+ // Several chained events share one signature and one transaction. All or none.
+ async commitAll(list,records=[]){
+  const events=this.events.slice(),at=new Date().toISOString()
+  let previous=this.tip??null
+  for(const [action,fields] of list){
+   const event={seq:events.length+1,at,custodian:events[0]?.custodian,previous,action,...fields}
+   events.push(event);previous=hash(json(event))
+  }
   const tip=examine(events)
   const token=await new CompactSign(json({v:1,vault:this.id,events})).setProtectedHeader({alg:'EdDSA',typ:sigType,jwk:this.pub}).sign(this.sign)
   const iv=rnd(12),wrapped=this.wrapped
@@ -205,6 +211,22 @@ export class Vault {
   need(head.length<=maxHeader,'El registro alcanzó el límite de memoria. Conserva el último respaldo.')
   await commit(this.head,head,records)
   Object.assign(this,{tip,token,head,events})
+ }
+ async addMany(files,until,note,notify=()=>{}){
+  need(files.length>0&&files.length<=1000,'Selecciona entre 1 y 1.000 archivos.')
+  need(files.reduce((n,f)=>n+f.size,0)<=256*1024*1024,'Divide el ingreso. El límite por operación es de 256 MiB.')
+  need(!until||until>=new Date().toISOString().slice(0,10),'La fecha de revisión ya pasó.')
+  const events=[],records=[]
+  for(const [i,file] of files.entries()){
+   if(!notify(i,files.length))return false
+   const id=crypto.randomUUID(),{blob,sha256}=await crypt(file,this.key,id)
+   const e={id,doc:crypto.randomUUID(),version:1,name:file.name,size:file.size,sha256,until,note}
+   await checkBlob(blob,this.key,e)
+   events.push(['ingreso',e]);records.push([id,blob])
+  }
+  if(!notify(files.length,files.length))return false
+  await this.commitAll(events,records)
+  return true
  }
  async add(file,doc,until,note){
   need(file,'Selecciona un archivo.')

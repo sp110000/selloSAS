@@ -82,4 +82,4 @@ sello inventario revisa una carpeta recibida contra su inventario firmado, con e
 
 ## 1.6.2 web · preparada, sin publicar
 
-[Emisores de confianza](TRUST_DIRECTORY.md) en Identidad. Aprobación única por huella y perfil, con registro de cómo se confirmó, retirada y aplicación a archivos, QR e inventarios.
+[Emisores de confianza](TRUST_DIRECTORY.md) en Identidad. Aprobación única por huella y perfil, con registro de cómo se confirmó, retirada y aplicación a archivos, QR e inventarios. Custodia admite el ingreso de varios archivos en una operación indivisible.

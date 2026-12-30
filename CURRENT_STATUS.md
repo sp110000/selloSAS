@@ -26,4 +26,4 @@ El motor nativo incorpora la orden inventario y coincide con la web en los casos
 
 ## 1.6.2 web · preparada, sin publicar
 
-Añade el directorio local de emisores. Se desarrolla en la rama de trabajo hasta que termine la publicación de 1.6.1.
+Añade el directorio local de emisores y el ingreso de varios archivos en Custodia.

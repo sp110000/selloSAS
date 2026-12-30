@@ -44,11 +44,19 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
  assert '1 documento · 2 versiones' in p.inner_text('#custody')
  detail(2);fill('Until2','2089-01-01');op('Extend2','Solo se puede')
  fill('Until2','2091-01-01');op('Extend2','Plazo ampliado')
+ # Several files enter in one operation, or none of them does.
+ many=[dict(name='lote-%d.txt'%i,mimeType='text/plain',buffer=b'x'*i) for i in range(3)]
+ before=code('Control actual')
+ p.select_option('#vDoc',index=1);p.set_input_files('#vFile',many);op('Add','un solo archivo')
+ p.select_option('#vDoc',index=0);fill('Date','2001-01-01');op('Add','ya pasó')
+ assert code('Control actual')==before
+ fill('Date','');fill('Note','Envío 12');op('Add','3 documentos guardados')
+ assert '4 documentos · 5 versiones' in p.inner_text('#custody') and code('Control actual')!=before
  click('page0');click('page9')
  fill('Pass',password+'x');op('Open','No se pudo')
  fill('Pass',password);fill('Tip',first);op('Open','no coincide')
  fill('Pass',password);fill('Tip','');op('Open','Registro abierto')
- op('Check','2 versiones')
+ op('Check','5 versiones')
  detail(3);assert get('custGet3','empty').read_bytes()==b''
  backup=get('custBackup','backup')
  raw=backup.read_bytes()
@@ -61,6 +69,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
  bad=d/'bad';bad.write_bytes(log[:len(log)//2]+b'!'+log[len(log)//2+1:])
  fill('Pin',pin);file(bad);op('Audit','No se pudo')
  file(d/'audit');fill('Tip',tip);op('Audit','secuencia válidas')
+ assert p.locator('#custody').text_content().count('Envío 12')==3
  assert '2091-01-01' in p.locator('#custody').text_content()
  click('custTabRestore');file(backup);fill('Pass',password);fill('Tip',tip);op('Restore','perfil vacío')
  c.close()

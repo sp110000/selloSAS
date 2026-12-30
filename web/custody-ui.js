@@ -40,7 +40,7 @@ export function createCustody({$,esc,box,btn,help,save}){
    input('Date','Revisión de conservación · opcional (UTC)','date')+'</div>'+
    help('Los plazos se pueden ampliar. Sin fecha, la conservación es indefinida. No hay borrado automático.')+
    input('Note','Nota de ingreso · opcional','text','maxlength="500"')+
-   '<div class="drop">'+input('File','Arrastra o selecciona un archivo','file')+button('Add','Cifrar y guardar',8,true)+'</div>')+
+   '<div class="drop">'+input('File','Arrastra o selecciona uno o varios archivos','file','multiple')+help('Varios archivos se guardan como documentos nuevos en una sola operación. Si algo falla no se guarda ninguno.')+button('Add','Cifrar y guardar',8,true)+'</div>')+
    (files.length?box('<h2>Versiones conservadas</h2>'+files.slice().reverse().map(f=>{
     const date=vault.until(f)
     return '<details><summary>#'+f.seq+' · '+esc(f.name)+' · v'+f.version+' · '+f.size+' bytes</summary>'+
@@ -70,7 +70,7 @@ export function createCustody({$,esc,box,btn,help,save}){
  for(const event of ['keydown','pointerdown','scroll'])window.addEventListener(event,touch,{passive:true})
  function drop(files){
   if(busy)return
-  if(!vault||files.length!==1)return status('Abre la bóveda y arrastra un solo archivo.')
+  if(!vault||!files.length)return status('Abre la bóveda y arrastra los archivos.')
   $('#vFile').files=files;touch()
  }
  async function action(action){
@@ -99,6 +99,16 @@ export function createCustody({$,esc,box,btn,help,save}){
      if(start!==epoch)return
      vault=result;msg=id==='Restore'?'Respaldo restaurado y verificado.':'Registro abierto. Usa Revisar integridad para comprobar los archivos.'
     }
+   }else if(id==='Add'&&$('#vFile').files.length>1){
+    if($('#vDoc').value)return status('Para una nueva versión selecciona un solo archivo.')
+    const list=Array.from($('#vFile').files)
+    // Locking the vault before the final write abandons the whole operation.
+    const saved=await v.addMany(list,$('#vDate').value,$('#vNote').value.trim(),(i,n)=>{
+     if(start===epoch){touch();status(i<n?'Cifrando '+(i+1)+' de '+n+'…':'Guardando '+n+' documentos…')}
+     return start===epoch
+    })
+    if(!saved)return
+    msg=list.length+' documentos guardados y verificados.'
    }else if(id==='Add'){
     await v.add(file,$('#vDoc').value,$('#vDate').value,$('#vNote').value.trim());msg='Versión guardada y verificada.'
    }else if(id==='Check'||id==='Backup'){
