@@ -48,3 +48,7 @@ Consultar la [guía de Custodia](CUSTODY.md). Antes de migrar, probar en un perf
 ## Distribución beta 5
 
 Empaquetar web/dist/index.html con el nombre SELLO_1.6.0_beta5.html junto con distribution/instalar.py, distribution/LEEME.txt y PADES_BATCH.md. Ejecutar python distribution/test_install.py tras compilar. Añadir como argumento una copia auténtica de la beta 4 para comprobar la reversión. No ejecutar revisiones futuras con la tabla de hashes de otra distribución. No sustituye una actualización firmada.
+
+## Distribución 1.6.0 revisión 2
+
+Preparar el ZIP con distribution/pack.py. El flujo de distribución y reversión se describe en [ACTUALIZACIONES.md](distribution/ACTUALIZACIONES.md). La actualización instala exclusivamente el HTML autenticado. No reemplaza el programa Python, no mueve datos del navegador y no cambia GitHub Pages.

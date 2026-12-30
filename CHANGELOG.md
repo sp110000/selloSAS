@@ -63,3 +63,7 @@ PAdES B-B por lotes desde Firma PDF y desde Estudio. Control de continuidad de c
 ## 1.6.0 web
 
 Integra Estudio, campos CSV, firma PAdES por lotes y recuperación cifrada opcional en la distribución pública. Archivo HTML autocontenido e instalador Python opcional con catálogo de huellas. No incluye firma del instalador ni agente automático de actualizaciones.
+
+## Distribución 1.6.0 revisión 2
+
+Nuevo actualizador offline opcional de HTML con manifiesto firmado por el titular mediante SELLO Ed25519, clave fijada, control de versión y recuperación tras interrupciones. El HTML y el despliegue web permanecen sin cambios. No se incluye una firma oficial de esta distribución.

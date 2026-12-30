@@ -12,3 +12,5 @@ Si ya tenías SELLO.html beta 4 en esa misma carpeta, el instalador conserva una
 python3 instalar.py --volver beta4
 
 Una instalación nueva no incluye la beta anterior. El programa no necesita internet ni privilegios de administrador. Comprueba la huella del HTML frente a una lista incluida. No autentica al editor del instalador y no sustituye una actualización firmada. Solo se ha probado en Linux. Utiliza archivos y certificados de prueba.
+
+El verificador opcional actualizar.py utiliza la biblioteca cryptography. Consulta ACTUALIZACIONES.md. No se ha fijado una identidad oficial de distribución. No introduzcas una huella de prueba en una instalación real.
