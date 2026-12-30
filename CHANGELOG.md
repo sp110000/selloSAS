@@ -88,7 +88,7 @@ sello inventario revisa una carpeta recibida contra su inventario firmado, con e
 
 Exportación del directorio de emisores e importación con firma y huella obligatorias. Las retiradas locales prevalecen sobre cualquier directorio importado.
 
-## 1.7.0 web · preparada, sin publicar
+## 1.7.0 web · publicada el 30 de diciembre de 2026
 
 [Gobierno](GOVERNMENT.md), primera entrega de la fase 2.0. Reglas firmadas por una autoridad, roles separados, aprobaciones y rechazos firmados por documento, revisiones sin retroceso e informe JSON.
 
