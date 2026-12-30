@@ -1,3 +1,3 @@
-# Continuidad · Estudio beta 3
+# Continuidad · beta 4
 
-Mantener selloSAS. Revisar SELLO_ESTUDIO.md, SEAL_TESTING.md y CURRENT_STATUS.md. No mezclar los borradores de trabajo con las versiones archivadas. Pendientes eliminación selectiva de borradores, cierre por pérdida de energía, pruebas de cuota y Mac Intel, campos dinámicos, lotes y validación física de impresión. Mantener la revisión 1.5 en producción hasta estabilizar 1.6. Siguen pendientes instaladores, actualizaciones firmadas y administración institucional. Fase 2.0 sin iniciar.
+Desarrollar en selloSAS. Revisar DYNAMIC_FIELDS.md, SEAL_TESTING.md y CURRENT_STATUS.md. Priorizar ajuste y desbordamiento de texto, previsualización individual sobre página, reanudación del lote y procesamiento incremental con presión de memoria. Validar Mac Intel, dispositivos táctiles e impresión física. Faltan roles institucionales, instaladores y actualización firmada. No iniciar 2.0. La beta se entrega offline.

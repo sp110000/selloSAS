@@ -51,3 +51,7 @@ Captura manuscrita, archivo cifrado de diseños por versiones y posicionamiento 
 ## 1.6.0-beta.3
 
 Autoguardado opcional de cambios confirmados en Estudio. Recuperación desde Mis sellos. Control de revisión con transacciones IndexedDB y autenticación del contenido. Los respaldos de Custodia incluyen solo versiones archivadas expresamente.
+
+## 1.6.0-beta.4
+
+Estudio admite combinación CSV local, campos de texto y QR, fecha y hora locales, intervalos, vista del sello por registro, ZIP con huellas y firma separada opcional desde Proteger. Sin dependencias nuevas.

@@ -9,3 +9,7 @@ Ejecutar python web/test_position.py con Pillow y pdftoppm. El ensayo dibuja con
 ## Borradores de Estudio
 
 Con Playwright y CHROMIUM configurado, ejecutar python web/test_drafts.py desde la raíz después de compilar. El ensayo usa una bóveda sintética en un contexto desechable, desconecta la red y abre tres pestañas a lo largo del flujo. Comprueba recuperación tras cerrar una pestaña, rechazo de edición obsoleta, separación al iniciar un proyecto, contraseña incorrecta y alteración de un byte de la copia cifrada. No simula pérdida de energía durante una escritura.
+
+## Combinación CSV
+
+Ejecutar python web/test_merge.py después de compilar con CHROMIUM, Playwright, dependencias de fixtures.py y pdftoppm. Chromium desconectado tras la carga. Pruebas de encabezados duplicados, campo vacío, bloqueo del envío directo sin resolver, BOM, comillas dobles, separadores dentro de comillas, previsualización, dos PDF con renderizados diferentes, SHA-256, preservación del original, transferencia al motor y dos verificaciones por perfil. El PDF base y las claves se generan durante la prueba.

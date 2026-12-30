@@ -17,3 +17,7 @@ Crea una bóveda en Custodia y vuelve a Estudio. Pulsa Activar autoguardado y es
 Usa Mis sellos → Recuperar borrador para abrir la última revisión confirmada. Si aparece un conflicto, la edición local sigue en el lienzo. Activa de nuevo el autoguardado para crear otra copia. Cambiar de proyecto, salir de Estudio o pasar cinco minutos sin guardar detiene el autoguardado. Cerrar la página puede perder cambios pendientes.
 
 Los borradores no se incluyen en el respaldo de Custodia. Utiliza Guardar cifrado para archivar las versiones importantes y después genera un respaldo con su control. El botón Guardar versión local conserva su función de guardado en claro.
+
+## 1.6.0-beta.4
+
+[Campos y CSV](DYNAMIC_FIELDS.md) produce copias PDF desde una plantilla. No se incorpora información de filas al archivo editable. El envío a Proteger reemplaza la selección de archivos del módulo. Conserva primero los resultados previos.
