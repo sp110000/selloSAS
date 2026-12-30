@@ -96,7 +96,7 @@ Exportación del directorio de emisores e importación con firma y huella obliga
 
 sello aprobacion evalúa reglas y decisiones con el mismo resultado que la web 1.7.0. Vectores públicos en motor/vectors/aprobacion.
 
-## 1.7.1 web · en desarrollo
+## 1.7.1 web · publicada el 30 de diciembre de 2026
 
 Auditoría de continuidad en Custodia. El control de una auditoría anterior demuestra que el registro actual conserva sin cambios ese historial.
 
