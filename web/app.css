@@ -33,3 +33,4 @@ aside{overflow:auto}aside button.active,body .btn{background:#ff6a13;color:#1919
 #projectVault{width:min(540px,94vw);overflow-wrap:anywhere}#projectVault select{display:block;width:100%;margin-top:8px}#projectVault .actions{flex-wrap:wrap}
 #draftDialog{width:min(490px,95vw);overflow-wrap:anywhere}#draftDialog select{width:100%}#draftStatus{font-size:14px}
 #merge{width:min(760px,95vw);max-height:92vh;overflow:auto;overflow-wrap:anywhere}#merge .actions{flex-wrap:wrap}#proofSeal canvas{display:block;margin:12px auto;background:white;width:min(250px,100%);height:auto}#merge select{width:100%}#merge [role=status]{font-weight:600}
+#batchPDF{width:min(650px,96vw);max-height:94vh;overflow:auto;overflow-wrap:anywhere}#batchPDF .actions{flex-wrap:wrap}#batchPDF ol{max-height:130px;overflow:auto}#batchPDF [hidden]{display:none}

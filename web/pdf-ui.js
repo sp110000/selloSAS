@@ -1,3 +1,4 @@
+import {batchPDF} from './pades-batch.js'
 import {downloadQR} from './qr.js'
 import {reportPDF} from './report.js'
 // PDF work is isolated in a short-lived worker. No file or password is persisted.
@@ -6,6 +7,7 @@ export function pdfUI({$,btn,box,help,esc,title,tag,line,save,dialog}){
  const workerURL=URL.createObjectURL(new Blob([PDF_ENGINE],{type:'text/javascript'}))
  function view(){
   return title('Firma PDF','Firma con tu certificado institucional o revisa firmas PAdES sin conexión.')+
+  btn('pdfBatch','Firmar varios PDF',12)+'<br>'+
   box('<div class="modes"><label>Operación<select id="pdfMode"><option value="sign">Firmar PDF · PAdES B-B</option><option value="verify">Verificar PDF</option></select></label></div>'+
    '<label class="drop section">Documento PDF<input id="pdfFile" type="file" accept=".pdf,application/pdf"></label>'+
    '<div id="credentials"><label>Certificado con clave privada · PKCS#12<input id="pfx" type="file" accept=".p12,.pfx"></label>'+
@@ -56,6 +58,7 @@ export function pdfUI({$,btn,box,help,esc,title,tag,line,save,dialog}){
  async function action(id,expected){
   if(id==='pdfStop')return finish('Operación cancelada.')
   if(active)return
+  if(id==='pdfBatch')return batchPDF(workerURL,save)
   if(id==='pdfQR')return downloadQR('PDF:'+report.digest,save)
   if(id==='pdfPrint'){
    const items=report.records.map((r,i)=>({profile:'PDF · '+r.algorithm,lines:[
@@ -70,7 +73,7 @@ export function pdfUI({$,btn,box,help,esc,title,tag,line,save,dialog}){
    return reportPDF(workerURL,items,save)
   }
   if(id==='pdfSave')return save(filename,output,'application/pdf')
-  if(id==='pdfReport')return save('SELLO-PAdES.json',JSON.stringify({version:'1.6.0-beta.4',...report},null,2),'application/json')
+  if(id==='pdfReport')return save('SELLO-PAdES.json',JSON.stringify({version:'1.6.0-beta.5',...report},null,2),'application/json')
   if(id==='pdfClear'){clear();for(const x of document.querySelectorAll('.content input')){x.value='';x.checked=false}return}
   if(id!=='pdfRun')return
   const mode=$('#pdfMode').value,file=$('#pdfFile').files[0],ca=$('#ca').files[0]

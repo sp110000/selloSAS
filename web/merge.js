@@ -1,3 +1,4 @@
+import {batchPDF} from './pades-batch.js'
 import {zipSync,strToU8} from 'fflate'
 const fail=m=>{throw Error(m)}
 const field=/\{\{([\p{L}\d_ .-]+)\}\}/gu
@@ -63,13 +64,13 @@ export function merge({project,options,url,bitmap,save,send}){
  if(!options.file)fail('Selecciona primero el PDF base.')
  const dlg=document.createElement('dialog')
  dlg.id='merge'
- dlg.innerHTML='<h2>Campos y documentos</h2><p>Una copia del PDF por registro. Usa CSV UTF-8 con coma, punto y coma o tabulador. Los datos solo se incorporan al sello.</p><button id="sample">Descargar encabezados</button><label>Archivo CSV<input type="file" id="csv" accept=".csv,.tsv,text/csv"></label><div id="bindings" class="modes"></div><div class="modes"><label>Desde<input type="number" id="from" min="1" value="1"></label><label>Hasta<input type="number" id="to" min="1" value="1"></label><label>Vista previa del registro<input type="number" id="which" min="1" value="1"></label></div><div id="proofSeal"></div><p role="status"></p><p>El ZIP contiene PDF sin firma y un informe JSON. Revisa los campos y el ajuste del texto antes de firmar. El reloj local no acredita la fecha.</p><div class="actions"><button id="showRow">Ver sello</button><button id="make" class="btn">Generar ZIP</button><button id="protect" hidden>Firmar copias</button><button id="dismiss">Cerrar</button></div>'
+ dlg.innerHTML='<h2>Campos y documentos</h2><p>Una copia del PDF por registro. Usa CSV UTF-8 con coma, punto y coma o tabulador. Los datos solo se incorporan al sello.</p><button id="sample">Descargar encabezados</button><label>Archivo CSV<input type="file" id="csv" accept=".csv,.tsv,text/csv"></label><div id="bindings" class="modes"></div><div class="modes"><label>Desde<input type="number" id="from" min="1" value="1"></label><label>Hasta<input type="number" id="to" min="1" value="1"></label><label>Vista previa del registro<input type="number" id="which" min="1" value="1"></label></div><div id="proofSeal"></div><p role="status"></p><p>El ZIP contiene PDF sin firma y un informe JSON. Revisa los campos y el ajuste del texto antes de firmar. El reloj local no acredita la fecha.</p><div class="actions"><button id="showRow">Ver sello</button><button id="make" class="btn">Generar ZIP</button><button id="bpMerge" hidden>Firmar PDF · PAdES</button><button id="protect" hidden>Firmas separadas</button><button id="dismiss">Cerrar</button></div>'
  document.body.append(dlg)
  const $=s=>dlg.querySelector(s),status=$('[role=status]'),maps=$('#bindings')
  let data,busy=false,stop=false,output=[],clock=new Date(),version=0
  const report=m=>{status.textContent=m}
  function reset(){
-  output=[];$('#protect').hidden=true;$('#proofSeal').replaceChildren();report('')
+  output=[];$('#bpMerge').hidden=$('#protect').hidden=true;$('#proofSeal').replaceChildren();report('')
  }
  function controls(){
   maps.replaceChildren()
@@ -152,12 +153,13 @@ export function merge({project,options,url,bitmap,save,send}){
    }
    archive['informe.json']=strToU8(JSON.stringify({firmado:false,documentos:manifest},null,2))
    save('SELLO-'+start+'-'+end+'.zip',zipSync(archive,{level:0}),'application/zip')
-   output=copies;$('#protect').hidden=false;report(count+' documentos generados sin firma.')
+   output=copies;$('#bpMerge').hidden=$('#protect').hidden=false;report(count+' documentos generados sin firma.')
   }catch(e){report((stop?'Cancelado':e.message)+' No se exportó ningún documento de este intento.')}
   finally{lock(false)}
  }
  $('#showRow').onclick=()=>run(true)
  $('#make').onclick=()=>run(false)
+ $('#bpMerge').onclick=()=>{if(output.length)batchPDF(url,save,output)}
  $('#protect').onclick=()=>{if(output.length){dlg.close();send(output,1)}}
  $('#dismiss').onclick=()=>{if(busy)stop=true;else dlg.close()}
  dlg.oncancel=e=>{if(busy){stop=true;e.preventDefault()}}

@@ -95,7 +95,7 @@ async function inspect(pdf,data,root){
  requirePdf(new Set(records.map(x=>x.coverage)).size===records.length,'Firmas duplicadas en una misma revisión.')
  return records
 }
-export async function processPdf({file,pfx,password,ca,mode,visible,png,mm,where,pages,placement}){
+export async function processPdf({file,pfx,password,ca,mode,visible,png,mm,where,pages,placement,expectedSigner,expectedRoot}){
  const root=await anchor(ca)
  const meta={revocation:'Desconocida',time:'Sin sello temporal acreditado',root:root?hex(await hash(root.toSchema().toBER(false))):null}
  let source=await bytes(file)
@@ -136,6 +136,7 @@ export async function processPdf({file,pfx,password,ca,mode,visible,png,mm,where
  finally{keyBytes.fill(0)}
  const leaf=Certificate.fromBER(signer.certificate)
  const details=await certificate(leaf)
+ requirePdf(expectedSigner===undefined||(details.fp===expectedSigner&&meta.root===expectedRoot),'Para reanudar usa el mismo certificado y la misma raíz.')
  requirePdf(details.validity==='Vigente según reloj local','Firma bloqueada. Certificado vencido o aún no vigente.')
  if(root){
   const path=await chain(leaf,signer.certificateChain.map(c=>Certificate.fromBER(c)),root)
