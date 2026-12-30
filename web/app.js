@@ -29,7 +29,7 @@ icons.push("M4 20h16M5 16v-3l5-2V8a4 4 0 1 1 4 0v3l5 2v3Z")
 const pdf=pdfUI({$,btn,box,help,esc,title:(...args)=>title(...args),tag,line,save,dialog})
 const lab=createLab({$,esc,box,btn,help,save,pdf})
 const mark='<svg class="spmark" viewBox="0 0 48 48" aria-label="SELLO"><path d="M9 37V6h20l10 10v22H25M29 6v10h10" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linejoin="round"/><path d="m13 25 7 7 20-19M5 41h14" stroke="#ff6a13" fill="none" stroke-width="5" stroke-linecap="round"/></svg>'
-const editor=studio({$,btn,save,pdf,send:(f,n)=>{if(n===1)files=[];nav(n);add([f])}})
+const editor=studio({$,btn,save,pdf,send:(f,n)=>{if(n===1)files=[];nav(n);add(Array.isArray(f)?f:[f])}})
 const custody=createCustody({$,esc,box,btn,help,save})
 const algs=['Ed25519','ML-DSA-65']
 let page=0,alg=storage.get('alg',algs[0]),dark=storage.get('dark',false),files=[],rows=[],busy=false,paused=false,worker,abort,warning='',pin='',offset=0
@@ -107,12 +107,12 @@ function results(){
  line(offset?btn('prev','Anterior'):'',offset+40<rows.length?btn('next','Siguiente'):'')+
  '<p>Una diferencia puede indicar que se eligió otro archivo. No demuestra fraude.</p>':box('Aún no hay resultados.'))
 }
-function settings(){return title('Ajustes','SELLO · Edición local 1.6.0-beta.3')+box(line('<h3>Apariencia</h3>',themes()))+box('<h2>Datos locales</h2><p>Las claves se guardan cifradas en este perfil del navegador. Los originales no se suben. La recuperación opcional guarda evidencias sin originales.</p><p>Firma PDF integra la firma en el documento. Proteger genera evidencias separadas. No se consulta la revocación en línea.</p>'+btn('purge','Borrar avances de lotes')+btn('licenses','Licencias de software',12,'link'))}
+function settings(){return title('Ajustes','SELLO · Edición local 1.6.0-beta.4')+box(line('<h3>Apariencia</h3>',themes()))+box('<h2>Datos locales</h2><p>Las claves se guardan cifradas en este perfil del navegador. Los originales no se suben. La recuperación opcional guarda evidencias sin originales.</p><p>Firma PDF integra la firma en el documento. Proteger genera evidencias separadas. No se consulta la revocación en línea.</p>'+btn('purge','Borrar avances de lotes')+btn('licenses','Licencias de software',12,'link'))}
 function render(){
  shown=JSON.stringify(keys())
  if(corrupt)warning='Almacén local inaccesible o dañado. Se bloqueó la escritura de claves. Aún puedes verificar archivos.'
  document.body.className=dark?'dark':''
- app.innerHTML='<aside><div class="brand">'+mark+'SELLO</div><div class="group">ESPACIO DE TRABAJO</div>'+[0,10,1,7,2,3,8,9,4,5,6].map(i=>(i===9?'<div class="group">GESTIÓN</div>':i===6?'<div class="end">':'')+btn('page'+i,pages[i],ids[i],i===page?'active':'')).join('')+'<small>SELLO · 1.6.0-beta.3<br>La confianza deja huella.</small></div></aside><main><header><div class="flex crumb">'+icon(ids[page])+pages[page]+'</div><select id="mobile" aria-label="Pantalla">'+pages.map((v,i)=>'<option '+(page===i?'selected':'')+'>'+v+'</option>').join('')+'</select><div class="flex"><span class="tag">'+icon(8)+'Modo local</span>'+themes()+'</div></header><section class="content">'+[home,selection,selection,selection,identity,results,settings,pdf.view,lab.view,custody.view,editor.view][page]()+'<p id="warning" class="notice" role="alert">'+esc(warning)+'</p></section></main>'
+ app.innerHTML='<aside><div class="brand">'+mark+'SELLO</div><div class="group">ESPACIO DE TRABAJO</div>'+[0,10,1,7,2,3,8,9,4,5,6].map(i=>(i===9?'<div class="group">GESTIÓN</div>':i===6?'<div class="end">':'')+btn('page'+i,pages[i],ids[i],i===page?'active':'')).join('')+'<small>SELLO · 1.6.0-beta.4<br>La confianza deja huella.</small></div></aside><main><header><div class="flex crumb">'+icon(ids[page])+pages[page]+'</div><select id="mobile" aria-label="Pantalla">'+pages.map((v,i)=>'<option '+(page===i?'selected':'')+'>'+v+'</option>').join('')+'</select><div class="flex"><span class="tag">'+icon(8)+'Modo local</span>'+themes()+'</div></header><section class="content">'+[home,selection,selection,selection,identity,results,settings,pdf.view,lab.view,custody.view,editor.view][page]()+'<p id="warning" class="notice" role="alert">'+esc(warning)+'</p></section></main>'
 }
 function show(html,zoom=false){dialog.className=zoom?'zoom':'';dialog.innerHTML=html+btn('close','Cerrar',null,'link');dialog.showModal()}
 function progress(){dialog.className='';dialog.innerHTML='<h2 id="progress">Procesando en el equipo</h2><progress max="1"></progress><p id="detail" aria-live="polite"></p>'+btn('pause','Pausar')+btn('stop','Cancelar',null,'link');dialog.showModal()}
@@ -312,7 +312,7 @@ async function action(id){
   cancelled=false;await commitKeys(shown,a)
  }
  if(id.startsWith('save'))return download(rows[n])
- if(id==='report')return save('SELLO-informe.json',JSON.stringify({version:'1.6.0-beta.3',horaLocal:new Date().toString(),identidad:'sin acreditar',tiempo:'sin acreditar',revocacion:'sin evaluar',resultados:rows.map(({name,jws,...r},i)=>({orden:i+1,...r}))},null,2),'application/json')
+ if(id==='report')return save('SELLO-informe.json',JSON.stringify({version:'1.6.0-beta.4',horaLocal:new Date().toString(),identidad:'sin acreditar',tiempo:'sin acreditar',revocacion:'sin evaluar',resultados:rows.map(({name,jws,...r},i)=>({orden:i+1,...r}))},null,2),'application/json')
  if(id==='all'){
   const selected=rows.filter(r=>r.jws)
   if(selected.length===1)return download(selected[0])

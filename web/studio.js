@@ -1,3 +1,4 @@
+import {fields,merge,stamp} from './merge.js'
 import {drafts} from './drafts.js'
 import {handwriting,preview,projectVault} from './studio-tools.js'
 import qr from 'qrcode-generator'
@@ -96,8 +97,8 @@ export function studio({$,btn,save,pdf,send}){
   '<label>Añadir elemento<select id="stKind">'+kinds.slice(0,-1).map(k=>'<option>'+k+'</option>').join('')+'</select></label>'+B('add','+ Insertar')+B('ink','Dibujar firma')+'<label>Logo o firma autorizada<input type="file" id="stImage" accept="image/png,image/jpeg,image/webp"></label></section>'+
   '<section><div class="stage '+(grid?'gridOn':'')+'"><div id="artboard">'+svg(p)+'</div></div><div class="actions">'+B('minus','−')+zoom+' %'+B('plus','+')+B('grid','Cuadrícula')+'</div><p>'+p.mm+' mm · '+dpi+' ppp · Sin acreditación · Versión local sin cifrar</p><div class="actions">'+['SVG','PNG','JPG','WEBP'].map(t=>B(t,t)).join('')+'</div></section>'+
   '<section>'+input('mm','Tamaño en mm',p.mm,'number')+'<label>Resolución<select id="stDpi">'+[96,150,300,600,1200].map(n=>'<option '+(dpi===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
-  (l?'<h3>'+l.kind+'</h3>'+B('lock',l.locked?'Desbloquear':'Bloquear')+B('hide',l.hidden?'Mostrar':'Ocultar')+(l.locked?'':(['Texto','Superior','Inferior','QR'].includes(l.kind)?input('text','Contenido',l.text):'')+input('color','Tinta',l.color,'color')+Object.entries({size:'Tamaño',...(pro?{x:'X',y:'Y',angle:'Rotación',opacity:'Opacidad',stroke:'Grosor',count:'Repeticiones',seed:'Semilla'}:{})}).map(([k,v])=>input(k,v,l[k],'number')).join('')+B('dup','Duplicar')+B('up','Subir')+B('delete','Eliminar')):'')+'</section></div>'+
-  '<div class="box pad"><h2>Aplicar a una copia PDF</h2><p>El dibujo por sí solo no autentica el documento. Revisa la copia antes de firmar. Se rechazan PDF con firmas previas.</p><input type="file" id="stPdf" accept=".pdf"><div class="modes"><label>Páginas<select id="stPage"><option>Primera</option><option>Última</option><option>Todas</option></select></label><label>Posición<select id="stPos"><option>Inferior derecha</option><option>Inferior izquierda</option><option>Centro</option><option>Superior derecha</option><option>Superior izquierda</option><option disabled>Personalizada</option></select></label></div>'+B('preview','Posicionar sobre la página')+'<div id="stProof"></div><div class="actions">'+B('copy','Descargar copia')+B('sign','Continuar a PAdES',true)+B('jws','Ed25519 / ML-DSA-65')+'</div></div>'
+  (l?'<h3>'+l.kind+'</h3>'+B('lock',l.locked?'Desbloquear':'Bloquear')+B('hide',l.hidden?'Mostrar':'Ocultar')+(l.locked?'':(['Texto','Superior','Inferior','QR'].includes(l.kind)?input('text','Contenido · admite {{nombre}}',l.text):'')+input('color','Tinta',l.color,'color')+Object.entries({size:'Tamaño',...(pro?{x:'X',y:'Y',angle:'Rotación',opacity:'Opacidad',stroke:'Grosor',count:'Repeticiones',seed:'Semilla'}:{})}).map(([k,v])=>input(k,v,l[k],'number')).join('')+B('dup','Duplicar')+B('up','Subir')+B('delete','Eliminar')):'')+'</section></div>'+
+  '<div class="box pad"><h2>Aplicar a una copia PDF</h2><p>El dibujo por sí solo no autentica el documento. Revisa la copia antes de firmar. Se rechazan PDF con firmas previas.</p><input type="file" id="stPdf" accept=".pdf"><div class="modes"><label>Páginas<select id="stPage"><option>Primera</option><option>Última</option><option>Todas</option></select></label><label>Posición<select id="stPos"><option>Inferior derecha</option><option>Inferior izquierda</option><option>Centro</option><option>Superior derecha</option><option>Superior izquierda</option><option disabled>Personalizada</option></select></label></div>'+B('preview','Posicionar sobre la página')+'<div id="stProof"></div><div class="actions">'+B('batch','Campos y CSV',true)+B('copy','Descargar copia')+B('sign','Continuar a PAdES',true)+B('jws','Ed25519 / ML-DSA-65')+'</div></div>'
  }
  function refresh(){paint();const a=$('#artboard');if(a)a.style.width=zoom+'%'}
  function edit(fn){
@@ -142,23 +143,18 @@ export function studio({$,btn,save,pdf,send}){
    const type='image/'+(k==='JPG'?'jpeg':k.toLowerCase()),blob=await new Promise(r=>c.toBlob(r,type,.97))
    if(blob?.type!==type)throw Error('Formato no disponible.')
    save('Sello.'+k.toLowerCase(),blob,type)
-  }else if(['copy','sign','jws'].includes(k)){
+  }else if(['copy','sign','jws','batch'].includes(k)){
    const file=$('#stPdf').files[0],where=$('#stPos').selectedIndex,pages=$('#stPage').selectedIndex,mm=p.mm
    if(!file||!p.layers.some(v=>!v.hidden))throw Error('Selecciona un PDF y un diseño visible.')
    const placement=where===5?position:null
    if(where===5&&(placement?.file!==file||placement.pages!==pages))throw Error('Repite la vista previa.')
-   const c=await bitmap(p,300),png=new Uint8Array(await (await new Promise(r=>c.toBlob(r))).arrayBuffer())
-   const w=new Worker(pdf.workerURL)
-   try{
-    const out=await new Promise((ok,fail)=>{
-     const timer=setTimeout(()=>fail(Error('Tiempo agotado.')),60000)
-     w.onmessage=({data})=>{clearTimeout(timer);data.error?fail(Error(data.error)):ok(data.out)}
-     w.onerror=()=>fail(Error('Error PDF.'));w.postMessage({mode:'stamp',file,png,mm,where,pages,placement})
-    })
-    const copy=new File([out],'Sellado-'+file.name,{type:'application/pdf'})
-    save(copy.name,copy,'application/pdf')
-    if(k!=='copy'&&$('#studio'))send(copy,k==='sign'?7:1)
-   }finally{w.terminate()}
+   const options={file,mm,where,pages,placement}
+   if(k==='batch')return merge({project:p,options,url:pdf.workerURL,bitmap,save,send})
+   if(fields(p).length)throw Error('Completa los campos con Campos y CSV antes de aplicar el sello.')
+   const out=await stamp(pdf.workerURL,await bitmap(p,300),options)
+   const copy=new File([out],'Sellado-'+file.name,{type:'application/pdf'})
+   save(copy.name,copy,'application/pdf')
+   if(k!=='copy'&&$('#studio'))send(copy,k==='sign'?7:1)
   }else return edit(()=>{
    if(k==='add'){const kind=$('#stKind').value;p.layers.push(layer(kind,'Texto',kind==='QR'?36:['Texto','Superior','Inferior'].includes(kind)?6:50));index=p.layers.length-1}
    else if(k==='lock')l.locked=!l.locked

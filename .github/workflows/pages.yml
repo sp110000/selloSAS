@@ -49,6 +49,7 @@ jobs:
           python -m pip install Pillow==12.2.0
           python web/test_position.py
           python web/test_drafts.py
+          python web/test_merge.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
