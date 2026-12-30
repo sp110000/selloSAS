@@ -1,6 +1,6 @@
 # Actualizaciones locales de SELLO web · 1.7
 
-Este paquete incorpora el verificador de actualizaciones de la edición HTML. Incluye la aplicación 1.7.0. No se incluye una clave oficial ni una actualización firmada de la empresa. La instalación inicial comprueba el catálogo de huellas del instalador. Obtén el instalador desde una fuente independiente de confianza antes de usarlo. No uses un verificador recibido dentro de una actualización no comprobada.
+Este paquete incorpora el verificador de actualizaciones de la edición HTML. Incluye la aplicación 1.7.1. No se incluye una clave oficial ni una actualización firmada de la empresa. La instalación inicial comprueba el catálogo de huellas del instalador. Obtén el instalador desde una fuente independiente de confianza antes de usarlo. No uses un verificador recibido dentro de una actualización no comprobada.
 
 ## Preparación
 
@@ -22,7 +22,7 @@ En Windows se puede sustituir python3 por py -3.12. Antes de actualizar cierra l
 
 ## Equipo receptor
 
-Solo al disponer de una huella auténtica, y con una versión estable reconocida por el instalador, 1.6.0, 1.6.1, 1.6.2, 1.6.3 o 1.7.0, sustituye HUELLA por los 43 caracteres base64url de la identidad de distribución. No uses una huella copiada de un paquete desconocido.
+Solo al disponer de una huella auténtica, y con una versión estable reconocida por el instalador, 1.6.0, 1.6.1, 1.6.2, 1.6.3, 1.7.0 o 1.7.1, sustituye HUELLA por los 43 caracteres base64url de la identidad de distribución. No uses una huella copiada de un paquete desconocido.
 
     python3 actualizar.py confiar HUELLA
     python3 actualizar.py estado

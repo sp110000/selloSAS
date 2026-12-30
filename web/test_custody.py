@@ -68,7 +68,11 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
  file(d/'audit');fill('Pin',first);op('Audit','no coincide')
  bad=d/'bad';bad.write_bytes(log[:len(log)//2]+b'!'+log[len(log)//2+1:])
  fill('Pin',pin);file(bad);op('Audit','No se pudo')
- file(d/'audit');fill('Tip',tip);op('Audit','secuencia válidas')
+ file(d/'audit');fill('Tip',tip);op('Audit','es el último evento')
+ # An earlier checkpoint proves that the history it covered is intact.
+ file(d/'audit');fill('Pin',pin);fill('Tip',first);op('Audit','Continúa sin cambios el historial hasta el evento 1. Hay')
+ file(d/'audit');fill('Pin',pin);fill('Tip','A'*43);op('Audit','no aparece en este registro')
+ file(d/'audit');fill('Pin',pin);fill('Tip','');op('Audit','no se sabe si faltan eventos finales')
  assert p.locator('#custody').text_content().count('Envío 12')==3
  assert '2091-01-01' in p.locator('#custody').text_content()
  click('custTabRestore');file(backup);fill('Pass',password);fill('Tip',tip);op('Restore','perfil vacío')
@@ -79,8 +83,12 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
  file(bad);fill('Pass',password);fill('Tip',tip);op('Restore','No se pudo')
  file(backup);fill('Pass',password);fill('Tip',first);op('Restore','no coincide')
  fill('Pass',password);fill('Tip',tip);op('Restore','restaurado')
- assert code('Control actual')!=tip
- click('custLock');fill('Pass',password);op('Open','Registro abierto')
+ latest=code('Control actual');assert latest!=tip
+ get('custLog','audit2');click('custLock');click('custTabAudit')
+ file(d/'audit2');fill('Pin',pin);fill('Tip',tip);op('Audit','Hay 1 evento posterior.')
+ # An outdated copy of the log cannot pass for the current one.
+ file(d/'audit');fill('Pin',pin);fill('Tip',latest);op('Audit','copia anterior a ese control')
+ click('custTabOpen');fill('Pass',password);op('Open','Registro abierto')
  detail(2);assert get('custGet2','recovered').read_bytes()==a.read_bytes()
  p.set_viewport_size({'width':390,'height':844})
  assert p.evaluate('document.documentElement.scrollWidth')<=390

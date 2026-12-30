@@ -75,7 +75,8 @@ function examine(events){
  }
  return last
 }
-export async function audit(token,expected,checkpoint){
+// An auditor may bring an older checkpoint. The signed log must still contain it.
+export async function audit(token,expected,checkpoint,older=false){
  need(typeof token==='string'&&token.length<=maxHeader&&validDigest(expected),'Indica la huella pública completa del custodio por un canal independiente.')
  const header=decodeProtectedHeader(token),pub=header.jwk
  need(header.typ===sigType&&header.alg==='EdDSA'&&pub?.kty==='OKP'&&pub.crv==='Ed25519'&&!pub.d)
@@ -86,8 +87,9 @@ export async function audit(token,expected,checkpoint){
  const data=JSON.parse(utf(verified.payload))
  need(data.v===1&&typeof data.vault==='string')
  const tip=examine(data.events)
- need(!checkpoint||tip===checkpoint,'El último evento no coincide con el control externo. Revisa si es una copia anterior.')
- return {...data,tip}
+ const known=!checkpoint?0:tip===checkpoint?data.events.length:older?data.events.findIndex(e=>e.previous===checkpoint):-1
+ need(!checkpoint||known>0,older?'El control no aparece en este registro. Es una copia anterior a ese control, pertenece a otra bóveda o el historial fue reescrito.':'El último evento no coincide con el control externo. Revisa si es una copia anterior.')
+ return {...data,tip,known}
 }
 async function protectKeys(keys,pass){
  const password=enc(pass),plain=json(keys)

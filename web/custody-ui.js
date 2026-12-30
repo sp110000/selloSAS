@@ -23,7 +23,7 @@ export function createCustody({$,esc,box,btn,help,save}){
     (restore?input('File','Respaldo cifrado (.sello-vault)','file'):create?input('Who','Responsable','text','maxlength="100"'):'')+
     input('Pass','Frase de acceso'+(create?' · mínimo 16 caracteres':''),'password'))+
    (create?input('Confirm','Repetir frase','password')+help('Sin la frase no hay recuperación. Guarda el respaldo cifrado y su control en lugares separados.'):
-    input('Tip',restore?'Control del respaldo · obligatorio':'Control del último evento · opcional')+help('Sin un control independiente no se puede saber si el registro es el más reciente.'))+
+    input('Tip',restore?'Control del respaldo · obligatorio':check?'Control de una auditoría anterior o del último evento · opcional':'Control del último evento · opcional')+help(check?'Con el control que guardaste en tu última auditoría se comprueba que el historial de entonces sigue intacto. Guarda el nuevo para la próxima.':'Sin un control independiente no se puede saber si el registro es el más reciente.'))+
     button(mode,options[mode]+(check?' registro':' bóveda'),8,true))+
     (reader?box(control('Control del registro',reader.tip)+journal(reader.events)):'')+
     help('Una bóveda por perfil y origen. El navegador puede borrar sus datos. Evita el modo privado. La conservación local no garantiza inmutabilidad ni acredita identidad o fecha.')
@@ -88,9 +88,10 @@ export function createCustody({$,esc,box,btn,help,save}){
     if(id==='Audit'){
      if(!file||file.size>33554432)return status('Selecciona un registro de hasta 32 MiB.')
      const pin=$('#vPin').value.trim()
-     const result=await audit(await file.text(),pin,tip)
+     const result=await audit(await file.text(),pin,tip,true)
      if(start!==epoch)return
-     reader=result;msg='Firma y secuencia válidas. Contenido de los archivos sin examinar.'
+     const later=result.events.length-result.known
+     reader=result;msg='Firma y secuencia válidas. '+(!tip?'Sin control externo no se sabe si faltan eventos finales.':later?'Continúa sin cambios el historial hasta el evento '+result.known+'. Hay '+later+(later===1?' evento posterior.':' eventos posteriores.'):'El control es el último evento.')+' Contenido de los archivos sin examinar.'
     }else{
      const pass=$('#vPass').value;$('#vPass').value=''
      if(id==='Create'&&pass!==$('#vConfirm').value){$('#vConfirm').value='';return status('Las frases no coinciden.')}

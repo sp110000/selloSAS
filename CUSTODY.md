@@ -24,3 +24,7 @@ La cuota disponible depende del navegador y del disco. El cifrado procesa bloque
 ## Ingreso de varios archivos · 1.6.2
 
 Selecciona o arrastra hasta 1.000 archivos y 256 MiB por operación. Cada uno entra como documento nuevo con la misma nota y fecha de revisión. Se guardan todos o ninguno. Bloquear la bóveda antes de la escritura final descarta la operación. Para archivar una entrega con inventario, compruébala primero en Verificar e incluye también SELLO-inventario.json y las firmas. Custodia no verifica esas firmas al ingresar. Las nuevas versiones siguen siendo de una en una. El formato del registro no cambia.
+
+## Auditoría de continuidad · 1.7.1
+
+Auditar acepta el control del último evento o el de una auditoría anterior. Si aparece en la secuencia, los eventos hasta ese punto son los mismos que entonces y se indica cuántos hay después. Si no aparece, el registro es anterior al control, pertenece a otra bóveda o fue reescrito. Sin control no se detecta la omisión de eventos finales. Al abrir y restaurar se sigue exigiendo el control exacto.

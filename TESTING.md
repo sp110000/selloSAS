@@ -110,3 +110,5 @@ test_trust.py comprueba desde 1.6.3 la exportación, firma e importación entre 
 test_government.py usa seis perfiles de navegador separados y sin red. Cubre regla sin firma o con autoridad ajena, persona o clave repetida, decisiones insuficientes, otro documento, decisión editada, firma trasplantada, suplantación de responsable, rechazo tras aprobación, cambio de revisión, reposición de una revisión anterior, dos reglas con el mismo número, vencimiento, formato no canónico y registro local dañado.
 
 test_government.py con SELLO_NATIVE contrasta cada expediente con el motor nativo. cargo test evalúa los vectores públicos de aprobación, incompleto y rechazo.
+
+test_custody.py comprueba desde 1.7.1 la continuidad con un control anterior, el control ajeno, el registro desactualizado y el aviso sin control.

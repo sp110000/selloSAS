@@ -95,3 +95,7 @@ Exportación del directorio de emisores e importación con firma y huella obliga
 ## Motor nativo · comprobación de aprobaciones
 
 sello aprobacion evalúa reglas y decisiones con el mismo resultado que la web 1.7.0. Vectores públicos en motor/vectors/aprobacion.
+
+## 1.7.1 web · en desarrollo
+
+Auditoría de continuidad en Custodia. El control de una auditoría anterior demuestra que el registro actual conserva sin cambios ese historial.
