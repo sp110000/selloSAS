@@ -67,3 +67,7 @@ Directriz presidencial 004 registrada. Santiago Polo autoriza 1.6 con rediseño 
 ## 1.6.1 · inventario firmado
 
 El mandato dejaba fuera del MVP la detección de la omisión de un par completo. Se incorpora en 1.6.1 como inventario firmado opcional, que responde a la pregunta del caso inicial sobre qué falta en el envío.
+
+## Fase 2.0 Gobierno
+
+Aprobada expresamente por el titular el 30 de diciembre de 2026. Entregas progresivas en 1.7.x hasta completar el alcance de 2.0. [Gobierno](GOVERNMENT.md).

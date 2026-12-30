@@ -1,0 +1,33 @@
+# Gobierno · aprobaciones sin servidor
+
+Primera entrega de la fase 2.0, desde la web 1.7.0. Permite exigir decisiones firmadas de varias personas con roles separados sobre un documento exacto. Piloto con documentos de prueba.
+
+## Recorrido
+
+1. Cada responsable crea su clave en Identidad y entrega su huella. La autoridad la confirma por otra vía.
+2. La autoridad prepara la regla en Gobierno, con dependencia, revisión, vencimiento opcional, responsables, roles y número de decisiones por rol. Descarga SELLO-regla.json y lo firma en Proteger.
+3. Cada responsable carga la regla y su .jws con la huella de la autoridad, lee el documento y firma su decisión. Obtiene un archivo .sello-acto.
+4. Quien comprueba carga la misma regla, el documento y todas las decisiones. No necesita clave.
+
+## Reglas de evaluación
+
+- Una persona tiene una sola clave y un solo rol. Repetir una decisión no suma.
+- Un rechazo válido de cualquier responsable prevalece, también sobre una aprobación de la misma persona. Para reconsiderar se emite otra revisión de la regla o del documento.
+- Cada decisión queda ligada a la huella y tamaño del documento y a la huella de la regla. Cambiar la revisión exige decidir de nuevo.
+- El navegador recuerda la última revisión por autoridad y dependencia. Rechaza las anteriores y dos reglas distintas con el mismo número.
+- Una regla vencida no admite nuevas firmas en la aplicación. Al comprobar se señala el vencimiento, que depende del reloj local.
+- Una clave retirada en el directorio de emisores deja de contar en ese navegador.
+
+## Formatos
+
+JSON canónico en UTF-8, sin espacios, con el orden de campos indicado. Se rechaza cualquier otra forma.
+
+- sello.rule.v1 · format, scope, revision, until, roles [name, need], members [name, role, alg, fp]. Firmada como SELLO JWS v1.
+- sello.act.v1 · format, rule, document [size, sha256], member, role, decision, note, at. rule es el SHA-256 base64url de los bytes de la regla.
+- sello.act.file.v1 · format, act, jws. act es el texto exacto firmado y jws su evidencia.
+
+## Límites
+
+La hora y el orden de las decisiones son declarados. El resultado solo refleja las decisiones entregadas. Quien las reúne puede omitir un rechazo, por lo que conviene que cada responsable envíe su decisión directamente a quien comprueba. La regla y las decisiones no van cifradas y contienen nombres y observaciones. El registro de revisiones está en localStorage y se pierde al borrar los datos del navegador. No acredita identidad legal, cargo ni firma institucional cualificada. La separación se comprueba por nombre y huella, por lo que la autoridad debe confirmar que cada huella pertenece a una persona distinta.
+
+Pendientes de la fase: registro de auditoría encadenado, comprobación en el motor nativo, API local, directorios corporativos, PKI y HSM.

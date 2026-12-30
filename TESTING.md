@@ -104,3 +104,7 @@ SELLO_NATIVE con la ruta del ejecutable nativo añade a test_inventory.py el cot
 python web/test_trust.py usa los vectores públicos de ambos perfiles. Comprueba aprobación, confirmación obligatoria, separación entre perfiles, precedencia de la huella escrita, documento diferente, inventario, retirada y nueva aprobación, dos pestañas, almacén dañado sin sobrescritura y ausencia de nombres en el informe.
 
 test_trust.py comprueba desde 1.6.3 la exportación, firma e importación entre dos perfiles, los rechazos por firma ausente, huella ajena, archivo cruzado o formato alterado, y que un directorio antiguo no reactiva un emisor retirado.
+
+## Gobierno · 1.7.0
+
+test_government.py usa seis perfiles de navegador separados y sin red. Cubre regla sin firma o con autoridad ajena, persona o clave repetida, decisiones insuficientes, otro documento, decisión editada, firma trasplantada, suplantación de responsable, rechazo tras aprobación, cambio de revisión, reposición de una revisión anterior, dos reglas con el mismo número, vencimiento, formato no canónico y registro local dañado.

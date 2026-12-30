@@ -53,6 +53,7 @@ jobs:
       - run: python distribution/test_update.py
       - run: python web/test_inventory.py
       - run: python web/test_trust.py
+      - run: python web/test_government.py
       - run: python web/test_session.py
       - run: python web/test_drafts.py
       - run: python web/test_custody.py

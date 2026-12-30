@@ -96,3 +96,7 @@ El contenido del inventario solo se interpreta después de validar firma, bytes 
 ## Directorio local de emisores
 
 La aprobación es siempre una acción explícita con vía de confirmación registrada. Se guarda en localStorage sin cifrar ni firmar, por lo que protege frente a documentos y no frente a quien controle el navegador. Si está dañado no se usa ni se sobrescribe y las claves vuelven a mostrarse como desconocidas, incluidas las retiradas.
+
+## Gobierno · 1.7.0
+
+La regla solo se acepta con firma válida y autoridad fijada por huella o aprobada en el directorio local. Las decisiones se verifican contra la huella que figura en la regla. No hay garantía de haber recibido todas las decisiones, ni hora independiente. El registro contra retrocesos es local y no protege frente a quien controle el navegador. [Límites](GOVERNMENT.md).

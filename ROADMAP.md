@@ -76,3 +76,5 @@ Firma PAdES por lotes y distribución offline con instalador Python experimental
 ## Publicación 1.6.0 web
 
 Beta 6 integrada en la edición web con recuperación entre sesiones. Objetivo web publicado. Siguen pendientes la distribución nativa firmada, el mecanismo autenticado de actualización, pruebas con dispositivos físicos y auditoría independiente. La publicación no concede acreditaciones institucionales. La fase Gobierno requiere autorización separada.
+
+Fase 2.0 aprobada por el titular el 30 de diciembre de 2026. 1.7.0 entrega aprobaciones con roles separados sin servidor. Siguen auditoría encadenada, motor nativo y API local. Las integraciones corporativas, PKI y HSM requieren entornos del cliente.

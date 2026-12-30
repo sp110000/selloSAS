@@ -48,6 +48,7 @@ jobs:
           python web/test_verifica.py
           python web/test_inventory.py
           python web/test_trust.py
+          python web/test_government.py
           python web/test_forensic.py
           python web/test_custody.py
           python -m pip install Pillow==12.2.0

@@ -298,10 +298,10 @@ IDs por sección y orden de los elementos enumerados. La línea base conserva la
 | D003.13.15 | Operación en redes aisladas. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
 | D003.13.16 | Administración de funcionarios. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
 | D003.13.17 | Gestión de dependencias. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
-| D003.13.18 | Roles. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
+| D003.13.18 | Roles. | [GOVERNMENT](GOVERNMENT.md) | Implementado parcialmente | GOV | web/test_government.py | Pendiente |
 | D003.13.19 | Permisos. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
-| D003.13.20 | Separación de responsabilidades. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
-| D003.13.21 | Aprobaciones múltiples. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
+| D003.13.20 | Separación de responsabilidades. | [GOVERNMENT](GOVERNMENT.md) | Implementado parcialmente | GOV | web/test_government.py | Pendiente |
+| D003.13.21 | Aprobaciones múltiples. | [GOVERNMENT](GOVERNMENT.md) | Implementado parcialmente | GOV | web/test_government.py | Pendiente |
 | D003.13.22 | Firma institucional. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
 | D003.13.23 | Integración con directorios corporativos. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
 | D003.13.24 | Administración centralizada opcional. | [FEATURE_MATRIX](FEATURE_MATRIX.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
