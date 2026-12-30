@@ -1,7 +1,7 @@
 """Directorio local de emisores aprobados, con los vectores públicos y sin red."""
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
-import json,os
+import json,os,secrets,tempfile
 root=Path(__file__).resolve().parent
 V=root.parent/'motor/vectors'
 with sync_playwright() as pw:
@@ -57,6 +57,48 @@ with sync_playwright() as pw:
    assert check(alg,box,pin)==['Coincide · emisor retirado de tu directorio'];warn('No se aceptó')
   add(alg,fp);warn('Emisor aprobado');assert check(alg,pair)==['Coincide · emisor aprobado']
   print('DIRECTORIO',alg,'OK')
+ # An institution signs its directory. A colleague imports it without a server.
+ with tempfile.TemporaryDirectory() as td:
+  d=Path(td);main=p
+  click('page4');p.select_option('#profile','Ed25519')
+  phrase=secrets.token_urlsafe(24);p.fill('#password',phrase);p.fill('#confirm',phrase);click('create');warn('Clave creada')
+  own=p.locator('code').first.inner_text()
+  def publish(name):
+   box=d/name;box.mkdir();doc=box/'SELLO-emisores.json'
+   click('page4');p.locator('summary',has_text='Compartir').click()
+   with p.expect_download() as ev:click('trustExport')
+   ev.value.save_as(doc)
+   return box,sign(doc)
+  def sign(doc):
+   click('page1');p.select_option('#profile','Ed25519')
+   if p.locator('[data-action=clear]').count():click('clear')
+   p.set_input_files('#picker',doc);p.fill('#password',phrase);click('run')
+   with p.expect_download() as ev:click('all')
+   sig=Path(str(doc)+'.sello.jws');ev.value.save_as(sig);return [doc,sig]
+  _,first=publish('uno')
+  click('page4');p.locator('.section').filter(has=p.locator('h3',has_text='Archivo')).filter(has=p.locator('p',has_text='ML-DSA-65')).locator('[data-action^=trustDrop]').first.click();warn('retirada')
+  _,second=publish('dos')
+  listed=json.loads(second[0].read_text())['issuers'];active=sum(not e['retired'] for e in listed)
+  odd=d/'odd';odd.mkdir();o=odd/'SELLO-emisores.json';o.write_text(second[0].read_text()+' ');odd_pair=sign(o)
+  p=b.new_context(offline=True).new_page();p.set_default_timeout(20000);p.on('pageerror',lambda e:issues.append(str(e)));p.on('dialog',lambda x:x.accept());p.goto(url)
+  def bring(files,signer=own):
+   click('page4');p.select_option('#profile','Ed25519');p.locator('summary',has_text='Compartir').click()
+   p.set_input_files('#tFiles',files);p.fill('#tSigner',signer);click('trustImport')
+  stored=lambda:p.evaluate("localStorage.getItem('sello1:trust')")
+  bring(second[:1]);warn('su firma .jws')
+  bring(second,'');warn('huella completa')
+  bring(second,'A'*43);warn('Huella distinta')
+  bring([second[0],first[1]]);warn('Archivo diferente')
+  bring(odd_pair);warn('incompatible')
+  assert stored() is None
+  bring(second);warn('Directorio importado · %d aprobados · %d retirados'%(active,len(listed)-active))
+  saved=stored();assert 'Directorio firmado '+own[:8] in saved
+  # Replaying the older directory does not restore the retired issuer.
+  bring(first);warn('0 aprobados · 0 retirados');assert stored()==saved
+  assert check('Ed25519',[V/'ejemplo.txt',V/'Ed25519.jws'])==['Coincide · emisor aprobado']
+  if os.getenv('SHOTS'):
+   click('page4');p.locator('summary',has_text='Compartir').click();p.screenshot(path=os.getenv('SHOTS')+'/share.png',full_page=True)
+  p=main;click('page4')
  # Two tabs keep both additions. Damage is reported and never overwritten.
  q=ctx.new_page();q.goto(url);q.locator('[data-action=page4]').first.click()
  add('Ed25519','B'*42+'A',name='Uno');warn('Emisor aprobado')

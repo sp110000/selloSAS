@@ -102,3 +102,5 @@ SELLO_NATIVE con la ruta del ejecutable nativo añade a test_inventory.py el cot
 ## Emisores de confianza · 1.6.2
 
 python web/test_trust.py usa los vectores públicos de ambos perfiles. Comprueba aprobación, confirmación obligatoria, separación entre perfiles, precedencia de la huella escrita, documento diferente, inventario, retirada y nueva aprobación, dos pestañas, almacén dañado sin sobrescritura y ausencia de nombres en el informe.
+
+test_trust.py comprueba desde 1.6.3 la exportación, firma e importación entre dos perfiles, los rechazos por firma ausente, huella ajena, archivo cruzado o formato alterado, y que un directorio antiguo no reactiva un emisor retirado.

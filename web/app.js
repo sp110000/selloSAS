@@ -1,6 +1,6 @@
 import {VERSION} from './version.js'
 import {inventoryName,buildInventory,readInventory,compareInventory} from './inventory.js'
-import {issuers,approve,retire,judge} from './trust.js'
+import {issuers,approve,retire,judge,exportIssuers,importIssuers,issuersName} from './trust.js'
 import {studio} from './studio.js'
 import {createCustody} from './custody-ui.js'
 import {lab as createLab} from './forensic-ui.js'
@@ -74,7 +74,10 @@ function directory(){
  return box('<h2>Emisores de confianza</h2>'+help('Registra la huella de quien te envía documentos después de confirmarla en persona, por teléfono o en un directorio oficial. No uses la huella que llega junto al documento. Se guarda solo en este navegador y sirve para el perfil elegido arriba.')+
  '<label>Nombre del emisor<input id="tName" maxlength="80" autocomplete="off"></label><label>Huella pública<input id="tFp" autocomplete="off" spellcheck="false"></label><label>Cómo confirmaste la huella<input id="tVia" maxlength="160" placeholder="Llamada al número oficial, entrega presencial" autocomplete="off"></label>'+
  '<label><input type="checkbox" style="width:auto" id="tOk"> Confirmé la huella completa por una vía distinta de la del documento</label>'+btn('trustAdd','Aprobar emisor',2)+
- list.map((e,i)=>'<div class="section">'+line('<div><h3>'+esc(e.name)+'</h3><p>'+esc(e.alg)+' · '+esc(e.at.slice(0,10))+' · '+esc(e.via)+'</p><code>'+esc(e.fp)+'</code></div>',tag(e.retired?'Retirado':'Aprobado',e.retired?'neutral':'ok'))+(e.retired?'':btn('trustDrop'+i,'Retirar confianza',null,'link'))+'</div>').join(''))
+ list.map((e,i)=>'<div class="section">'+line('<div><h3>'+esc(e.name)+'</h3><p>'+esc(e.alg)+' · '+esc(e.at.slice(0,10))+' · '+esc(e.via)+'</p><code>'+esc(e.fp)+'</code></div>',tag(e.retired?'Retirado':'Aprobado',e.retired?'neutral':'ok'))+(e.retired?'':btn('trustDrop'+i,'Retirar confianza',null,'link'))+'</div>').join('')+
+ '<details class="section"><summary>Compartir o recuperar el directorio</summary>'+help('Exporta la lista y fírmala en Proteger. Quien la reciba necesita '+issuersName+', su firma .jws y tu huella confirmada por otra vía. La lista muestra en claro los nombres y las vías de confirmación.')+
+ (list.length?btn('trustExport','Exportar directorio',12):'')+
+ '<label>Directorio y su firma<input type="file" id="tFiles" accept=".json,.jws" multiple></label><label>Huella de quien firmó el directorio<input id="tSigner" autocomplete="off" spellcheck="false"></label>'+help('Usa el perfil elegido arriba. Los emisores que hayas retirado aquí siguen retirados.')+btn('trustImport','Importar directorio')+'</details>')
 }
 function identity(){
  return title('Identidad','Estas claves solo están disponibles en este navegador.')+box('<div class="modes">'+profile()+'</div><p>Usa una frase única de al menos 16 caracteres. La necesitarás para cada lote.</p><p class="notice">Guarda una copia cifrada tras crear la clave y conserva la frase por separado. Si pierdes la frase no hay recuperación. Evita la navegación privada.</p><div class="section">'+password+'<label>Repite la frase<input id="confirm" type="password" autocomplete="off"></label></div>'+btn('create',current()?'Rotar clave':'Crear clave',8,'btn'))+
@@ -220,6 +223,24 @@ async function review(){
  head.status=issues?'Conjunto con diferencias · '+count('incluido')+' de '+total:'Conjunto completo · '+total+' de '+total+(head.known?'':' · clave desconocida')
  head.level=issues?'bad':head.known?'ok':'warn'
  if(issues)warning='Incluidos '+count('incluido')+' · Faltan '+missing.length+' · Distintos '+count('distinto')+' · Con otro nombre '+count('renombrado')+' · Fuera del inventario '+count('ajeno')+(count('indeterminado')?' · Sin evaluar '+count('indeterminado'):'')+(sigs.size?' · Firmas sin archivo '+sigs.size:'')
+}
+async function importDirectory(){
+ const list=Array.from($('#tFiles').files),doc=list.find(f=>/\.json$/i.test(f.name)),ev=list.find(f=>/\.jws$/i.test(f.name)),signer=$('#tSigner').value.trim()
+ if(list.length!==2||!doc||!ev)throw Error('Selecciona el directorio .json y su firma .jws.')
+ if(!/^[\w-]{43}$/.test(signer))throw Error('Escribe la huella completa de quien firmó el directorio.')
+ if(doc.size>8388608)throw Error('Directorio demasiado grande.')
+ const known=issuers()
+ busy=true;cancelled=paused=false
+ try{
+  worker=new Worker(workerURL);progress()
+  const r=judge(await ask({op:'verify',file:doc,ev,alg,pin:signer}),known,signer)
+  if(!r.valid||!r.bytesMatch||!r.known)throw Error('No se importó. '+r.status+'.')
+  const text=await doc.text()
+  if(cancelled)throw Error('Operación cancelada.')
+  const c=await importIssuers(text,signer)
+  warning='Directorio importado · '+c.added+' aprobados · '+c.retired+' retirados · '+c.kept+' sin cambios.'
+ }finally{worker?.terminate();worker=null;busy=false;dialog.close()}
+ render()
 }
 async function restore(){
  const f=$('#backup').files[0],pass=$('#password').value,fp=$('#expected').value.trim()
@@ -400,6 +421,8 @@ async function action(id){
  }
  if(id.startsWith('save'))return download(rows[n])
  if(id==='report')return save('SELLO-informe.json',JSON.stringify({version:VERSION,horaLocal:new Date().toString(),identidad:'sin acreditar',tiempo:'sin acreditar',revocacion:'sin evaluar',resultados:rows.map(({name,jws,content,alias,ref,emisor,...r},i)=>({orden:i+1,...r}))},null,2),'application/json')
+ if(id==='trustExport')return save(issuersName,exportIssuers(),'application/json')
+ if(id==='trustImport')return importDirectory()
  if(id==='trustAdd'){
   if(!$('#tOk').checked)throw Error('Confirma que cotejaste la huella por una vía independiente.')
   await approve({alg,fp:$('#tFp').value,name:$('#tName').value,via:$('#tVia').value})
@@ -449,7 +472,7 @@ document.addEventListener('change',e=>{
  if(x.id==='inventory')inventory=x.checked
  if(x.id==='profile'){warning='';alg=x.value;pin='';try{storage.set('alg',alg)}catch{}render()}
  if(x.id==='mobile')nav(x.selectedIndex)
- if(x.files&&x.id!=='backup'){add(Array.from(x.files));x.value=''}
+ if(x.files&&x.id!=='backup'&&x.id!=='tFiles'){add(Array.from(x.files));x.value=''}
 })
 document.addEventListener('input',e=>{if(e.target.id==='blend')lab.action('labOverlay');if(e.target.id==='ref')ref=e.target.value;if(e.target.id==='pin')pin=e.target.value.trim()})
 dialog.oncancel=()=>{if(pdf.active)pdf.action('pdfStop');else if(busy)stop()}

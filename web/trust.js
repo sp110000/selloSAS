@@ -39,3 +39,36 @@ export function judge(r,list,pin){
  }else if(!pin&&r.bytesMatch){r.known=true;r.status='Coincide · emisor aprobado';r.level='ok'}
  return r
 }
+// Portable directory. Its signature is checked by the caller before importing.
+export const issuersName='SELLO-emisores.json'
+const format='sello.issuers.v1'
+const wire=list=>JSON.stringify({format,issuers:list.map(({alg,fp,name,via,at,retired})=>({alg,fp,name,via,at,retired}))})
+export function exportIssuers(){
+ const list=issuers()
+ if(!list.length)throw Error('No hay emisores para exportar.')
+ return wire(list)
+}
+export async function importIssuers(text,signer){
+ let list
+ try{
+  const data=JSON.parse(text)
+  if(data.format!==format)throw Error()
+  list=parse(JSON.stringify(data.issuers))
+  if(!list.length||list.length>5000||wire(list)!==text)throw Error()
+ }catch{throw Error('Directorio de emisores incompatible o dañado.')}
+ const count={added:0,retired:0,kept:0}
+ await change(now=>{
+  const next=now.slice()
+  for(const e of list){
+   const i=next.findIndex(x=>x.alg===e.alg&&x.fp===e.fp)
+   if(i<0){
+    next.push({...e,via:('Directorio firmado '+signer.slice(0,8)+' · '+e.via).slice(0,160).trim()})
+    count[e.retired?'retired':'added']++
+   }else if(e.retired&&!next[i].retired){next[i]={...next[i],retired:true};count.retired++}
+   // A local retirement always wins, so an older directory cannot undo it.
+   else count.kept++
+  }
+  return next
+ })
+ return count
+}
