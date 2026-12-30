@@ -1,10 +1,10 @@
-# SELLO · 1.6.0 web
+# SELLO · 1.6.2 web
 
 **La confianza deja huella.** [Abrir la edición local](https://sello.historiasclinicas.net/) · [Uso y respaldo](web/README.md) · [Operación y reversión](OPERATIONS.md) · [Motor nativo](motor/README.md) · [Mediciones](BENCHMARKS.md).
 
 En [Custodia](CUSTODY.md) puedes cifrar archivos, conservar versiones y recuperar un respaldo en otro perfil. El registro firmado se puede revisar por separado.
 
-Con el [inventario firmado](INVENTORY.md), preparado en 1.6.1 y aún sin publicar, el receptor puede comprobar si falta, sobra o cambió algún archivo de un envío.
+Con el [inventario firmado](INVENTORY.md) disponible desde 1.6.2, el receptor puede comprobar si falta, sobra o cambió algún archivo de un envío.
 
 En [Forense](FORENSICS.md) puedes comparar dos versiones, revisar mapas y localizar diferencias de texto con OCR español opcional. En Verificar puedes comprobar un PDF, cotejar una firma separada, leer un QR de SELLO y descargar informes PDF o JSON. Versión pública de evaluación. Usar muestras y claves desechables. Firma PDF permite integrar PAdES B-B con un certificado PKCS#12. Firma separada con Ed25519 o ML-DSA-65. La versión nativa es 1.0.0-beta.1. Las dos versiones leen evidencias SELLO JWS v1.
 

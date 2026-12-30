@@ -1,4 +1,8 @@
-# SELLO 1.6.0 web
+# SELLO 1.6.2 web · publicada
+
+[Aplicación](https://sello.historiasclinicas.net/) y [copia offline](https://sello.historiasclinicas.net/SELLO.html) con estado 200 y SHA-256 eec7a9b31d999be3e1f1e21494cfdc73a69cc31316159898a368227738f18e9c el 30 de diciembre de 2026. Producto 93c5f728ec60350dd86ffa639bd46ad987cf4566, publicación main f155e99. [Matriz](https://github.com/sp110000/selloSAS/actions/runs/52753471556) satisfactoria en Windows, macOS Intel y Ubuntu 24.04. macOS Apple Silicon sin ejecutar por falta de corredores en GitHub. [Publicación con verificación en el dominio](https://github.com/sp110000/selloSAS/actions/runs/52758486344) satisfactoria. Motor nativo con inventario satisfactorio en [Windows y Linux](https://github.com/sp110000/selloSAS/actions/runs/52751586276), macOS pendiente.
+
+## 1.6.0 web · anterior
 
 [Aplicación](https://sello.historiasclinicas.net/) y [copia offline](https://sello.historiasclinicas.net/SELLO.html) verificadas por HTTPS con estado 200. SHA-256 ccd0f52cb5d6d37638753a1fae0bf411e3aaeb9bb7c0e3362d43ac6dd679bc69. Revisión de producto fb563f8466f1caa1caa02c5c2cacefe2273815c1 en selloSAS. Publicación main 1471ccbf3df18287cfc3e95c8b2f6d346eee3413. Sin nuevas dependencias comerciales.
 
@@ -18,12 +22,12 @@ Ensayo de firma en el navegador, comprobación, alteración, rechazo de emisor, 
 
 Rotación autenticada de la clave de distribución en distribution/actualizar.py y corrección de huellas con guion inicial. Ensayada en Linux local con Chromium. Falta ejecutar la matriz de portable.yml en Windows y macOS, que ahora también se activa con cambios en distribution. No se generó ni registró una identidad oficial. No se modificó producción.
 
-## 1.6.1 web · preparada, sin publicar
+## 1.6.1 web · incluida en 1.6.2
 
-Añade inventario firmado para detectar omisiones en un envío. El dominio sigue sirviendo 1.6.0. La publicación desde main requiere autorización del titular.
+Añade inventario firmado para detectar omisiones en un envío.
 
 El motor nativo incorpora la orden inventario y coincide con la web en los casos de test_inventory.py, ejecutados en Linux.
 
-## 1.6.2 web · preparada, sin publicar
+## 1.6.2 web · publicada
 
 Añade el directorio local de emisores y el ingreso de varios archivos en Custodia.

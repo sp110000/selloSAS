@@ -72,7 +72,7 @@ Nuevo actualizador offline opcional de HTML con manifiesto firmado por el titula
 
 actualizar.py incorpora preparar-rotacion y rotar para sustituir la clave de distribución fijada con doble firma, de la identidad actual y de la nueva. Las huellas retiradas no se vuelven a aceptar por rotación. Se conservan la versión máxima y el respaldo. Corregido el rechazo de huellas que empiezan por guion en la línea de comandos. pack.py muestra el SHA-256 del ZIP. Documentada la comprobación del ZIP inicial. HTML 1.6.0 sin cambios.
 
-## 1.6.1 web · preparada, sin publicar
+## 1.6.1 web · publicada dentro de 1.6.2
 
 [Inventario firmado](INVENTORY.md) opcional en Proteger y revisión del conjunto en Verificar. Detecta archivos ausentes, alterados, ajenos y renombrados. Formato SELLO JWS v1 y motor sin cambios. El instalador reconoce 1.6.1 y conserva la reversión a 1.6.0. confiar admite cualquier versión estable reconocida.
 
@@ -80,7 +80,7 @@ actualizar.py incorpora preparar-rotacion y rotar para sustituir la clave de dis
 
 sello inventario revisa una carpeta recibida contra su inventario firmado, con el mismo formato que la web 1.6.1. Nueva dependencia unicode-normalization, (MIT o Apache-2.0) y Unicode-3.0. Vectores públicos en motor/vectors/inventario.
 
-## 1.6.2 web · preparada, sin publicar
+## 1.6.2 web · publicada el 30 de diciembre de 2026
 
 [Emisores de confianza](TRUST_DIRECTORY.md) en Identidad. Aprobación única por huella y perfil, con registro de cómo se confirmó, retirada y aplicación a archivos, QR e inventarios. Custodia admite el ingreso de varios archivos en una operación indivisible.
 
