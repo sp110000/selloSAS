@@ -40,4 +40,6 @@ El motor nativo evalúa la misma regla y los .sello-acto de una carpeta, y devue
 
 Conserva el expediente en Custodia, que registra cada operación en una secuencia encadenada y firmada. El auditor guarda por su cuenta el control mostrado en cada auditoría. En la siguiente usa ese control con el registro nuevo. SELLO confirma que el historial de entonces sigue intacto y cuántos eventos se añadieron, o avisa si el control no aparece. [Custodia](CUSTODY.md).
 
-Pendientes de la fase: API local, directorios corporativos, PKI y HSM.
+La [API local](LOCAL_API.md) ofrece la misma comprobación a otros programas.
+
+Pendientes de la fase: directorios corporativos, PKI y HSM.

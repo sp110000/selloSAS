@@ -317,7 +317,7 @@ IDs por sección y orden de los elementos enumerados. La línea base conserva la
 | D003.14.1 | SDK local. | [ARCHITECTURE](ARCHITECTURE.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
 | D003.14.2 | CLI. | [ARCHITECTURE](ARCHITECTURE.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
 | D003.14.3 | Bibliotecas reutilizables. | [ARCHITECTURE](ARCHITECTURE.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
-| D003.14.4 | API local opcional. | [ARCHITECTURE](ARCHITECTURE.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
+| D003.14.4 | API local opcional. | [LOCAL_API](LOCAL_API.md) | Implementado parcialmente | GOV | cargo test | Pendiente |
 | D003.14.5 | API institucional opcional. | [ARCHITECTURE](ARCHITECTURE.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
 | D003.14.6 | Integración con sistemas documentales. | [ARCHITECTURE](ARCHITECTURE.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |
 | D003.14.7 | Integración con software médico. | [ARCHITECTURE](ARCHITECTURE.md) | Solo diseño | GOV | Sin ejecutar | Pendiente |

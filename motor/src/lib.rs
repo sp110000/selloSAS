@@ -1,4 +1,5 @@
 //! SELLO 1.0 alpha · detached evidence, version 1.
+pub mod api;
 pub mod approval;
 mod files;
 pub mod inventory;

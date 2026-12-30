@@ -100,3 +100,5 @@ La aprobación es siempre una acción explícita con vía de confirmación regis
 ## Gobierno · 1.7.0
 
 La regla solo se acepta con firma válida y autoridad fijada por huella o aprobada en el directorio local. Las decisiones se verifican contra la huella que figura en la regla. No hay garantía de haber recibido todas las decisiones, ni hora independiente. El registro contra retrocesos es local y no protege frente a quien controle el navegador. [Límites](GOVERNMENT.md).
+
+La API local usa entrada y salida estándar, no abre puertos y no firma. Lee cualquier ruta accesible al usuario que la ejecuta, por lo que no se deben reenviar peticiones de terceros sin validar.

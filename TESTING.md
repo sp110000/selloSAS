@@ -112,3 +112,5 @@ test_government.py usa seis perfiles de navegador separados y sin red. Cubre reg
 test_government.py con SELLO_NATIVE contrasta cada expediente con el motor nativo. cargo test evalúa los vectores públicos de aprobación, incompleto y rechazo.
 
 test_custody.py comprueba desde 1.7.1 la continuidad con un control anterior, el control ajeno, el registro desactualizado y el aviso sin control.
+
+La prueba api::tests::session cubre orden, códigos, campos desconocidos, operación no admitida, archivo ausente, JSON inválido y línea excesiva.

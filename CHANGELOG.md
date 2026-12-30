@@ -99,3 +99,7 @@ sello aprobacion evalúa reglas y decisiones con el mismo resultado que la web 1
 ## 1.7.1 web · en desarrollo
 
 Auditoría de continuidad en Custodia. El control de una auditoría anterior demuestra que el registro actual conserva sin cambios ese historial.
+
+## Motor nativo · API local
+
+[sello api](LOCAL_API.md) comprueba firmas, inventarios y aprobaciones para otros programas del equipo, sin red ni claves privadas.

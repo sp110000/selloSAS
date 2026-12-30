@@ -6,6 +6,10 @@ fn prompt() -> Result<String> {
 }
 fn run() -> Result<u8> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["api"] {
+        sello::api::serve(std::io::stdin().lock(), std::io::stdout().lock())?;
+        return Ok(0);
+    }
     let (code, value) = match args
         .iter()
         .map(String::as_str)
@@ -98,7 +102,7 @@ fn run() -> Result<u8> {
             folder.as_ref(),
         )?,
         _ => bail!(
-            "boveda ALG BOVEDA | sellar/autorizar ALG BOVEDA HUELLA ARCHIVO EVIDENCIA | validar ALG ARCHIVO EVIDENCIA ALG_AUT HUELLA_AUT AMBITO REVISION DIRECTORIO FIRMA | crear ALG | retirar HUELLA | firmar ALG HUELLA ARCHIVO EVIDENCIA | verificar ALG ARCHIVO EVIDENCIA [HUELLA] | inventario ALG CARPETA [HUELLA] | aprobacion ALG_AUT HUELLA_AUT REVISION_MINIMA REGLA FIRMA DOCUMENTO CARPETA"
+            "boveda ALG BOVEDA | sellar/autorizar ALG BOVEDA HUELLA ARCHIVO EVIDENCIA | validar ALG ARCHIVO EVIDENCIA ALG_AUT HUELLA_AUT AMBITO REVISION DIRECTORIO FIRMA | crear ALG | retirar HUELLA | firmar ALG HUELLA ARCHIVO EVIDENCIA | verificar ALG ARCHIVO EVIDENCIA [HUELLA] | inventario ALG CARPETA [HUELLA] | aprobacion ALG_AUT HUELLA_AUT REVISION_MINIMA REGLA FIRMA DOCUMENTO CARPETA | api"
         ),
     };
     println!("{value}");
