@@ -1,4 +1,5 @@
 //! SELLO 1.0 alpha · detached evidence, version 1.
+pub mod approval;
 mod files;
 pub mod inventory;
 pub mod policy;
@@ -290,6 +291,36 @@ mod tests {
 #[cfg(test)]
 mod regression {
     use super::*;
+    #[test]
+    fn public_approvals() {
+        let v = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/aprobacion");
+        let pins: Value =
+            serde_json::from_slice(&std::fs::read(v.join("huellas.json")).unwrap()).unwrap();
+        let alg = Algorithm::parse(pins["alg"].as_str().unwrap()).unwrap();
+        let run = |fingerprint: &str, revision, doc: &str, case: &str| {
+            approval::review(
+                approval::Authority {
+                    algorithm: alg,
+                    fingerprint,
+                    revision,
+                },
+                &v.join("SELLO-regla.json"),
+                &v.join("SELLO-regla.json.sello.jws"),
+                &v.join(doc),
+                &v.join(case),
+            )
+        };
+        let pin = pins["autoridad"].as_str().unwrap();
+        for (case, code) in [("aprobado", 0), ("incompleto", 2), ("rechazado", 3)] {
+            let (got, r) = run(pin, 1, "contrato.txt", case).unwrap();
+            assert_eq!((got, r["estado"].as_str()), (code, Some(case)));
+        }
+        // Decisions about another document never count.
+        let (code, r) = run(pin, 1, "huellas.json", "aprobado").unwrap();
+        assert!(code == 2 && r["decisiones"][0]["valida"] == false);
+        assert!(run(&"A".repeat(43), 1, "contrato.txt", "aprobado").is_err());
+        assert!(run(pin, 2, "contrato.txt", "aprobado").is_err());
+    }
     #[test]
     fn public_inventory() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/inventario");

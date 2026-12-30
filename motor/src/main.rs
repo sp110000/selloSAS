@@ -77,8 +77,28 @@ fn run() -> Result<u8> {
         ["inventario", a, folder, rest @ ..] if rest.len() <= 1 => {
             sello::inventory::review(Algorithm::parse(a)?, folder.as_ref(), rest.first().copied())?
         }
+        [
+            "aprobacion",
+            a,
+            fingerprint,
+            rev,
+            rule,
+            signature,
+            doc,
+            folder,
+        ] => sello::approval::review(
+            sello::approval::Authority {
+                algorithm: Algorithm::parse(a)?,
+                fingerprint,
+                revision: rev.parse()?,
+            },
+            rule.as_ref(),
+            signature.as_ref(),
+            doc.as_ref(),
+            folder.as_ref(),
+        )?,
         _ => bail!(
-            "boveda ALG BOVEDA | sellar/autorizar ALG BOVEDA HUELLA ARCHIVO EVIDENCIA | validar ALG ARCHIVO EVIDENCIA ALG_AUT HUELLA_AUT AMBITO REVISION DIRECTORIO FIRMA | crear ALG | retirar HUELLA | firmar ALG HUELLA ARCHIVO EVIDENCIA | verificar ALG ARCHIVO EVIDENCIA [HUELLA] | inventario ALG CARPETA [HUELLA]"
+            "boveda ALG BOVEDA | sellar/autorizar ALG BOVEDA HUELLA ARCHIVO EVIDENCIA | validar ALG ARCHIVO EVIDENCIA ALG_AUT HUELLA_AUT AMBITO REVISION DIRECTORIO FIRMA | crear ALG | retirar HUELLA | firmar ALG HUELLA ARCHIVO EVIDENCIA | verificar ALG ARCHIVO EVIDENCIA [HUELLA] | inventario ALG CARPETA [HUELLA] | aprobacion ALG_AUT HUELLA_AUT REVISION_MINIMA REGLA FIRMA DOCUMENTO CARPETA"
         ),
     };
     println!("{value}");

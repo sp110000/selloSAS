@@ -91,3 +91,7 @@ Exportación del directorio de emisores e importación con firma y huella obliga
 ## 1.7.0 web · preparada, sin publicar
 
 [Gobierno](GOVERNMENT.md), primera entrega de la fase 2.0. Reglas firmadas por una autoridad, roles separados, aprobaciones y rechazos firmados por documento, revisiones sin retroceso e informe JSON.
+
+## Motor nativo · comprobación de aprobaciones
+
+sello aprobacion evalúa reglas y decisiones con el mismo resultado que la web 1.7.0. Vectores públicos en motor/vectors/aprobacion.

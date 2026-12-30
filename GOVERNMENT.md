@@ -30,4 +30,10 @@ JSON canónico en UTF-8, sin espacios, con el orden de campos indicado. Se recha
 
 La hora y el orden de las decisiones son declarados. El resultado solo refleja las decisiones entregadas. Quien las reúne puede omitir un rechazo, por lo que conviene que cada responsable envíe su decisión directamente a quien comprueba. La regla y las decisiones no van cifradas y contienen nombres y observaciones. El registro de revisiones está en localStorage y se pierde al borrar los datos del navegador. No acredita identidad legal, cargo ni firma institucional cualificada. La separación se comprueba por nombre y huella, por lo que la autoridad debe confirmar que cada huella pertenece a una persona distinta.
 
-Pendientes de la fase: registro de auditoría encadenado, comprobación en el motor nativo, API local, directorios corporativos, PKI y HSM.
+## Comprobación automatizada
+
+    sello aprobacion ALG_AUT HUELLA_AUT REVISION_MINIMA REGLA FIRMA DOCUMENTO CARPETA
+
+El motor nativo evalúa la misma regla y los .sello-acto de una carpeta, y devuelve JSON. Código 0 aprobado con regla vigente, 2 faltan decisiones o regla vencida, 3 rechazado y 1 error, regla no auténtica o revisión anterior a la mínima. El motor no recuerda revisiones, por lo que la mínima es obligatoria. No consulta el directorio de emisores del navegador. Vectores públicos en motor/vectors/aprobacion.
+
+Pendientes de la fase: registro de auditoría encadenado, API local, directorios corporativos, PKI y HSM.

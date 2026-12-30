@@ -1,11 +1,21 @@
 """Reglas y aprobaciones entre perfiles separados, sin red ni servidor."""
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
-import json,os,secrets,tempfile
+import json,os,secrets,shutil,subprocess,tempfile
 root=Path(__file__).resolve().parent
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox']);d=Path(td);issues=[]
  url=(root/'dist/index.html').as_uri()
+ def native(pair,doc,acts,web,rev='1'):
+  """The Rust engine must reach the same result for the same case."""
+  with tempfile.TemporaryDirectory() as box:
+   for i,a in enumerate(acts):shutil.copy(a,Path(box)/('%03d.sello-acto'%i))
+   run=lambda pin,rev:subprocess.run([os.environ['SELLO_NATIVE'],'aprobacion',chief.alg,pin,rev,*map(str,pair),str(doc),box],capture_output=True,text=True,encoding='utf-8')
+   out=run(chief.fp,rev);n=json.loads(out.stdout)
+   assert n['estado']==web['estado'] and n['roles']==web['roles'] and n['regla']==web['regla'] and n['documento']==web['documento'] and n['regla_vencida']==web['reglaVencida'],(n,web)
+   assert [x['valida'] for x in n['decisiones']]==[x['status']=='Válida' for x in web['decisiones']],(n,web)
+   assert out.returncode==(3 if n['estado']=='rechazado' else 0 if n['estado']=='aprobado' and not n['regla_vencida'] else 2)
+   assert run('A'*43,rev).returncode==1 and run(chief.fp,'9').returncode==1
  class Person:
   def __init__(s,name,alg=None):
    s.name,s.alg,s.phrase=name,alg,secrets.token_urlsafe(24)
@@ -33,10 +43,12 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
    n=len(list(d.glob('*.sello-acto')))
    with s.p.expect_download() as ev:s.click('govSign')
    out=d/('%d.sello-acto'%n);ev.value.save_as(out);assert s.p.input_value('#gPass')=='';return out
-  def check(s,doc,acts):
+  def check(s,doc,acts,pair=None):
    s.p.set_input_files('#gFile',doc);s.p.set_input_files('#gActs',acts);s.click('govCheck');s.says('decisiones válidas')
    with s.p.expect_download() as ev:s.click('govReport')
-   return json.loads(ev.value.path().read_text())
+   r=json.loads(ev.value.path().read_text())
+   if os.getenv('SELLO_NATIVE') and pair:native(pair,doc,acts,r)
+   return r
  chief=Person('Autoridad','ML-DSA-65');ana=Person('Ana <Ruiz>','Ed25519');luis=Person('Luis Gil','ML-DSA-65');eva=Person('Eva Paz','Ed25519');mallory=Person('Intruso','Ed25519');clerk=Person('Archivo')
  p=chief.p
  def member(who,role,fp=None,name=None):
@@ -71,15 +83,15 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  mallory.load(r1,chief);mallory.says('Regla comprobada');assert not mallory.p.locator('#gDoc').count()
  luis.load(r1,chief);l1=luis.decide(doc)
  eva.load(r1,chief);e1=eva.decide(doc)
- clerk.load(r1,chief)
- r=clerk.check(doc,[a1]);assert r['estado']=='incompleto' and r['roles'][1]['pendientes']==['Luis Gil'],r
+ clerk.load(r1,chief);cur=r1
+ r=clerk.check(doc,[a1],cur);assert r['estado']=='incompleto' and r['roles'][1]['pendientes']==['Luis Gil'],r
  # The same person twice never counts as two.
- assert clerk.check(doc,[a1,e1])['estado']=='incompleto'
- r=clerk.check(doc,[a1,l1]);assert r['estado']=='aprobado' and not r['informeFirmado']
+ assert clerk.check(doc,[a1,e1],cur)['estado']=='incompleto'
+ r=clerk.check(doc,[a1,l1],cur);assert r['estado']=='aprobado' and not r['informeFirmado']
  assert 'contrato' not in json.dumps(r)
  assert clerk.p.locator('#government .pill.ok').count()==2 and 'Ana <Ruiz>' in clerk.p.inner_text('#government')
  if os.getenv('SHOTS'):clerk.p.screenshot(path=os.getenv('SHOTS')+'/approved.png',full_page=True)
- r=clerk.check(other,[a1,l1]);assert r['estado']=='incompleto' and all('otro documento' in x['status'] for x in r['decisiones'])
+ r=clerk.check(other,[a1,l1],cur);assert r['estado']=='incompleto' and all('otro documento' in x['status'] for x in r['decisiones'])
  # Tampering: edited decision, transplanted signature, another member's name, junk.
  raw=json.loads(a1.read_text());enc=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
  def forged(name,act=None,jws=None):
@@ -87,13 +99,20 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  act=json.loads(raw['act'])
  bad=[forged('f1',{**act,'at':'2020-01-01T00:00:00.000Z'}),forged('f2',{**act,'member':'Luis Gil','role':'Firma'}),forged('f3',{**act,'role':'Firma'}),forged('f4',jws=json.loads(e1.read_text())['jws']),d/'f5']
  bad[4].write_text('{}');bad=[f.rename(f.with_suffix('.sello-acto')) for f in bad]
- r=clerk.check(doc,bad);assert r['estado']=='incompleto' and not any(x['status']=='Válida' for x in r['decisiones']),r
+ r=clerk.check(doc,bad,cur);assert r['estado']=='incompleto' and not any(x['status']=='Válida' for x in r['decisiones']),r
  # A refusal prevails even if the same person also approved.
- l2=luis.decide(doc,'rechazado','Falta anexo');r=clerk.check(doc,[a1,l1,l2]);assert r['estado']=='rechazado' and r['roles'][1]['aprobaron']==[],r
+ l2=luis.decide(doc,'rechazado','Falta anexo');r=clerk.check(doc,[a1,l1,l2],cur);assert r['estado']=='rechazado' and r['roles'][1]['aprobaron']==[],r
+ if os.getenv('VECTORS'):
+  v=Path(os.environ['VECTORS']);v.mkdir()
+  for f in r1:shutil.copy(f,v/f.name)
+  shutil.copy(doc,v/doc.name);json.dump({'alg':chief.alg,'autoridad':chief.fp},(v/'huellas.json').open('w'),indent=2)
+  for name,acts in (('aprobado',[a1,l1]),('incompleto',[a1,e1]),('rechazado',[a1,l1,l2])):
+   (v/name).mkdir()
+   for i,a in enumerate(acts):shutil.copy(a,v/name/('%d.sello-acto'%i))
  # Revision 2 replaces Eva. Old decisions do not carry over and revision 1 is refused.
  chief.load(r1,chief);chief.says('Regla comprobada');chief.click('govNext');assert p.input_value('#gRev')=='2'
  p.locator('#government .section',has_text='Eva Paz').locator('button').click();p.fill('#gUntil','2020-01-01');r2=chief.sign(rule('r2'))
- clerk.load(r2,chief);clerk.says('Regla comprobada');r=clerk.check(doc,[a1,l1]);assert r['estado']=='incompleto' and r['reglaVencida'] and all('otra regla' in x['status'] for x in r['decisiones'])
+ clerk.load(r2,chief);clerk.says('Regla comprobada');cur=r2;r=clerk.check(doc,[a1,l1],cur);assert r['estado']=='incompleto' and r['reglaVencida'] and all('otra regla' in x['status'] for x in r['decisiones'])
  clerk.click('govClose');clerk.load(r1,chief);clerk.says('anterior a la revisión 2')
  clerk.p.reload();clerk.load(r1,chief);clerk.says('anterior a la revisión 2')
  ana.load(r2,chief);ana.says('Regla comprobada');ana.p.set_input_files('#gDoc',doc);ana.p.fill('#gPass',ana.phrase);ana.click('govSign');ana.says('vencida')
