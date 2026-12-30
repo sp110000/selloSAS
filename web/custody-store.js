@@ -277,3 +277,70 @@ export async function draftStore(pass){
  }
  return {list,open,write,newName:()=>prefix+crypto.randomUUID()}
 }
+
+// One active checkpoint per vault. Replace one encrypted document and the
+// authenticated index in a single revision-checked transaction.
+export async function batchStore(pass){
+ const {key,id}=await Vault.open(pass)
+ const db=await database(),prefix='batch:1:'+id+':',head=prefix+'index'
+ let revision,items=[]
+ async function prepare(file,record){
+  const id=prefix+crypto.randomUUID()
+  const {blob,sha256}=await crypt(file,key,id)
+  return [{id,size:file.size,name:file.name,sha256,record},blob]
+ }
+ async function write(next,blocks){
+  const rev=crypto.randomUUID(),iv=rnd(12)
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:json([head,rev])},key,json(next))
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction('records','readwrite',{durability:'strict'})
+   const s=tx.objectStore('records'),r=s.get(head)
+   let conflict=false
+   r.onsuccess=()=>{
+    if(revision===undefined?r.result!==undefined:r.result?.rev!==revision){
+     conflict=true;tx.abort();return
+    }
+    const keep=new Set(next.map(e=>e.id))
+    for(const e of items)if(!keep.has(e.id))s.delete(e.id)
+    for(const [e,blob] of blocks)s.add(blob,e.id)
+    if(next.length)s.put({rev,iv,cipher},head)
+    else s.delete(head)
+   }
+   tx.oncomplete=resolve
+   tx.onabort=()=>reject(conflict?new Notice('Ya hay un lote o cambió en otra pestaña. Recupera el avance antes de continuar.'):tx.error||new Error())
+  })
+  items=next;revision=rev
+ }
+ async function create(files){
+  need(!await read(head),'Ya existe un avance. Recupéralo o elimínalo antes de guardar otro.')
+  const blocks=[]
+  for(const f of files)blocks.push(await prepare(f,null))
+  await write(blocks.map(b=>b[0]),blocks)
+ }
+ async function open(){
+  const state=await read(head)
+  need(state,'No hay un lote guardado en esta bóveda.')
+  need(state.cipher?.byteLength<=16*1024*1024)
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:state.iv,additionalData:json([head,state.rev])},key,state.cipher)
+  const next=JSON.parse(utf(plain))
+  need(Array.isArray(next)&&next.length>0&&next.length<=1536)
+  let total=0,pending=false
+  const restored=[]
+  for(const e of next){
+   need(e.id.startsWith(prefix)&&e.id!==head&&Number.isSafeInteger(e.size)&&e.size>=0&&(total+=e.size)<=192*1024*1024)
+   if(!e.record)pending=true
+   else need(!pending)
+   const blob=await checkBlob(await read(e.id),key,e,true)
+   restored.push({file:new File([blob],e.name,{type:'application/pdf'}),record:e.record})
+  }
+  items=next;revision=state.rev
+  return restored
+ }
+ async function advance(index,file,record){
+  need(items[index]&&!items[index].record)
+  const entry=await prepare(file,record)
+  const next=items.slice();next[index]=entry[0]
+  await write(next,[entry])
+ }
+ return {open,create,advance,remove:()=>write([],[])}
+}
