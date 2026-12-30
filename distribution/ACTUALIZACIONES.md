@@ -27,7 +27,7 @@ Solo al disponer de una huella auténtica, y con la base 1.6.0 instalada, sustit
     python3 actualizar.py confiar HUELLA
     python3 actualizar.py estado
 
-El registro inicial bloquea el uso del instalador básico para sustituir la versión activa. No hay sustitución automática de la clave fijada. La rotación y recuperación de claves requieren un procedimiento independiente.
+El registro inicial bloquea el uso del instalador básico para sustituir la versión activa. La clave fijada solo cambia mediante una rotación autorizada por la clave actual, descrita más abajo.
 
 Coloca los archivos recibidos en paquete, separado de la instalación. Ejecuta desde la carpeta de herramientas originales
 
@@ -40,6 +40,33 @@ La aplicación se mantiene en SELLO.html. Si se interrumpe la operación, estado
     python3 actualizar.py volver
 
 La reversión solo está disponible una vez por actualización y conserva el máximo de versión aceptado. Se requiere una versión superior para volver a avanzar. No recupera datos del navegador ni valida compatibilidad de sus esquemas con versiones anteriores.
+
+## Rotación de la identidad de distribución
+
+Permite sustituir la clave fijada sin reinstalar ni perder la versión máxima aceptada ni el respaldo. Exige dos firmas sobre el mismo archivo, una de la clave actual y otra de la nueva.
+
+Responsable de distribución
+
+1. Crea la identidad nueva en otro perfil de navegador o en otro equipo protegido. No pulses Rotar clave en el perfil de la identidad actual antes de terminar, porque SELLO elimina de ese perfil la clave privada anterior. Guarda la copia cifrada de ambas.
+2. Crea una carpeta vacía llamada rotacion y genera el documento con las dos huellas públicas.
+
+       python3 actualizar.py preparar-rotacion rotacion HUELLA_ACTUAL HUELLA_NUEVA
+
+3. Firma rotation.json desde Proteger con la identidad actual y guarda la evidencia como rotation.actual.jws. Fírmalo de nuevo con la identidad nueva y guarda la evidencia como rotation.nueva.jws. Coloca ambas junto a rotation.json sin modificarlo.
+4. Anuncia la huella nueva por el canal autenticado independiente. Firma las versiones siguientes solo con la identidad nueva. Un equipo que no haya rotado rechazará esas versiones, por lo que conviene conservar la carpeta de rotación disponible para los equipos rezagados.
+
+Equipo receptor
+
+    python3 actualizar.py rotar rotacion
+    python3 actualizar.py estado
+
+Una huella retirada no puede volver a fijarse mediante otra rotación en ese equipo. Si hay varias rotaciones pendientes, aplícalas en orden.
+
+La rotación sirve para un relevo planificado. No resuelve el robo de la clave actual, porque quien la tenga también puede autorizar una rotación. Tampoco sirve si se perdió, porque falta la primera firma. En ambos casos suspende las actualizaciones y vuelve a instalar en una carpeta nueva con una huella confirmada por otro canal. Los datos del navegador dependen de la ruta del archivo, así que respalda antes Custodia y claves.
+
+## Autenticar el paquete inicial
+
+El responsable puede firmar el ZIP completo desde Proteger y publicar su evidencia y la huella por canales distintos. pack.py muestra el SHA-256 del ZIP generado. Quien lo recibe comprueba el ZIP en SELLO Verifica, abierto desde el dominio oficial e indicando la huella, antes de descomprimirlo o ejecutar instalar.py. No uses para esa comprobación la copia de SELLO incluida en el mismo ZIP. Todavía no hay una firma oficial publicada.
 
 ## Límites
 

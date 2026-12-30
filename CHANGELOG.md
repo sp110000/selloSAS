@@ -67,3 +67,7 @@ Integra Estudio, campos CSV, firma PAdES por lotes y recuperación cifrada opcio
 ## Distribución 1.6.0 revisión 2
 
 Nuevo actualizador offline opcional de HTML con manifiesto firmado por el titular mediante SELLO Ed25519, clave fijada, control de versión y recuperación tras interrupciones. El HTML y el despliegue web permanecen sin cambios. No se incluye una firma oficial de esta distribución.
+
+## Distribución 1.6.0 revisión 3
+
+actualizar.py incorpora preparar-rotacion y rotar para sustituir la clave de distribución fijada con doble firma, de la identidad actual y de la nueva. Las huellas retiradas no se vuelven a aceptar por rotación. Se conservan la versión máxima y el respaldo. Corregido el rechazo de huellas que empiezan por guion en la línea de comandos. pack.py muestra el SHA-256 del ZIP. Documentada la comprobación del ZIP inicial. HTML 1.6.0 sin cambios.

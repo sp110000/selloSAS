@@ -13,3 +13,7 @@
 Actualizador opcional en distribution/actualizar.py. El titular puede preparar manifiestos y firmarlos offline desde el módulo Proteger de SELLO utilizando una identidad dedicada Ed25519. No se generó una identidad corporativa ni se firmó oficialmente el paquete. Huella SHA-256 del ZIP R2 local 57763b01bf76a22d22ceacc28c2ae715e9762242b7caa4a37f0efaf410191be3.
 
 Ensayo de firma en el navegador, comprobación, alteración, rechazo de emisor, fallo de escritura simulado, interrupción y reversión satisfactorios en Linux local. Pruebas en corredores Windows, Ubuntu 24.04, macOS Apple Silicon y macOS Intel. La primera ejecución encontró una incompatibilidad del navegador de ensayo con Ubuntu 26.04. Se fijó Ubuntu 24.04. [Matriz R2](https://github.com/sp110000/selloSAS/actions/runs/52682436533) y [prueba Intel inicial](https://github.com/sp110000/selloSAS/actions/runs/52682257076/job/163039039197). No se modificó producción.
+
+## Distribución R3 · HTML 1.6.0 sin cambios
+
+Rotación autenticada de la clave de distribución en distribution/actualizar.py y corrección de huellas con guion inicial. Ensayada en Linux local con Chromium. Falta ejecutar la matriz de portable.yml en Windows y macOS, que ahora también se activa con cambios en distribution. No se generó ni registró una identidad oficial. No se modificó producción.

@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import argparse
+import hashlib
 from instalar import verify,read
 
 root=Path(__file__).resolve().parents[1]
@@ -28,4 +29,6 @@ def package(dest):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('destino',type=Path)
-    package(parser.parse_args().destino)
+    dest=parser.parse_args().destino
+    package(dest)
+    print('SHA-256',hashlib.sha256(dest.read_bytes()).hexdigest())

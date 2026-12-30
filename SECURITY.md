@@ -84,3 +84,7 @@ El PKCS#12, la contraseña de firma y la frase de la bóveda no se guardan en el
 ## Actualizaciones de HTML
 
 El canal sello.web.stable.v1 admite únicamente manifiestos de versión estable firmados con SELLO JWS Ed25519 v1 y huella registrada por un administrador. La verificación de firma usa Ed25519PublicKey de cryptography. Las entradas de instalación no son autoautenticadas. Confirmar la procedencia del programa y la huella del canal antes de fijarla. Nunca registrar claves de ensayo o claves de firma documental en equipos reales. Mantener permisos restringidos sobre el directorio y las herramientas. Ver distribution/ACTUALIZACIONES.md para el alcance y los límites de confianza.
+
+## Rotación del canal de actualización
+
+La rotación sello.web.rotation.v1 vincula la huella fijada con la nueva y exige evidencia SELLO v1 de ambas claves. La primera autoriza el relevo y la segunda demuestra posesión. El cambio de estado es una sola sustitución atómica. La lista local de huellas retiradas impide repetir rotaciones antiguas. No protege frente a una clave actual robada ni recupera una clave perdida. No hay revocación remota. Esos casos requieren volver a fijar la confianza por un canal independiente.

@@ -38,19 +38,57 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.goto(current.as_uri())
     def click(action):
         p.locator('[data-action='+action+']').first.click()
-    click('page4')
     password=secrets.token_urlsafe(24)
-    p.fill('#password',password)
-    p.fill('#confirm',password)
-    click('create')
-    expect(p.locator('#warning')).to_contain_text('Clave creada',timeout=30000)
-    pin=p.locator('code').first.inner_text()
-    click('page1')
-    p.set_input_files('#picker',manifest)
-    p.fill('#password',password)
-    click('run')
-    with p.expect_download() as ev:click('all')
-    ev.value.save_as(sig)
+    def identity():
+        click('page4')
+        p.fill('#password',password)
+        p.fill('#confirm',password)
+        click('create')
+        expect(p.locator('#warning')).to_contain_text('Clave creada',timeout=30000)
+        return p.locator('code').first.inner_text()
+    def sign(document,dest):
+        click('page1')
+        if p.locator('[data-action=clear]').count():click('clear')
+        p.set_input_files('#picker',document)
+        p.fill('#password',password)
+        click('run')
+        with p.expect_download() as ev:click('all')
+        ev.value.save_as(dest)
+    def request(name,old,new):
+        folder=Path(tmp)/name
+        folder.mkdir()
+        (folder/'rotation.json').write_bytes(updater.rotation(old,new))
+        return folder
+    # Two browser profiles hold the current and the next distribution identity.
+    pin=identity()
+    sign(manifest,sig)
+    first=p
+    second=browser.new_context(offline=True)
+    p=second.new_page()
+    p.on('request',lambda r:issues.append(r.url) if r.url.startswith('http') else None)
+    p.on('pageerror',lambda e:issues.append(str(e)))
+    # SELLO asks before replacing saved results.
+    for tab in (first,p):tab.on('dialog',lambda d:d.accept())
+    p.goto(current.as_uri())
+    next_pin=identity()
+    turn=request('rotation',pin,next_pin)
+    back=request('back',next_pin,pin)
+    sign(turn/'rotation.json',turn/'rotation.nueva.jws')
+    sign(back/'rotation.json',back/'rotation.actual.jws')
+    future=Path(tmp)/'future'
+    future.mkdir()
+    newer=original+b'\n<!-- signed by the next identity -->'
+    (future/'SELLO.html').write_bytes(newer)
+    (future/'release.json').write_bytes(updater.manifest('1.6.2',newer))
+    sign(future/'release.json',future/'release.json.sello.jws')
+    p=first
+    sign(turn/'rotation.json',turn/'rotation.actual.jws')
+    sign(back/'rotation.json',back/'rotation.nueva.jws')
+    later=Path(tmp)/'later'
+    later.mkdir()
+    (later/'SELLO.html').write_bytes(newer)
+    (later/'release.json').write_bytes(updater.manifest('1.6.2',newer))
+    sign(later/'release.json',later/'release.json.sello.jws')
     assert not issues,issues
     browser.close()
     def run(cmd,arg=pkg):return updater.run(folder,cmd,arg)
@@ -95,4 +133,45 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     run('volver')
     assert current.read_bytes()==original
     rejects(lambda:run('aplicar'))
+    # Rotation needs both signatures and keeps the version ceiling.
+    rejects(lambda:run('aplicar',future))
+    rejects(lambda:updater.rotation(pin,pin))
+    state=folder/'.sello-updates/state.json'
+    before=state.read_bytes()
+    for name in ('rotation.actual.jws','rotation.nueva.jws'):
+        good=(turn/name).read_bytes()
+        other='rotation.nueva.jws' if 'actual' in name else 'rotation.actual.jws'
+        (turn/name).write_bytes((turn/other).read_bytes())
+        rejects(lambda:run('rotar',turn))
+        (turn/name).unlink()
+        rejects(lambda:run('rotar',turn))
+        (turn/name).write_bytes(good)
+    document=(turn/'rotation.json').read_bytes()
+    (turn/'rotation.json').write_bytes(document+b' ')
+    rejects(lambda:run('rotar',turn))
+    (turn/'rotation.json').write_bytes(document)
+    rejects(lambda:run('rotar',back))
+    assert state.read_bytes()==before
+    assert next_pin in run('rotar',turn)
+    rejects(lambda:run('rotar',turn))
+    rejects(lambda:run('rotar',back))
+    status=run('estado')
+    assert next_pin in status and 'Activa 1.6.0' in status and 'Máxima 1.6.1' in status
+    rejects(lambda:run('aplicar'))
+    rejects(lambda:run('aplicar',later))
+    assert current.read_bytes()==original
+    run('aplicar',future)
+    assert current.read_bytes()==newer
+    run('volver')
+    assert current.read_bytes()==original
+    rejects(lambda:run('rotar',back))
+    # Fingerprints that start with a dash must survive the command line.
+    dash='-'+'A'*42
+    cli=Path(tmp)/'cli'
+    install(cli,source,'1.6.0')
+    updater.main(['--carpeta',str(cli),'confiar',dash])
+    assert dash in updater.run(cli,'estado')
+    updater.main(['preparar-rotacion',str(cli),dash,pin])
+    assert (cli/'rotation.json').read_bytes()==updater.rotation(dash,pin)
+    print('ROTATION OK · dos firmas, clave anterior retirada, versión máxima conservada')
     print('UPDATE OK · firma desde SELLO, sustitución, recuperación y reversión offline')

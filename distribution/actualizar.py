@@ -7,11 +7,13 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 
 from instalar import HASHES, read, replace, verify
 
 PRODUCT = 'sello.web.stable.v1'
 BASE = '1.6.0'
+ROTATION = 'sello.web.rotation.v1'
 
 
 def require(ok, message):
@@ -50,7 +52,15 @@ def manifest(v, data):
     return wire(dict(product=PRODUCT, version=v, size=len(data), sha256=sha(data).hex()))
 
 
-def validate(raw, evidence, data, pin):
+def rotation(old, new):
+    decode(old, 32)
+    decode(new, 32)
+    require(old != new, 'La huella nueva debe ser distinta de la actual.')
+    return wire({'product': ROTATION, 'from': old, 'to': new})
+
+
+def authenticate(raw, evidence, pin):
+    """Comprueba una evidencia SELLO v1 Ed25519 emitida por la huella indicada."""
     from cryptography.exceptions import InvalidSignature
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
     decode(pin, 32)
@@ -69,6 +79,19 @@ def validate(raw, evidence, data, pin):
         key.verify(decode(signature, 64), (header + '.' + payload).encode('ascii'))
     except InvalidSignature as error:
         raise ValueError('Firma del manifiesto inválida.') from error
+
+
+def validate_rotation(raw, old_evidence, new_evidence, pin):
+    # The current key authorizes the change. The new key proves possession.
+    authenticate(raw, old_evidence, pin)
+    target = json.loads(raw)['to']
+    require(raw == rotation(pin, target), 'Rotación incompatible con la huella fijada.')
+    authenticate(raw, new_evidence, target)
+    return target
+
+
+def validate(raw, evidence, data, pin):
+    authenticate(raw, evidence, pin)
     v = json.loads(raw)['version']
     require(raw == manifest(v, data), 'Producto, versión, longitud o contenido incorrectos.')
     return v
@@ -119,13 +142,22 @@ def run(folder, command, arg=None):
         require(digest == info['current'][1], 'El archivo activo cambió fuera del actualizador.')
         if command == 'estado':
             return 'Activa {} · Máxima {} · Huella {}'.format(info['current'][0], info['highest'], info['pin'])
+        if command == 'rotar':
+            target = validate_rotation(read(arg / 'rotation.json'), read(arg / 'rotation.actual.jws'),
+                                       read(arg / 'rotation.nueva.jws'), info['pin'])
+            retired = info.get('retired', [])
+            require(target not in retired, 'La huella nueva ya fue retirada en este equipo.')
+            # One atomic rename. Version, backup and rollback limits do not change.
+            replace(state, wire(dict(info, pin=target, retired=retired + [info['pin']])))
+            return 'Huella sustituida · ' + target
         if command == 'volver':
             require('previous' in info, 'No hay copia anterior.')
             target = info['previous']
             require(re.fullmatch('[a-f0-9]{64}', target[1]), 'Huella de respaldo inválida.')
             data = read(directory / (target[1] + '.html'))
             require(sha(data).hex() == target[1], 'Respaldo dañado.')
-            updated = dict(pin=info['pin'], highest=info['highest'], current=target)
+            updated = dict(info, current=target)
+            del updated['previous']
         else:
             require(command in ('comprobar', 'aplicar'), 'Operación no admitida.')
             data = read(arg / 'SELLO.html')
@@ -140,7 +172,7 @@ def run(folder, command, arg=None):
                 require(read(backup) == current, 'Respaldo anterior incompatible.')
             else:
                 replace(backup, current)
-            updated = dict(pin=info['pin'], highest=v, current=[v, sha(data).hex()],
+            updated = dict(info, highest=v, current=[v, sha(data).hex()],
                            previous=info['current'])
         replace(state, wire(dict(info, pending=updated)))
         try:
@@ -154,25 +186,36 @@ def run(folder, command, arg=None):
         return 'Versión activa · ' + updated['current'][0]
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--carpeta', type=Path, default=Path.home() / 'SELLO-Piloto')
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('estado')
     commands.add_parser('volver')
-    commands.add_parser('confiar').add_argument('huella')
-    for command in ('comprobar', 'aplicar', 'preparar'):
+    commands.add_parser('confiar').add_argument('huella', type=str.strip)
+    sub = commands.add_parser('preparar-rotacion')
+    sub.add_argument('paquete', type=Path)
+    sub.add_argument('actual', type=str.strip)
+    sub.add_argument('nueva', type=str.strip)
+    for command in ('comprobar', 'aplicar', 'rotar', 'preparar'):
         sub = commands.add_parser(command)
         sub.add_argument('paquete', type=Path)
         if command == 'preparar':
             sub.add_argument('version')
-    args = parser.parse_args()
+    # A base64url fingerprint may start with a dash. The space keeps it positional.
+    args = parser.parse_args([' ' + a if re.fullmatch('-[a-zA-Z0-9_-]{42}', a) else a
+                              for a in (sys.argv[1:] if argv is None else argv)])
     try:
         if args.command == 'preparar':
             raw = manifest(args.version, read(args.paquete / 'SELLO.html'))
             with (args.paquete / 'release.json').open('xb') as out:
                 out.write(raw)
             print('Firma release.json desde SELLO con la identidad de distribución.')
+        elif args.command == 'preparar-rotacion':
+            raw = rotation(args.actual, args.nueva)
+            with (args.paquete / 'rotation.json').open('xb') as out:
+                out.write(raw)
+            print('Firma rotation.json desde SELLO con la identidad actual y con la nueva.')
         else:
             print(run(args.carpeta, args.command, getattr(args, 'paquete', getattr(args, 'huella', None))))
     except ImportError:

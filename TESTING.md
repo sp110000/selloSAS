@@ -88,3 +88,7 @@ test_batch_corruption.py altera un objeto de un perfil efímero y comprueba que 
 ## Actualizador revisión 2
 
 Con el HTML 1.6.0 verificado en web/dist/index.html, Python 3.12, Playwright, cryptography y Chromium disponibles, ejecutar python distribution/test_install.py y python distribution/test_update.py. CHROMIUM permite usar un ejecutable local. El segundo ensayo firma un manifiesto temporal dentro de la aplicación desconectada. La versión 1.6.1 del ensayo es una etiqueta sintética y no debe publicarse. Comprueba alteración de HTML, firma y manifiesto, pin ajeno, intento de volver a registrar el pin, bloqueo del instalador anterior revisado, rechazo de versiones repetidas y restauración en un directorio temporal. Los fallos inyectados son excepciones de proceso, no cortes reales de energía. Generar el ZIP mediante python distribution/pack.py DESTINO.zip con una ruta de salida nueva.
+
+## Rotación de la clave de distribución · revisión 3
+
+python distribution/test_update.py crea dos identidades efímeras en perfiles separados del navegador desconectado y firma con ellas la rotación. Comprueba firmas intercambiadas, ausentes y documento alterado sin cambios en el estado, rechazo de la clave retirada, de repeticiones y del regreso a la clave anterior, continuidad de la versión máxima, actualización con la clave nueva y reversión posterior. Incluye huellas que empiezan por guion en la línea de comandos.
