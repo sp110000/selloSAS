@@ -1,0 +1,55 @@
+name: SELLO · compatibilidad de la distribución
+on:
+  push:
+    branches: [selloSAS]
+    paths: [".github/workflows/portable.yml", "web/release.sha256"]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - working-directory: web
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          sha256sum -c release.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: html
+          path: web/dist/index.html
+          retention-days: 1
+  offline:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15-intel, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: html
+          path: web/dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python distribution/test_install.py
+      - run: python -m pip install playwright==1.56.0 cryptography
+      - run: python -m playwright install chromium --only-shell
+      - run: python web/test_session.py
+      - run: python web/test_drafts.py
+      - run: python web/test_custody.py
