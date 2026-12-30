@@ -5,8 +5,9 @@ import os
 from pathlib import Path
 import tempfile
 
-CURRENT = '1.6.1'
+CURRENT = '1.6.2'
 HASHES = {
+    '1.6.2':'23512f6a59193a7b10784a40c21d1f937ab70afcba2187ab20dc3c6e954850c7',
     '1.6.1':'e44f18d71bb5a2334a12ab2b17d7a0055b7dd83563e363946e29df6d97d23709',
     '1.6.0':'ccd0f52cb5d6d37638753a1fae0bf411e3aaeb9bb7c0e3362d43ac6dd679bc69',
     'beta3':'3c88f36d75a3c314b2fb1e46f8873689e888a458d8494f19b95c52b279597891',

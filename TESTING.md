@@ -98,3 +98,7 @@ python distribution/test_update.py crea dos identidades efímeras en perfiles se
 python web/test_inventory.py usa dos perfiles desconectados con Ed25519 y ML-DSA-65. Comprueba conjunto completo, omisión del original y del par, archivo alterado, renombrado y ajeno, inventario modificado, sin firma, de otro emisor o firmado con formato inválido, nombres reservados y ausencia de nombres en el informe. SHOTS indica un directorio para capturas.
 
 SELLO_NATIVE con la ruta del ejecutable nativo añade a test_inventory.py el cotejo de cada envío con el motor Rust. cargo test revisa además los vectores públicos de motor/vectors/inventario y el formato estricto.
+
+## Emisores de confianza · 1.6.2
+
+python web/test_trust.py usa los vectores públicos de ambos perfiles. Comprueba aprobación, confirmación obligatoria, separación entre perfiles, precedencia de la huella escrita, documento diferente, inventario, retirada y nueva aprobación, dos pestañas, almacén dañado sin sobrescritura y ausencia de nombres en el informe.

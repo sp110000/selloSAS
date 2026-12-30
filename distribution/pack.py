@@ -8,7 +8,7 @@ from instalar import CURRENT,verify,read
 root=Path(__file__).resolve().parents[1]
 files=['distribution/instalar.py','distribution/actualizar.py','distribution/LEEME.txt',
        'distribution/ACTUALIZACIONES.md','PADES_BATCH.md','CUSTODY.md','DYNAMIC_FIELDS.md',
-       'SELLO_ESTUDIO.md','SEAL_EXPORT.md','FORENSICS.md','INVENTORY.md']
+       'SELLO_ESTUDIO.md','SEAL_EXPORT.md','FORENSICS.md','INVENTORY.md','TRUST_DIRECTORY.md']
 
 def package(dest):
     data=read(root/'web/dist/index.html')

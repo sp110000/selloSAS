@@ -92,3 +92,7 @@ La rotación sello.web.rotation.v1 vincula la huella fijada con la nueva y exige
 ## Inventario de envío
 
 El contenido del inventario solo se interpreta después de validar firma, bytes y, si se indicó, huella del emisor. La serialización debe ser canónica. Una evidencia individual inválida o de otra clave impide declarar completo el conjunto. No hay protección frente a la retirada del propio inventario ni frente a la repetición de uno anterior. Ver INVENTORY.md.
+
+## Directorio local de emisores
+
+La aprobación es siempre una acción explícita con vía de confirmación registrada. Se guarda en localStorage sin cifrar ni firmar, por lo que protege frente a documentos y no frente a quien controle el navegador. Si está dañado no se usa ni se sobrescribe y las claves vuelven a mostrarse como desconocidas, incluidas las retiradas.

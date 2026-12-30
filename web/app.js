@@ -1,5 +1,6 @@
 import {VERSION} from './version.js'
 import {inventoryName,buildInventory,readInventory,compareInventory} from './inventory.js'
+import {issuers,approve,retire,judge} from './trust.js'
 import {studio} from './studio.js'
 import {createCustody} from './custody-ui.js'
 import {lab as createLab} from './forensic-ui.js'
@@ -67,10 +68,18 @@ function themes(){return '<div class="seg">'+['Claro','Oscuro'].map((x,i)=>'<but
 function profile(){return '<label>Perfil de protección<select id="profile">'+algs.map((a,i)=>'<option '+(alg===a?'selected':'')+' value="'+a+'">'+['Estándar · Ed25519','Poscuántico · ML-DSA-65'][i]+'</option>').join('')+'</select></label>'}
 const title=(t,p)=>'<h1>'+t+'</h1><p>'+p+'</p>'
 const password='<label>Frase de protección<input type="password" id="password" autocomplete="off" spellcheck="false"></label>'
+function directory(){
+ let list
+ try{list=issuers()}catch(e){return box('<h2>Emisores de confianza</h2><p class="notice">'+esc(e.message)+'</p>')}
+ return box('<h2>Emisores de confianza</h2>'+help('Registra la huella de quien te envía documentos después de confirmarla en persona, por teléfono o en un directorio oficial. No uses la huella que llega junto al documento. Se guarda solo en este navegador y sirve para el perfil elegido arriba.')+
+ '<label>Nombre del emisor<input id="tName" maxlength="80" autocomplete="off"></label><label>Huella pública<input id="tFp" autocomplete="off" spellcheck="false"></label><label>Cómo confirmaste la huella<input id="tVia" maxlength="160" placeholder="Llamada al número oficial, entrega presencial" autocomplete="off"></label>'+
+ '<label><input type="checkbox" style="width:auto" id="tOk"> Confirmé la huella completa por una vía distinta de la del documento</label>'+btn('trustAdd','Aprobar emisor',2)+
+ list.map((e,i)=>'<div class="section">'+line('<div><h3>'+esc(e.name)+'</h3><p>'+esc(e.alg)+' · '+esc(e.at.slice(0,10))+' · '+esc(e.via)+'</p><code>'+esc(e.fp)+'</code></div>',tag(e.retired?'Retirado':'Aprobado',e.retired?'neutral':'ok'))+(e.retired?'':btn('trustDrop'+i,'Retirar confianza',null,'link'))+'</div>').join(''))
+}
 function identity(){
  return title('Identidad','Estas claves solo están disponibles en este navegador.')+box('<div class="modes">'+profile()+'</div><p>Usa una frase única de al menos 16 caracteres. La necesitarás para cada lote.</p><p class="notice">Guarda una copia cifrada tras crear la clave y conserva la frase por separado. Si pierdes la frase no hay recuperación. Evita la navegación privada.</p><div class="section">'+password+'<label>Repite la frase<input id="confirm" type="password" autocomplete="off"></label></div>'+btn('create',current()?'Rotar clave':'Crear clave',8,'btn'))+
  keys().map((k,i)=>box(line('<div>'+keyView(k)+'</div>',tag(k.retired?'Retirada localmente':'Disponible',k.retired?'neutral':'ok'))+'<div class="actions left">'+btn('public'+i,'Guardar huella',12)+(k.retired?'':btn('backup'+i,'Copia cifrada',8)+btn('retire'+i,'Retirar',null,'link'))+'</div>')).join('')+
- box('<h2>Restaurar una clave</h2>'+help('Selecciona la copia cifrada del perfil elegido. Introduce su frase original arriba, una sola vez. Confirma la huella que guardaste por separado. No se reemplazarán claves activas ni se reactivarán claves retiradas aquí.')+'<label>Copia de SELLO<input type="file" id="backup" accept=".sello-key"></label><label>Huella esperada<input id="expected" autocomplete="off" spellcheck="false"></label>'+btn('restore','Restaurar',8))+
+ box('<h2>Restaurar una clave</h2>'+help('Selecciona la copia cifrada del perfil elegido. Introduce su frase original arriba, una sola vez. Confirma la huella que guardaste por separado. No se reemplazarán claves activas ni se reactivarán claves retiradas aquí.')+'<label>Copia de SELLO<input type="file" id="backup" accept=".sello-key"></label><label>Huella esperada<input id="expected" autocomplete="off" spellcheck="false"></label>'+btn('restore','Restaurar',8))+directory()+
  help('Comparte la huella por una vía distinta de la usada para enviar el documento. El nombre del emisor no queda acreditado por una clave local.')
 }
 const offline=()=>location.protocol==='https:'?'<a class="offline" download="SELLO.html" href="./SELLO.html">Descargar para usar sin internet</a>':''
@@ -90,7 +99,7 @@ function selection(){
  (page===2?box('<h3>Verificación con QR</h3>'+help('Opcional. Carga una foto o captura del código de SELLO. El QR no acredita al emisor.')+
  '<input hidden type="file" id="qrImage" accept="image/png,image/jpeg,image/webp">'+btn('readQR','Leer QR de imagen',12)+
  (qr?btn('clearQR','Quitar QR',null,'link')+help({ED:'Ed25519 · El código incluye la firma. Selecciona solo el original.',ML:'ML-DSA-65 · Añade el original y la firma .jws que identifica el código.',PDF:'PDF · Añade el documento firmado que identifica el código.'}[qr.type]):'')):'')+
- (page===2&&files.length===1&&/\.pdf$/i.test(files[0].name)&&(!qr||qr.type==='PDF')?box('Se comprobarán las firmas integradas. Puedes volver a verificar con una raíz institucional en Firma PDF.'):(page===3?'':box('<div class="modes">'+profile()+'</div>'+(page===1?(k?'<div class="section">'+keyView(k)+'</div><div class="section">'+password+'<label><input type="checkbox" style="width:auto" id="resume"> Recuperar lote y guardar avances en este navegador</label>'+help('Opcional. Conserva firmas y huellas hasta borrarlas en Ajustes. Si se interrumpe, vuelve a seleccionar los archivos y activa esta opción.')+'<label><input type="checkbox" style="width:auto" id="inventory" '+(inventory?'checked':'')+'> Añadir inventario firmado del conjunto</label><label>Referencia del envío (opcional)<input id="ref" maxlength="120" value="'+esc(ref)+'" placeholder="Expediente, folio o entrega" autocomplete="off"></label>'+help('El inventario permite al receptor saber si falta, sobra o cambió algún archivo. Contiene los nombres y la referencia en claro.')+'</div>': '<p>Crea una clave para este perfil antes de firmar.</p>'+btn('page4','Crear identidad',5,'link')):(received()?'<div class="section"><h3>Inventario detectado</h3>'+help('Añade todos los archivos recibidos. Se comprobará primero la firma del inventario y después si el conjunto está completo.')+'</div>':'')+'<div class="section"><label>Huella del emisor (opcional)<input id="pin" value="'+esc(pin)+'" placeholder="Huella confirmada por otra vía" autocomplete="off"></label>'+help('Sin una huella independiente solo se comprueban los bytes y la firma. El perfil debe corresponder al elegido por el emisor.')+'</div>'))))+
+ (page===2&&files.length===1&&/\.pdf$/i.test(files[0].name)&&(!qr||qr.type==='PDF')?box('Se comprobarán las firmas integradas. Puedes volver a verificar con una raíz institucional en Firma PDF.'):(page===3?'':box('<div class="modes">'+profile()+'</div>'+(page===1?(k?'<div class="section">'+keyView(k)+'</div><div class="section">'+password+'<label><input type="checkbox" style="width:auto" id="resume"> Recuperar lote y guardar avances en este navegador</label>'+help('Opcional. Conserva firmas y huellas hasta borrarlas en Ajustes. Si se interrumpe, vuelve a seleccionar los archivos y activa esta opción.')+'<label><input type="checkbox" style="width:auto" id="inventory" '+(inventory?'checked':'')+'> Añadir inventario firmado del conjunto</label><label>Referencia del envío (opcional)<input id="ref" maxlength="120" value="'+esc(ref)+'" placeholder="Expediente, folio o entrega" autocomplete="off"></label>'+help('El inventario permite al receptor saber si falta, sobra o cambió algún archivo. Contiene los nombres y la referencia en claro.')+'</div>': '<p>Crea una clave para este perfil antes de firmar.</p>'+btn('page4','Crear identidad',5,'link')):(received()?'<div class="section"><h3>Inventario detectado</h3>'+help('Añade todos los archivos recibidos. Se comprobará primero la firma del inventario y después si el conjunto está completo.')+'</div>':'')+'<div class="section"><label>Huella del emisor (opcional)<input id="pin" value="'+esc(pin)+'" placeholder="Huella confirmada por otra vía" autocomplete="off"></label>'+help('Si apruebas al emisor en Identidad no hace falta repetir su huella. Sin una huella independiente solo se comprueban los bytes y la firma. El perfil debe corresponder al elegido por el emisor.')+'</div>'))))+
  '<div class="actions left">'+(page===1&&!k?'':btn('run',['','Firmar archivos','Verificar ahora','Comparar ahora'][page],ids[page],'btn'))+(page===1?btn('page4','Identidad',5,'link'):'')+'</div>'
 }
 function preview(list){return '<div class="box">'+list.map(r=>'<div class="detail">'+line('<div class="doc">'+icon(12)+esc(r.name)+'</div>',tag(r.status,r.level))+'</div>').join('')+'</div>'}
@@ -101,11 +110,11 @@ function results(){
  help('El informe omite nombres y rutas. Contiene huellas digitales. '+(signed.length>1?'Descomprime el ZIP antes de verificar. Los originales se conservan aparte.':''))+
  rows.slice(offset,offset+40).map((r,i)=>box(line('<div class="doc">'+icon(12)+esc(r.name)+'</div>',tag(r.status,r.level))+
  (r.jws?btn('save'+(i+offset),'Guardar .jws',null,'link')+btn('qr'+(i+offset),'Guardar QR',12)+help(r.alg==='Ed25519'?'El QR incluye la evidencia. Envía también el original.':'El QR identifica la firma. Envía también el original y el .jws.'):'')+
- (r.content?btn('inventoryFile','Guardar inventario',12):'')+(r.alias?help('En el inventario figura como '+esc(r.alias)):'')+(r.ref?help('Referencia declarada · '+esc(r.ref)):'')+
+ (r.content?btn('inventoryFile','Guardar inventario',12):'')+(r.alias?help('En el inventario figura como '+esc(r.alias)):'')+(r.emisor?help('Emisor según tu directorio · '+esc(r.emisor)):'')+(r.ref?help('Referencia declarada · '+esc(r.ref)):'')+
  (r.qr?help('QR cotejado · '+esc(r.qr)):'')+
  (r.hash||r.fp?'<details class="section"><summary>Seguridad criptográfica</summary>'+
  (r.fp?'<p>Perfil · '+esc(r.alg)+' · SELLO JWS v1</p><p>Huella de clave pública</p><code>'+esc(r.fp)+'</code>':'')+
- (r.valid!=null?'<p>Firma · '+(r.valid?'Válida':'Inválida')+'</p><p>Integridad · '+esc(r.integrity)+'</p><p>Confianza · '+(r.known?'Huella indicada coincidente':'Sin confirmar')+'</p>':'')+
+ (r.valid!=null?'<p>Firma · '+(r.valid?'Válida':'Inválida')+'</p><p>Integridad · '+esc(r.integrity)+'</p><p>Confianza · '+(r.directorio?'Emisor '+r.directorio+' en tu directorio':r.known?'Huella indicada coincidente':'Sin confirmar')+'</p>':'')+
  (r.hash?'<p>SHA-256 del archivo · Base64URL</p><code>'+esc(r.hash)+'</code>':'')+
  '<p>Identidad legal y fecha sin acreditar. Certificado no incluido. Revocación sin evaluar.</p></details>':''))).join('')+
  line(offset?btn('prev','Anterior'):'',offset+40<rows.length?btn('next','Siguiente'):'')+
@@ -152,7 +161,7 @@ function tasks(){
  if(map.size)throw Error('Hay firmas sin pareja. Utiliza el nombre original seguido de .sello.jws.')
  return jobs
 }
-let cancelled=false
+let cancelled=false,trusted=[]
 async function turn(i,total,name){
  while(paused&&!cancelled)await new Promise(r=>setTimeout(r,120))
  if(cancelled)return false
@@ -162,6 +171,7 @@ async function turn(i,total,name){
  return true
 }
 // The signature of the inventory is settled before any of its content is used.
+const verified=async data=>judge(await ask({op:'verify',...data,alg,pin}),trusted,pin)
 async function review(){
  const named=n=>files.filter(f=>f.name===n)
  const [doc,...more]=named(inventoryName),[ev,...others]=named(inventoryName+'.sello.jws')
@@ -171,9 +181,9 @@ async function review(){
  if(!ev)throw Error('Falta la firma del inventario, '+inventoryName+'.sello.jws.')
  if(doc.size>33554432)throw Error('Inventario demasiado grande.')
  if(!await turn(0,originals.length+1,doc.name))return
- const head={name:doc.name,...await ask({op:'verify',file:doc,ev,alg,pin})}
+ const head={name:doc.name,...await verified({file:doc,ev})}
  rows.push(head)
- if(!head.valid||!head.bytesMatch||(pin&&!head.known)){
+ if(!head.valid||!head.bytesMatch||((pin||head.directorio)&&!head.known)){
   warning='No se aceptó el inventario. El resto de los archivos no se evaluó.';return
  }
  head.status='Revisión interrumpida';head.level='warn'
@@ -185,7 +195,7 @@ async function review(){
   const row={name:file.name},own=sigs.get(file.name+'.sello.jws')
   sigs.delete(file.name+'.sello.jws')
   try{
-   if(own)Object.assign(row,await ask({op:'verify',file,ev:own,alg,pin}))
+   if(own)Object.assign(row,await verified({file,ev:own}))
    else row.hash=(await ask({op:'compare',file})).sha256
   }catch(e){if(cancelled)return;row.status=e.message;row.level='bad'}
   rows.push(row);list.push({name:file.name,size:file.size,sha256:row.hash})
@@ -246,13 +256,16 @@ async function operate(create){
  }
  const check=!create&&received()
  if(check&&qr)throw Error('Quita el QR para revisar un inventario.')
+ trusted=[]
+ let note=''
+ if(!create&&page===2)try{trusted=issuers()}catch(e){note=e.message}
  const list=create||check?[]:tasks()
  const wanted=!create&&page===1&&inventory
  // Reject unusable names before asking for any signature.
  if(wanted)buildInventory(ref.trim(),list.map(({file})=>({name:file.name,size:file.size,sha256:'A'.repeat(43)})))
  if(page===2&&pin&&!/^[\w-]{43}$/.test(pin))throw Error('Revisa los 43 caracteres de la huella.')
  if(rows.some(r=>r.jws)&&!create&&!confirm('Los resultados actuales se sustituirán. ¿Ya guardaste las firmas necesarias?'))return
- busy=true;cancelled=paused=false;warning=''
+ busy=true;cancelled=paused=false;warning=note
  try{
   worker=new Worker(workerURL)
   progress()
@@ -285,7 +298,7 @@ async function operate(create){
      if(!ev||ev.size>16384||await reference(await ev.arrayBuffer())!==qr.value)throw Error('El QR no corresponde a la firma seleccionada.')
      if(cancelled)break
     }
-    const result=await ask({op:['','sign','verify','compare'][page],file,ev,alg,pin,cached:key&&storage.get(key)})
+    const result=page===2?await verified({file,ev}):await ask({op:page===1?'sign':'compare',file,alg,cached:key&&storage.get(key)})
     if(page===1&&revision()!==prevKeys){warning='Clave modificada durante el lote. Operación detenida.';break}
     if(key)try{storage.set(key,result.jws)}catch{warning='Sin espacio para recuperar todo el lote. Descarga las firmas ahora.'}
     if(page===2&&qr)result.qr=qr.type==='ML'?'Referencia de la firma coincidente':'Firma leída del QR'
@@ -348,7 +361,7 @@ async function action(id){
  }
  if(id==='print'){
   const items=rows.map(r=>({profile:r.alg||'Archivo',lines:[r.status,
-   ...(r.valid==null?[]:['Firma · '+(r.valid?'Válida':'Inválida'),'Integridad · '+r.integrity,'Confianza · '+(r.known?'Coincide con la clave indicada':'Sin confirmar')]),
+   ...(r.valid==null?[]:['Firma · '+(r.valid?'Válida':'Inválida'),'Integridad · '+r.integrity,'Confianza · '+(r.directorio?'Emisor '+r.directorio+' en el directorio local':r.known?'Coincide con la clave indicada':'Sin confirmar')]),
    ...(r.qr?[r.qr]:[]),...(r.fp?['Huella de clave pública',r.fp]:[]),...(r.hash?['SHA-256 del archivo · Base64URL',r.hash]:[]),...(r.esperado?['SHA-256 esperado · Base64URL',r.esperado]:[])]}))
   return reportPDF(pdf.workerURL,items,save)
  }
@@ -386,7 +399,18 @@ async function action(id){
   cancelled=false;await commitKeys(shown,a)
  }
  if(id.startsWith('save'))return download(rows[n])
- if(id==='report')return save('SELLO-informe.json',JSON.stringify({version:VERSION,horaLocal:new Date().toString(),identidad:'sin acreditar',tiempo:'sin acreditar',revocacion:'sin evaluar',resultados:rows.map(({name,jws,content,alias,ref,...r},i)=>({orden:i+1,...r}))},null,2),'application/json')
+ if(id==='report')return save('SELLO-informe.json',JSON.stringify({version:VERSION,horaLocal:new Date().toString(),identidad:'sin acreditar',tiempo:'sin acreditar',revocacion:'sin evaluar',resultados:rows.map(({name,jws,content,alias,ref,emisor,...r},i)=>({orden:i+1,...r}))},null,2),'application/json')
+ if(id==='trustAdd'){
+  if(!$('#tOk').checked)throw Error('Confirma que cotejaste la huella por una vía independiente.')
+  await approve({alg,fp:$('#tFp').value,name:$('#tName').value,via:$('#tVia').value})
+  warning='Emisor aprobado en este navegador para '+alg+'.';return render()
+ }
+ if(id.startsWith('trustDrop')){
+  const e=issuers()[n]
+  if(!e||e.fp!==$('[data-action='+id+']').closest('.section').querySelector('code').textContent)throw Error('El directorio cambió. Vuelve a abrir Identidad.')
+  if(!confirm('¿Retirar la confianza en '+e.name+'? Sus firmas se señalarán como retiradas en este navegador.'))return
+  await retire(e.alg,e.fp);warning='Confianza retirada.';return render()
+ }
  if(id==='inventoryFile')return save(inventoryName,rows.find(r=>r.content).content,'application/json')
  if(id==='all'){
   const selected=rows.filter(r=>r.jws)
