@@ -25,7 +25,7 @@ jobs:
           echo "Destino $(jq -r '[.build_type,.source.branch,.source.path,.https_enforced]|join(" ")' "$RUNNER_TEMP/site.json")" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
         with:
-          ref: 3afb6808e99246a61953744bb9b2ac8d1d3cfd7d # selloSAS
+          ref: 6ae095a53fce31c700fbb7ad1f8aba0886976ee9 # selloSAS
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -57,6 +57,7 @@ jobs:
           python web/test_session.py
           python web/test_inventory.py
           python web/test_trust.py
+          python web/test_government.py
           python web/test_batch_corruption.py
           python web/test_batch_layout.py
           python distribution/test_install.py
@@ -84,7 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3afb6808e99246a61953744bb9b2ac8d1d3cfd7d # selloSAS
+          ref: 6ae095a53fce31c700fbb7ad1f8aba0886976ee9 # selloSAS
           persist-credentials: false
       - run: |
           python -m pip install playwright==1.56.0
