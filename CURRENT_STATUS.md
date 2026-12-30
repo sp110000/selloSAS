@@ -1,4 +1,8 @@
-# SELLO 1.6.2 web · publicada
+# SELLO 1.6.3 web · publicada
+
+[Aplicación](https://sello.historiasclinicas.net/) y [copia offline](https://sello.historiasclinicas.net/SELLO.html) con estado 200 y SHA-256 fd19b3496245c77a3afc7f7d6338ddd86adc1490ff0feb4a82f327d5b29412f5 el 30 de diciembre de 2026. Producto 3afb680, publicación main 3d716d0. [Matriz](https://github.com/sp110000/selloSAS/actions/runs/52758491276) satisfactoria en Windows, macOS Intel, macOS Apple Silicon y Ubuntu 24.04. [Publicación con verificación en el dominio](https://github.com/sp110000/selloSAS/actions/runs/52763540314) satisfactoria. Motor nativo en macOS pendiente de corredor.
+
+## 1.6.2 web · anterior
 
 [Aplicación](https://sello.historiasclinicas.net/) y [copia offline](https://sello.historiasclinicas.net/SELLO.html) con estado 200 y SHA-256 eec7a9b31d999be3e1f1e21494cfdc73a69cc31316159898a368227738f18e9c el 30 de diciembre de 2026. Producto 93c5f728ec60350dd86ffa639bd46ad987cf4566, publicación main f155e99. [Matriz](https://github.com/sp110000/selloSAS/actions/runs/52753471556) satisfactoria en Windows, macOS Intel y Ubuntu 24.04. macOS Apple Silicon sin ejecutar por falta de corredores en GitHub. [Publicación con verificación en el dominio](https://github.com/sp110000/selloSAS/actions/runs/52758486344) satisfactoria. Motor nativo con inventario satisfactorio en [Windows y Linux](https://github.com/sp110000/selloSAS/actions/runs/52751586276), macOS pendiente.
 
