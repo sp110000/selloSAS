@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-15-intel, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15-intel, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     env:
@@ -50,6 +50,7 @@ jobs:
       - run: python distribution/test_install.py
       - run: python -m pip install playwright==1.56.0 cryptography
       - run: python -m playwright install chromium --only-shell
+      - run: python distribution/test_update.py
       - run: python web/test_session.py
       - run: python web/test_drafts.py
       - run: python web/test_custody.py

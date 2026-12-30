@@ -44,6 +44,8 @@ def install(folder,source,version):
     data=read(source)
     verify(data,version)
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if (folder/'.sello-updates'/'state.json').exists():
+        raise ValueError('Actualizaciones autenticadas activas. Usa actualizar.py.')
     active=folder/'SELLO.html'
     if active.is_symlink():
         raise ValueError('No se reemplazan enlaces.')
