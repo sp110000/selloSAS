@@ -240,3 +240,40 @@ export class Vault {
   }
  }
 }
+
+// Separate draft namespace. No signing key is retained by the editor.
+export async function draftStore(pass){
+ const {id,key}=await Vault.open(pass)
+ const prefix='draft:1:'+id+':',db=await database()
+ const scope=IDBKeyRange.bound(prefix,prefix+'~')
+ async function list(){
+  return new Promise((resolve,reject)=>{
+   const r=db.transaction('records').objectStore('records').getAllKeys(scope)
+   r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)
+  })
+ }
+ async function open(name){
+  need(typeof name==='string'&&name.startsWith(prefix))
+  const old=await read(name)
+  need(old?.iv?.length===12&&old.data?.byteLength<=22000000)
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:old.iv,additionalData:json([name,old.rev,old.time])},key,old.data)
+  return {raw:utf(plain),rev:old.rev,time:old.time,name}
+ }
+ async function write(name,prev,raw){
+  need(typeof name==='string'&&name.startsWith(prefix))
+  const rev=crypto.randomUUID(),time=Date.now(),iv=rnd(12)
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:json([name,rev,time])},key,enc(raw))
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction('records','readwrite',{durability:'strict'}),s=tx.objectStore('records'),r=s.get(name)
+   let conflict=false
+   r.onsuccess=()=>{
+    if((prev===undefined?r.result!==undefined:r.result?.rev!==prev)){conflict=true;tx.abort();return}
+    s.put({rev,time,iv,data},name)
+   }
+   tx.oncomplete=resolve
+   tx.onabort=()=>reject(conflict?new Notice('Otra pestaña cambió este borrador. Guarda tu edición como un borrador nuevo.'):tx.error||new Error())
+  })
+  return rev
+ }
+ return {list,open,write,newName:()=>prefix+crypto.randomUUID()}
+}

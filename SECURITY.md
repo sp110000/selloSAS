@@ -66,3 +66,7 @@ Archivos .sello y versiones de texto en claro. No incluir secretos. Proyectos co
 ## 1.6.0-beta.2 · 29 de diciembre de 2026
 
 La autenticación con Custodia se realiza al guardar o recuperar diseños. El bloqueo de la bóveda no borra el proyecto en edición ni sus versiones en memoria. El trazo manuscrito es copiable. El editor no comprueba la identidad de quien lo dibuja. Usar datos sintéticos en el piloto.
+
+## Estudio · beta 3
+
+El editor usa la clave AES no extraíble de la bóveda abierta con frase para cifrar el borrador en IndexedDB. Cada escritura usa un IV aleatorio de 96 bits y autentica como datos adicionales el espacio de nombres, la revisión y la hora local. No se retiene la clave de firma en el editor. Identificadores, tamaño aproximado y fechas quedan visibles en el almacén. El control transaccional impide colisiones entre pestañas cooperantes. No permite detectar la restauración maliciosa de una revisión anterior completa. Detener el autoguardado deja el diseño en memoria. No hay garantía de borrado físico.

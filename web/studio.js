@@ -1,3 +1,4 @@
+import {drafts} from './drafts.js'
 import {handwriting,preview,projectVault} from './studio-tools.js'
 import qr from 'qrcode-generator'
 import jsQR from 'jsqr'
@@ -80,6 +81,7 @@ export function studio({$,btn,save,pdf,send}){
  const B=(id,name,main=false)=>btn('st'+id,name,null,main?'btn':'outline')
  const key='sello1:studio:'
  const snap=()=>JSON.stringify(p)
+ const draft=drafts(snap,raw=>{p=parse(raw);undo=[];redo=[];index=0;tab='Editar';refresh()})
  let position=null
  const paint=()=>{position=null;if($('#studio'))$('#studio').innerHTML=body()}
  const input=(k,label,value,type='text')=>'<label>'+label+'<input type="'+type+'" data-prop="'+k+'" value="'+xml(value)+'" '+(type==='number'?'step="any"':'maxlength="300"')+'></label>'
@@ -88,11 +90,11 @@ export function studio({$,btn,save,pdf,send}){
   const l=p.layers[index]
   const top='<div class="line"><h1>Estudio</h1><div class="actions">'+['Editar','Plantillas','Mis sellos'].map((t,i)=>B('tab'+i,t,t===tab)).join('')+'</div></div>'
   if(tab==='Plantillas')return top+'<p>40 diseños editables · Muestras sin acreditación</p><div class="gallery">'+Array.from({length:40},(_,i)=>'<button data-action="sttpl'+i+'">'+svg(template(i),'t'+i+'x')+'<strong>'+xml(template(i).name)+'</strong></button>').join('')+'</div>'
-  if(tab==='Mis sellos')return top+B('recover','Abrir desde Custodia',true)+'<label>Importar proyecto .sello<input type="file" id="stOpen"></label><p>Proyectos locales en claro. Guarda los diseños sensibles en Custodia.</p>'+Object.keys(localStorage).filter(k=>k.startsWith(key)).sort().reverse().map(k=>B('read'+k.slice(key.length).replace(/\D/g,''),xml(parse(localStorage[k]).name)+' · '+new Date(+k.slice(key.length)).toLocaleString())).join('')
-  return top+'<div class="actions left">'+B('new','Nuevo')+B('vault','Guardar cifrado',true)+B('save','Guardar versión local')+B('undo','Deshacer')+B('redo','Rehacer')+B('pro',pro?'Modo simple':'Modo profesional')+B('export','Proyecto .sello')+'</div>'+
-  '<div class="desk"><section>'+input('name','Nombre del diseño',p.name)+'<h3>Capas</h3>'+p.layers.map((v,i)=>B('pick'+i,(v.locked?'🔒 ':'')+(v.hidden?'◌ ':'')+v.kind,i===index)).join('')+
+  if(tab==='Mis sellos')return top+B('resume','Recuperar borrador')+B('recover','Abrir desde Custodia',true)+'<label>Importar proyecto .sello<input type="file" id="stOpen"></label><p>Proyectos locales en claro. Guarda los diseños sensibles en Custodia.</p>'+Object.keys(localStorage).filter(k=>k.startsWith(key)).sort().reverse().map(k=>B('read'+k.slice(key.length).replace(/\D/g,''),xml(parse(localStorage[k]).name)+' · '+new Date(+k.slice(key.length)).toLocaleString())).join('')
+  return top+'<div class="actions left">'+B('new','Nuevo')+B('auto',draft.active?'Detener autoguardado':'Activar autoguardado')+B('vault','Guardar cifrado',true)+B('save','Guardar versión local')+B('undo','Deshacer')+B('redo','Rehacer')+B('pro',pro?'Modo simple':'Modo profesional')+B('export','Proyecto .sello')+'</div>'+
+  '<p id="draftStatus" role="status">'+xml(draft.notice||'Autoguardado desactivado.')+'</p><div class="desk"><section>'+input('name','Nombre del diseño',p.name)+'<h3>Capas</h3>'+p.layers.map((v,i)=>B('pick'+i,(v.locked?'🔒 ':'')+(v.hidden?'◌ ':'')+v.kind,i===index)).join('')+
   '<label>Añadir elemento<select id="stKind">'+kinds.slice(0,-1).map(k=>'<option>'+k+'</option>').join('')+'</select></label>'+B('add','+ Insertar')+B('ink','Dibujar firma')+'<label>Logo o firma autorizada<input type="file" id="stImage" accept="image/png,image/jpeg,image/webp"></label></section>'+
-  '<section><div class="stage '+(grid?'gridOn':'')+'"><div id="artboard">'+svg(p)+'</div></div><div class="actions">'+B('minus','−')+zoom+' %'+B('plus','+')+B('grid','Cuadrícula')+'</div><p>'+p.mm+' mm · '+dpi+' ppp · Sin acreditación · Guardado manual en claro</p><div class="actions">'+['SVG','PNG','JPG','WEBP'].map(t=>B(t,t)).join('')+'</div></section>'+
+  '<section><div class="stage '+(grid?'gridOn':'')+'"><div id="artboard">'+svg(p)+'</div></div><div class="actions">'+B('minus','−')+zoom+' %'+B('plus','+')+B('grid','Cuadrícula')+'</div><p>'+p.mm+' mm · '+dpi+' ppp · Sin acreditación · Versión local sin cifrar</p><div class="actions">'+['SVG','PNG','JPG','WEBP'].map(t=>B(t,t)).join('')+'</div></section>'+
   '<section>'+input('mm','Tamaño en mm',p.mm,'number')+'<label>Resolución<select id="stDpi">'+[96,150,300,600,1200].map(n=>'<option '+(dpi===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
   (l?'<h3>'+l.kind+'</h3>'+B('lock',l.locked?'Desbloquear':'Bloquear')+B('hide',l.hidden?'Mostrar':'Ocultar')+(l.locked?'':(['Texto','Superior','Inferior','QR'].includes(l.kind)?input('text','Contenido',l.text):'')+input('color','Tinta',l.color,'color')+Object.entries({size:'Tamaño',...(pro?{x:'X',y:'Y',angle:'Rotación',opacity:'Opacidad',stroke:'Grosor',count:'Repeticiones',seed:'Semilla'}:{})}).map(([k,v])=>input(k,v,l[k],'number')).join('')+B('dup','Duplicar')+B('up','Subir')+B('delete','Eliminar')):'')+'</section></div>'+
   '<div class="box pad"><h2>Aplicar a una copia PDF</h2><p>El dibujo por sí solo no autentica el documento. Revisa la copia antes de firmar. Se rechazan PDF con firmas previas.</p><input type="file" id="stPdf" accept=".pdf"><div class="modes"><label>Páginas<select id="stPage"><option>Primera</option><option>Última</option><option>Todas</option></select></label><label>Posición<select id="stPos"><option>Inferior derecha</option><option>Inferior izquierda</option><option>Centro</option><option>Superior derecha</option><option>Superior izquierda</option><option disabled>Personalizada</option></select></label></div>'+B('preview','Posicionar sobre la página')+'<div id="stProof"></div><div class="actions">'+B('copy','Descargar copia')+B('sign','Continuar a PAdES',true)+B('jws','Ed25519 / ML-DSA-65')+'</div></div>'
@@ -101,11 +103,13 @@ export function studio({$,btn,save,pdf,send}){
  function edit(fn){
   const old=snap()
   try{fn();parse(snap())}catch(e){p=parse(old);refresh();throw e}
-  undo.push(old);if(undo.length>30)undo.shift();redo=[];refresh()
+  undo.push(old);if(undo.length>30)undo.shift();redo=[];refresh();draft.changed()
  }
  async function action(id){
   const k=id.slice(2),l=p.layers[index],n=Number(k.match(/\d+$/)?.[0])
-  if(k==='vault'||k==='recover')return projectVault(k==='vault'?snap():null,raw=>{const next=parse(raw);edit(()=>{p=next;index=0;tab='Editar'})})
+  if(k==='auto')return draft.active?draft.stop():draft.dialog(false)
+  if(k==='resume')return draft.dialog(true)
+  if(k==='vault'||k==='recover')return projectVault(k==='vault'?snap():null,raw=>{const next=parse(raw);edit(()=>{draft.separate();p=next;index=0;tab='Editar'})})
   if(k==='ink')return handwriting(data=>{
    try{edit(()=>{p.layers.push(layer('Imagen',data,65));index=p.layers.length-1})}
    catch(e){$('#warning').textContent=e.message}
@@ -124,13 +128,13 @@ export function studio({$,btn,save,pdf,send}){
   else if(k.startsWith('pick'))index=n
   else if(k==='save'){if(p.layers.some(v=>v.kind==='Imagen'))throw Error('Exporta el proyecto y guárdalo cifrado en Custodia.');localStorage.setItem(key+Date.now(),snap());tab='Mis sellos'}
   else if(k==='export')return save('Diseño.sello',snap(),'application/json')
-  else if(k==='new'||k.startsWith('tpl')||k.startsWith('read'))return edit(()=>{p=k.startsWith('read')?parse(localStorage[key+n]):template(k==='new'?-1:n);index=Math.min(2,p.layers.length-1);tab='Editar'})
+  else if(k==='new'||k.startsWith('tpl')||k.startsWith('read'))return edit(()=>{draft.separate();p=k.startsWith('read')?parse(localStorage[key+n]):template(k==='new'?-1:n);index=Math.min(2,p.layers.length-1);tab='Editar'})
   else if(k==='pro')pro=!pro
   else if(k==='grid')grid=!grid
   else if(k==='minus'||k==='plus')zoom=Math.max(50,Math.min(250,zoom+(k==='plus'?25:-25)))
   else if(k==='undo'||k==='redo'){
    const [a,b]=k==='undo'?[undo,redo]:[redo,undo]
-   if(a.length){b.push(snap());p=parse(a.pop());index=0}
+   if(a.length){b.push(snap());p=parse(a.pop());index=0;draft.changed()}
   }else if(k==='SVG')return save('Sello.svg',svg(p),'image/svg+xml')
   else if(['PNG','WEBP','JPG'].includes(k)){
    const c=await bitmap(p,dpi),ctx=c.getContext('2d')
@@ -178,7 +182,7 @@ export function studio({$,btn,save,pdf,send}){
   if(x.id==='stDpi'){dpi=+x.value;refresh()}
   if(!f)return
   if(f.size>5000000)throw Error('Máximo de importación 5 MB.')
-  if(x.id==='stOpen'){const next=parse(await f.text());edit(()=>{p=next;index=0;tab='Editar'})}
+  if(x.id==='stOpen'){const next=parse(await f.text());edit(()=>{draft.separate();p=next;index=0;tab='Editar'})}
   if(x.id==='stImage'){
    if(!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error('Usa PNG, JPG o WEBP.')
    const img=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height))
@@ -203,5 +207,5 @@ export function studio({$,btn,save,pdf,send}){
  })
  function end(){if(!drag)return;const {l,a,b}=drag;drag=null;if(a!=null)edit(()=>{l.x=+a.toFixed(2);l.y=+b.toFixed(2)});else refresh()}
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)
- return {view,action,change}
+ return {view,action,change,leave:()=>{if(draft.active)draft.stop('Autoguardado detenido al salir de Estudio.')}}
 }

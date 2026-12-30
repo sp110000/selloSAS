@@ -31,3 +31,4 @@ aside{overflow:auto}aside button.active,body .btn{background:#ff6a13;color:#1919
 .proof{position:relative;width:min(100%,610px);margin:16px auto;box-shadow:0 2px 18px #11223337}
 .proof canvas{display:block;width:100%;height:auto}.proof canvas+canvas{position:absolute;touch-action:none;cursor:move;outline:2px dashed #ff6a13}
 #projectVault{width:min(540px,94vw);overflow-wrap:anywhere}#projectVault select{display:block;width:100%;margin-top:8px}#projectVault .actions{flex-wrap:wrap}
+#draftDialog{width:min(490px,95vw);overflow-wrap:anywhere}#draftDialog select{width:100%}#draftStatus{font-size:14px}
