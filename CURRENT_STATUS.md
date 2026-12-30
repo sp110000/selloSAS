@@ -7,3 +7,9 @@
 [Compatibilidad del paquete](https://github.com/sp110000/selloSAS/actions/runs/52668947456). Instalación, reinicio, borradores y Custodia con Chromium en Windows, macOS Intel y macOS Apple Silicon verificados. No se ha medido el equipo personal del fundador. Ver PADES_BATCH.md para recuperación y limitaciones. No hay actualización automática firmada ni revisión externa de seguridad.
 
 [Validación ampliada en entorno aislado](https://github.com/sp110000/selloSAS/actions/runs/52669671953) satisfactoria. Incluye detección de lote alterado y control de ancho del cuadro en ambos temas.
+
+## Distribución R2 · HTML 1.6.0 sin cambios
+
+Actualizador opcional en distribution/actualizar.py. El titular puede preparar manifiestos y firmarlos offline desde el módulo Proteger de SELLO utilizando una identidad dedicada Ed25519. No se generó una identidad corporativa ni se firmó oficialmente el paquete. Huella SHA-256 del ZIP R2 local 57763b01bf76a22d22ceacc28c2ae715e9762242b7caa4a37f0efaf410191be3.
+
+Ensayo de firma en el navegador, comprobación, alteración, rechazo de emisor, fallo de escritura simulado, interrupción y reversión satisfactorios en Linux local. Pruebas en corredores Windows, Ubuntu 24.04, macOS Apple Silicon y macOS Intel. La primera ejecución encontró una incompatibilidad del navegador de ensayo con Ubuntu 26.04. Se fijó Ubuntu 24.04. [Matriz R2](https://github.com/sp110000/selloSAS/actions/runs/52682436533) y [prueba Intel inicial](https://github.com/sp110000/selloSAS/actions/runs/52682257076/job/163039039197). No se modificó producción.

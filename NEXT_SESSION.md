@@ -1,3 +1,5 @@
-# Continuidad tras 1.6.0 web
+# Continuidad · SELLO web 1.6.0 y distribución R2
 
-Revisar CURRENT_STATUS.md y la matriz de pruebas 52668947456. Trabajar en selloSAS. Para publicación desde main fijar las dos referencias de release.yml a la revisión probada. Mantener compatibilidad del lote, proyectos, borradores, respaldos y claves. Al preparar una próxima publicación, replicar en main el aislamiento de los validadores Python de pages.yml para evitar conflictos con pyOpenSSL preinstalado en los corredores. Continuar la distribución nativa, el firmado con clave oficial bajo control del titular, actualización autenticada y pruebas físicas. No iniciar Gobierno sin aprobación.
+Trabajar sobre selloSAS. La distribución R2 añade actualizar.py sin cambiar el HTML publicado. Revisar CURRENT_STATUS.md y distribution/ACTUALIZACIONES.md. La huella oficial de distribución no está registrada. Mantener en manos del titular la creación y custodia de esa identidad, independiente de las credenciales documentales. No tomar claves ni versiones de las pruebas como releases oficiales. Para una próxima publicación autorizada, fijar en release.yml las dos referencias al producto probado y replicar el aislamiento Python de pages.yml.
+
+Continuar con compatibilidad física, distribución nativa, autenticación del instalador inicial, rotación de claves y auditoría. Mantener compatibilidad de los lotes cifrados, proyectos, borradores y respaldos. La fase 2.0 Gobierno requiere aprobación separada.
