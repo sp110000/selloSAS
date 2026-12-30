@@ -49,3 +49,28 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
  unlock(p,True);expect(p.locator('[data-prop=name]')).to_have_value('Cambios principales')
  assert not issues,issues
  print('DRAFT OK recuperación, aislamiento y conflicto')
+ click('stauto')
+ click('sttab2');click('stresume')
+ p.fill('#draftDialog input',password+'x')
+ p.locator('#draftDialog .btn').click()
+ expect(p.locator('#draftDialog [role=status]')).to_contain_text('No se pudo autenticar',timeout=30000)
+ p.locator('#draftDialog button').first.click()
+ p.evaluate("""()=>new Promise((resolve,reject)=>{
+  const r=indexedDB.open('sello-custodia-v1')
+  r.onsuccess=()=>{
+   const t=r.result.transaction('records','readwrite'),s=t.objectStore('records')
+   t.oncomplete=()=>resolve();t.onabort=()=>reject(Error())
+   const req=s.openCursor(IDBKeyRange.bound('draft:','draft:~'))
+   req.onsuccess=()=>{
+    const c=req.result,v=c.value
+    new Uint8Array(v.data)[0]^=1
+    c.update(v)
+   }
+  }
+ })""")
+ click('stresume');p.fill('#draftDialog input',password)
+ p.locator('#draftDialog .btn').click()
+ expect(p.locator('#draftDialog [role=status]')).to_contain_text('no se pudieron autenticar',timeout=30000)
+ assert not p.locator('#draftDialog option').count()
+ assert not issues,issues
+ print('DRAFT OK frase errónea y borrador alterado rechazados')

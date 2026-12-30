@@ -47,3 +47,7 @@ Estudio web, marca simplificada, 40 composiciones, exportación y preparación d
 ## 1.6.0-beta.2 · 29 de diciembre de 2026
 
 Captura manuscrita, archivo cifrado de diseños por versiones y posicionamiento sobre una página PDF. Integración de test_position.py en la compilación de la rama.
+
+## 1.6.0-beta.3
+
+Autoguardado opcional de cambios confirmados en Estudio. Recuperación desde Mis sellos. Control de revisión con transacciones IndexedDB y autenticación del contenido. Los respaldos de Custodia incluyen solo versiones archivadas expresamente.
