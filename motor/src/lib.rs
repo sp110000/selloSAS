@@ -1,5 +1,6 @@
 //! SELLO 1.0 alpha · detached evidence, version 1.
 mod files;
+pub mod inventory;
 pub mod policy;
 pub mod vault;
 #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
@@ -289,6 +290,42 @@ mod tests {
 #[cfg(test)]
 mod regression {
     use super::*;
+    #[test]
+    fn public_inventory() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/inventario");
+        let pins: Value =
+            serde_json::from_str(include_str!("../vectors/inventario/huellas.json")).unwrap();
+        for name in ["Ed25519", "ML-DSA-65"] {
+            let alg = Algorithm::parse(name).unwrap();
+            let pin = pins[name].as_str();
+            let copy = tempfile::tempdir().unwrap();
+            for f in std::fs::read_dir(root.join(name)).unwrap() {
+                let f = f.unwrap();
+                std::fs::copy(f.path(), copy.path().join(f.file_name())).unwrap();
+            }
+            let review = |pin| inventory::review(alg, copy.path(), pin).unwrap();
+            assert_eq!(review(pin).0, 0);
+            assert_eq!(review(None).0, 2);
+            assert_eq!(review(Some("x")).1["conjunto"], "sin evaluar");
+            let (a, b) = (copy.path().join("acta.txt"), copy.path().join("b.txt"));
+            std::fs::rename(&a, &b).unwrap();
+            let (code, v) = review(pin);
+            assert_eq!(
+                (code, &v["renombrados"][0]["inventario"]),
+                (3, &json!("acta.txt"))
+            );
+            std::fs::remove_file(&b).unwrap();
+            let (code, v) = review(pin);
+            assert_eq!((code, &v["faltan"][0]["archivo"]), (3, &json!("acta.txt")));
+            std::fs::write(&a, "otro").unwrap();
+            let (code, v) = review(pin);
+            assert_eq!((code, &v["distintos"][0]), (3, &json!("acta.txt")));
+            let doc = copy.path().join("SELLO-inventario.json");
+            std::fs::write(&doc, "{}").unwrap();
+            let (code, v) = review(pin);
+            assert_eq!((code, &v["conjunto"]), (3, &json!("sin evaluar")));
+        }
+    }
     #[test]
     fn public_v1_files() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors");

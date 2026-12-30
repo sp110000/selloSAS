@@ -33,3 +33,7 @@ PDF.js pdfjs-dist 6.5.438, tesseract.js-core 6.1.2, @tesseract.js-data/spa 1.0.0
 ## 1.6.0-beta.1 · Estudio · 2026-12-29
 
 Se reutilizan qrcode-generator, jsQR y @libpdf/core fijados en web/package-lock.json. Sin CDN. No se modificaron los proveedores criptográficos.
+
+## Motor · inventario
+
+unicode-normalization 0.1.26 y tinyvec 1.13.3, incorporadas para comparar nombres en forma NFC entre plataformas.

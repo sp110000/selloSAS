@@ -21,6 +21,7 @@ Las huellas incluidas sirven solo para reproducir pruebas. Para confiar en un em
 - crear ALG devuelve clave pública, huella y tipo de almacén. Registrar la huella para poder recuperar la clave.
 - firmar ALG HUELLA ARCHIVO EVIDENCIA crea un acompañante nuevo sin sustituir el original. Conservar ambos archivos. Se excluyen rutas y nombre de la cobertura.
 - verificar ALG ARCHIVO EVIDENCIA [HUELLA] requiere una política elegida fuera del archivo. Un valor incorrecto de huella no confirma la clave.
+- inventario ALG CARPETA [HUELLA] comprueba un envío completo con su inventario firmado. Ver [INVENTORY.md](../INVENTORY.md).
 - retirar HUELLA borra localmente la clave privada y puede ser irreversible. No revoca copias, firmas históricas ni la confianza de terceros.
 - ALG admite únicamente Ed25519 o ML-DSA-65. Un modo desconocido, incluido el híbrido, se rechaza.
 
@@ -32,7 +33,7 @@ Las huellas incluidas sirven solo para reproducir pruebas. Para confiar en un em
 | 3 | Evidencia firmada válida y documento distinto. Puede ser un par equivocado. |
 | 4 | Firma inválida, integridad indeterminada. |
 
-No inferir fecha cierta, vigencia, identidad legal, revocación ni veracidad. Tampoco detecta la eliminación completa de un par ni autentica una carpeta.
+No inferir fecha cierta, vigencia, identidad legal, revocación ni veracidad. verificar no detecta la eliminación completa de un par ni autentica una carpeta. Para eso usa inventario.
 
 ## Claves
 

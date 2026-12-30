@@ -74,8 +74,11 @@ fn run() -> Result<u8> {
             ev.as_ref(),
             rest.first().copied(),
         )?,
+        ["inventario", a, folder, rest @ ..] if rest.len() <= 1 => {
+            sello::inventory::review(Algorithm::parse(a)?, folder.as_ref(), rest.first().copied())?
+        }
         _ => bail!(
-            "boveda ALG BOVEDA | sellar/autorizar ALG BOVEDA HUELLA ARCHIVO EVIDENCIA | validar ALG ARCHIVO EVIDENCIA ALG_AUT HUELLA_AUT AMBITO REVISION DIRECTORIO FIRMA | crear ALG | retirar HUELLA | firmar ALG HUELLA ARCHIVO EVIDENCIA | verificar ALG ARCHIVO EVIDENCIA [HUELLA]"
+            "boveda ALG BOVEDA | sellar/autorizar ALG BOVEDA HUELLA ARCHIVO EVIDENCIA | validar ALG ARCHIVO EVIDENCIA ALG_AUT HUELLA_AUT AMBITO REVISION DIRECTORIO FIRMA | crear ALG | retirar HUELLA | firmar ALG HUELLA ARCHIVO EVIDENCIA | verificar ALG ARCHIVO EVIDENCIA [HUELLA] | inventario ALG CARPETA [HUELLA]"
         ),
     };
     println!("{value}");

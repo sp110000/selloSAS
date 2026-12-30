@@ -24,7 +24,21 @@ El conjunto solo se considera completo sin ninguna diferencia y sin firmas indiv
 
 ## Formato sello.inventory.v1
 
-JSON UTF-8 sin espacios con las claves format, ref y files en ese orden. Cada archivo tiene name, size y sha256 en Base64URL, en ese orden. El emisor ordena por nombre. Se rechaza cualquier otra serialización, nombres repetidos sin distinguir mayúsculas ni forma Unicode, rutas y más de 30.000 entradas. La firma es SELLO JWS v1 sin cambios, por lo que la versión nativa también puede verificar la firma del inventario. La versión nativa todavía no compara el conjunto.
+JSON UTF-8 sin espacios con las claves format, ref y files en ese orden. Cada archivo tiene name, size y sha256 en Base64URL, en ese orden. El emisor ordena por nombre. Se rechaza cualquier otra serialización, nombres repetidos sin distinguir mayúsculas ni forma Unicode, rutas y más de 30.000 entradas. La firma es SELLO JWS v1 sin cambios, y hay dos implementaciones independientes, la web y la nativa. Los vectores públicos están en motor/vectors/inventario, firmados con claves descartadas.
+
+## Revisión con la versión nativa
+
+    sello inventario ALG CARPETA [HUELLA]
+
+Revisa los archivos situados directamente en la carpeta junto al inventario y su firma. Una subcarpeta, un enlace u otro objeto no regular cuenta como sin evaluar e impide declarar completo el conjunto. La salida JSON incluye nombres.
+
+| Salida | Significado |
+|---|---|
+| 0 | Conjunto completo y huella confirmada. |
+| 1 | Error de lectura, falta el inventario o su firma, o formato no admitido. |
+| 2 | Conjunto completo con clave sin confirmar, o huella distinta de la indicada y conjunto sin evaluar. |
+| 3 | Conjunto con diferencias, o inventario alterado y conjunto sin evaluar. |
+| 4 | Firma del inventario inválida. |
 
 ## Límites
 

@@ -21,3 +21,5 @@ Rotación autenticada de la clave de distribución en distribution/actualizar.py
 ## 1.6.1 web · preparada, sin publicar
 
 Añade inventario firmado para detectar omisiones en un envío. El dominio sigue sirviendo 1.6.0. La publicación desde main requiere autorización del titular.
+
+El motor nativo incorpora la orden inventario y coincide con la web en los casos de test_inventory.py, ejecutados en Linux.
