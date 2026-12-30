@@ -63,3 +63,7 @@ La continuación de desarrollo tras 1.4 se interpretó como autorización para e
 ## 1.6.0-beta.1 · Estudio · 2026-12-29
 
 Directriz presidencial 004 registrada. Santiago Polo autoriza 1.6 con rediseño y Estudio. Se mantiene el emblema original y sigue pendiente el cierre de distribución.
+
+## 1.6.1 · inventario firmado
+
+El mandato dejaba fuera del MVP la detección de la omisión de un par completo. Se incorpora en 1.6.1 como inventario firmado opcional, que responde a la pregunta del caso inicial sobre qué falta en el envío.

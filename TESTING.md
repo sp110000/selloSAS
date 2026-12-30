@@ -92,3 +92,7 @@ Con el HTML 1.6.0 verificado en web/dist/index.html, Python 3.12, Playwright, cr
 ## Rotación de la clave de distribución · revisión 3
 
 python distribution/test_update.py crea dos identidades efímeras en perfiles separados del navegador desconectado y firma con ellas la rotación. Comprueba firmas intercambiadas, ausentes y documento alterado sin cambios en el estado, rechazo de la clave retirada, de repeticiones y del regreso a la clave anterior, continuidad de la versión máxima, actualización con la clave nueva y reversión posterior. Incluye huellas que empiezan por guion en la línea de comandos.
+
+## Inventario firmado · 1.6.1
+
+python web/test_inventory.py usa dos perfiles desconectados con Ed25519 y ML-DSA-65. Comprueba conjunto completo, omisión del original y del par, archivo alterado, renombrado y ajeno, inventario modificado, sin firma, de otro emisor o firmado con formato inválido, nombres reservados y ausencia de nombres en el informe. SHOTS indica un directorio para capturas.

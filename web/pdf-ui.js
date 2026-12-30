@@ -1,3 +1,4 @@
+import {VERSION} from './version.js'
 import {batchPDF} from './pades-batch.js'
 import {downloadQR} from './qr.js'
 import {reportPDF} from './report.js'
@@ -73,7 +74,7 @@ export function pdfUI({$,btn,box,help,esc,title,tag,line,save,dialog}){
    return reportPDF(workerURL,items,save)
   }
   if(id==='pdfSave')return save(filename,output,'application/pdf')
-  if(id==='pdfReport')return save('SELLO-PAdES.json',JSON.stringify({version:'1.6.0',...report},null,2),'application/json')
+  if(id==='pdfReport')return save('SELLO-PAdES.json',JSON.stringify({version:VERSION,...report},null,2),'application/json')
   if(id==='pdfClear'){clear();for(const x of document.querySelectorAll('.content input')){x.value='';x.checked=false}return}
   if(id!=='pdfRun')return
   const mode=$('#pdfMode').value,file=$('#pdfFile').files[0],ca=$('#ca').files[0]

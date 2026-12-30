@@ -3,17 +3,17 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import argparse
 import hashlib
-from instalar import verify,read
+from instalar import CURRENT,verify,read
 
 root=Path(__file__).resolve().parents[1]
 files=['distribution/instalar.py','distribution/actualizar.py','distribution/LEEME.txt',
        'distribution/ACTUALIZACIONES.md','PADES_BATCH.md','CUSTODY.md','DYNAMIC_FIELDS.md',
-       'SELLO_ESTUDIO.md','SEAL_EXPORT.md','FORENSICS.md']
+       'SELLO_ESTUDIO.md','SEAL_EXPORT.md','FORENSICS.md','INVENTORY.md']
 
 def package(dest):
     data=read(root/'web/dist/index.html')
-    verify(data,'1.6.0')
-    entries={'SELLO_1.6.0.html':data}
+    verify(data,CURRENT)
+    entries={'SELLO_'+CURRENT+'.html':data}
     for src in files:
         entries[Path(src).name]=(root/src).read_bytes()
     with ZipFile(dest,'x') as z:

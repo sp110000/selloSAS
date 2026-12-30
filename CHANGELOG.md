@@ -71,3 +71,7 @@ Nuevo actualizador offline opcional de HTML con manifiesto firmado por el titula
 ## Distribución 1.6.0 revisión 3
 
 actualizar.py incorpora preparar-rotacion y rotar para sustituir la clave de distribución fijada con doble firma, de la identidad actual y de la nueva. Las huellas retiradas no se vuelven a aceptar por rotación. Se conservan la versión máxima y el respaldo. Corregido el rechazo de huellas que empiezan por guion en la línea de comandos. pack.py muestra el SHA-256 del ZIP. Documentada la comprobación del ZIP inicial. HTML 1.6.0 sin cambios.
+
+## 1.6.1 web · preparada, sin publicar
+
+[Inventario firmado](INVENTORY.md) opcional en Proteger y revisión del conjunto en Verificar. Detecta archivos ausentes, alterados, ajenos y renombrados. Formato SELLO JWS v1 y motor sin cambios. El instalador reconoce 1.6.1 y conserva la reversión a 1.6.0. confiar admite cualquier versión estable reconocida.

@@ -17,3 +17,7 @@ Ensayo de firma en el navegador, comprobación, alteración, rechazo de emisor, 
 ## Distribución R3 · HTML 1.6.0 sin cambios
 
 Rotación autenticada de la clave de distribución en distribution/actualizar.py y corrección de huellas con guion inicial. Ensayada en Linux local con Chromium. Falta ejecutar la matriz de portable.yml en Windows y macOS, que ahora también se activa con cambios en distribution. No se generó ni registró una identidad oficial. No se modificó producción.
+
+## 1.6.1 web · preparada, sin publicar
+
+Añade inventario firmado para detectar omisiones en un envío. El dominio sigue sirviendo 1.6.0. La publicación desde main requiere autorización del titular.

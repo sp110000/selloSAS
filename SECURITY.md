@@ -88,3 +88,7 @@ El canal sello.web.stable.v1 admite únicamente manifiestos de versión estable 
 ## Rotación del canal de actualización
 
 La rotación sello.web.rotation.v1 vincula la huella fijada con la nueva y exige evidencia SELLO v1 de ambas claves. La primera autoriza el relevo y la segunda demuestra posesión. El cambio de estado es una sola sustitución atómica. La lista local de huellas retiradas impide repetir rotaciones antiguas. No protege frente a una clave actual robada ni recupera una clave perdida. No hay revocación remota. Esos casos requieren volver a fijar la confianza por un canal independiente.
+
+## Inventario de envío
+
+El contenido del inventario solo se interpreta después de validar firma, bytes y, si se indicó, huella del emisor. La serialización debe ser canónica. Una evidencia individual inválida o de otra clave impide declarar completo el conjunto. No hay protección frente a la retirada del propio inventario ni frente a la repetición de uno anterior. Ver INVENTORY.md.

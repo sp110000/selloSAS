@@ -51,6 +51,7 @@ jobs:
       - run: python -m pip install playwright==1.56.0 cryptography
       - run: python -m playwright install chromium --only-shell
       - run: python distribution/test_update.py
+      - run: python web/test_inventory.py
       - run: python web/test_session.py
       - run: python web/test_drafts.py
       - run: python web/test_custody.py

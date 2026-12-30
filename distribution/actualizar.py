@@ -9,10 +9,9 @@ from pathlib import Path
 import re
 import sys
 
-from instalar import HASHES, read, replace, verify
+from instalar import read, replace, verify
 
 PRODUCT = 'sello.web.stable.v1'
-BASE = '1.6.0'
 ROTATION = 'sello.web.rotation.v1'
 
 
@@ -125,9 +124,10 @@ def run(folder, command, arg=None):
         digest = sha(current).hex()
         if command == 'confiar':
             require(not state.exists(), 'Ya hay una huella fijada. No se reemplazará.')
-            verify(current, BASE)
+            base = verify(current)
+            version(base)
             decode(arg, 32)
-            replace(state, wire(dict(pin=arg, highest=BASE, current=[BASE, digest])))
+            replace(state, wire(dict(pin=arg, highest=base, current=[base, digest])))
             return 'Huella fijada · ' + arg
         require(state.is_file(), 'Primero registra una huella confirmada por otro canal.')
         info = json.loads(read(state))

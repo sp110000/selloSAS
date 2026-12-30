@@ -4,6 +4,8 @@
 
 En [Custodia](CUSTODY.md) puedes cifrar archivos, conservar versiones y recuperar un respaldo en otro perfil. El registro firmado se puede revisar por separado.
 
+Con el [inventario firmado](INVENTORY.md), preparado en 1.6.1 y aún sin publicar, el receptor puede comprobar si falta, sobra o cambió algún archivo de un envío.
+
 En [Forense](FORENSICS.md) puedes comparar dos versiones, revisar mapas y localizar diferencias de texto con OCR español opcional. En Verificar puedes comprobar un PDF, cotejar una firma separada, leer un QR de SELLO y descargar informes PDF o JSON. Versión pública de evaluación. Usar muestras y claves desechables. Firma PDF permite integrar PAdES B-B con un certificado PKCS#12. Firma separada con Ed25519 o ML-DSA-65. La versión nativa es 1.0.0-beta.1. Las dos versiones leen evidencias SELLO JWS v1.
 
 **Recomendación** — validar un piloto de intercambio de expedientes entre dos equipos aislados. El emisor conserva los originales. El receptor recibe archivos y evidencias separadas, y coteja la clave por un canal independiente. Un resultado favorable se limita a los bytes y a la política de confianza indicada.

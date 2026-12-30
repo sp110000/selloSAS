@@ -5,7 +5,9 @@ import os
 from pathlib import Path
 import tempfile
 
+CURRENT = '1.6.1'
 HASHES = {
+    '1.6.1':'e44f18d71bb5a2334a12ab2b17d7a0055b7dd83563e363946e29df6d97d23709',
     '1.6.0':'ccd0f52cb5d6d37638753a1fae0bf411e3aaeb9bb7c0e3362d43ac6dd679bc69',
     'beta3':'3c88f36d75a3c314b2fb1e46f8873689e888a458d8494f19b95c52b279597891',
     'beta4':'c2de41c743db084e3d8c55438724bb0e646ae97af98a0b8b8e526b3ef400f620',
@@ -68,9 +70,9 @@ def main():
     parser.add_argument('--volver',choices=HASHES)
     args=parser.parse_args()
     source=(args.carpeta/('SELLO-'+args.volver+'.html') if args.volver
-            else Path(__file__).with_name('SELLO_1.6.0.html'))
+            else Path(__file__).with_name('SELLO_'+CURRENT+'.html'))
     try:
-        print('Abre en el navegador',install(args.carpeta,source,args.volver or '1.6.0'))
+        print('Abre en el navegador',install(args.carpeta,source,args.volver or CURRENT))
     except (ValueError,OSError) as e:
         parser.error(str(e))
 

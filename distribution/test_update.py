@@ -5,7 +5,7 @@ from unittest.mock import patch
 from playwright.sync_api import sync_playwright,expect
 import os,secrets
 import actualizar as updater
-from instalar import install
+from instalar import CURRENT,install
 
 def rejects(call):
     try:
@@ -20,12 +20,12 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     pkg=Path(tmp)/'package'
     pkg.mkdir()
     source=Path(__file__).resolve().parents[1]/'web/dist/index.html'
-    current=install(folder,source,'1.6.0')
+    current=install(folder,source,CURRENT)
     original=current.read_bytes()
     target=pkg/'SELLO.html'
     data=original+b'\n<!-- local integration test -->'
     target.write_bytes(data)
-    raw=updater.manifest('1.6.1',data)
+    raw=updater.manifest('1.7.1',data)
     manifest=pkg/'release.json'
     manifest.write_bytes(raw)
     sig=pkg/'release.json.sello.jws'
@@ -79,7 +79,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     future.mkdir()
     newer=original+b'\n<!-- signed by the next identity -->'
     (future/'SELLO.html').write_bytes(newer)
-    (future/'release.json').write_bytes(updater.manifest('1.6.2',newer))
+    (future/'release.json').write_bytes(updater.manifest('1.7.2',newer))
     sign(future/'release.json',future/'release.json.sello.jws')
     p=first
     sign(turn/'rotation.json',turn/'rotation.actual.jws')
@@ -87,14 +87,14 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     later=Path(tmp)/'later'
     later.mkdir()
     (later/'SELLO.html').write_bytes(newer)
-    (later/'release.json').write_bytes(updater.manifest('1.6.2',newer))
+    (later/'release.json').write_bytes(updater.manifest('1.7.2',newer))
     sign(later/'release.json',later/'release.json.sello.jws')
     assert not issues,issues
     browser.close()
     def run(cmd,arg=pkg):return updater.run(folder,cmd,arg)
     run('confiar',pin)
     rejects(lambda:run('confiar',pin))
-    rejects(lambda:install(folder,source,'1.6.0'))
+    rejects(lambda:install(folder,source,CURRENT))
     evidence=sig.read_bytes()
     rejects(lambda:updater.validate(raw,evidence,data,updater.encode(os.urandom(32))))
     sig.write_bytes(evidence[:-4]+(b'A' if evidence[-4]!=65 else b'B')+evidence[-3:])
@@ -106,7 +106,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     target.write_bytes(data+b'!')
     rejects(lambda:run('aplicar'))
     target.write_bytes(data)
-    assert '1.6.1' in run('comprobar')
+    assert '1.7.1' in run('comprobar')
     assert current.read_bytes()==original
     real=updater.replace
     def failure(path,content):
@@ -119,7 +119,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
         except OSError:pass
         else:raise AssertionError()
     assert current.read_bytes()==original
-    assert 'Activa 1.6.0' in run('estado')
+    assert 'Activa '+CURRENT in run('estado')
     def interrupt(path,content):
         real(path,content)
         if path==current:raise Interrupted()
@@ -128,7 +128,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
         try:run('aplicar')
         except Interrupted:pass
         else:raise AssertionError()
-    assert current.read_bytes()==data and 'Activa 1.6.1' in run('estado')
+    assert current.read_bytes()==data and 'Activa 1.7.1' in run('estado')
     rejects(lambda:run('aplicar'))
     run('volver')
     assert current.read_bytes()==original
@@ -156,7 +156,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     rejects(lambda:run('rotar',turn))
     rejects(lambda:run('rotar',back))
     status=run('estado')
-    assert next_pin in status and 'Activa 1.6.0' in status and 'Máxima 1.6.1' in status
+    assert next_pin in status and 'Activa '+CURRENT in status and 'Máxima 1.7.1' in status
     rejects(lambda:run('aplicar'))
     rejects(lambda:run('aplicar',later))
     assert current.read_bytes()==original
@@ -168,7 +168,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     # Fingerprints that start with a dash must survive the command line.
     dash='-'+'A'*42
     cli=Path(tmp)/'cli'
-    install(cli,source,'1.6.0')
+    install(cli,source,CURRENT)
     updater.main(['--carpeta',str(cli),'confiar',dash])
     assert dash in updater.run(cli,'estado')
     updater.main(['preparar-rotacion',str(cli),dash,pin])

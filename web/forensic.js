@@ -1,3 +1,4 @@
+import {VERSION} from './version.js'
 import {sha256} from '@noble/hashes/sha2.js'
 import {diffWordsWithSpace} from 'diff'
 const hex=b=>Array.from(b,c=>c.toString(16).padStart(2,'0')).join('')
@@ -179,6 +180,6 @@ export class Investigation {
  }
  summary(){
   const omit=page=>{if(page){const {id,text,...rest}=page;return {...rest,n:page.n+1}}}
-  return {version:'1.6.0',files:this.sources.map(s=>s.info),ocr:this.withOCR,rows:this.rows.map(({a,b,...rest})=>({...rest,a:omit(a),b:omit(b)}))}
+  return {version:VERSION,files:this.sources.map(s=>s.info),ocr:this.withOCR,rows:this.rows.map(({a,b,...rest})=>({...rest,a:omit(a),b:omit(b)}))}
  }
 }
