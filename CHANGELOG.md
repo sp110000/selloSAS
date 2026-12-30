@@ -78,4 +78,4 @@ actualizar.py incorpora preparar-rotacion y rotar para sustituir la clave de dis
 
 ## Motor nativo · orden inventario
 
-sello inventario revisa una carpeta recibida contra su inventario firmado, con el mismo formato que la web 1.6.1. Nueva dependencia unicode-normalization, MIT o Apache-2.0. Vectores públicos en motor/vectors/inventario.
+sello inventario revisa una carpeta recibida contra su inventario firmado, con el mismo formato que la web 1.6.1. Nueva dependencia unicode-normalization, (MIT o Apache-2.0) y Unicode-3.0. Vectores públicos en motor/vectors/inventario.

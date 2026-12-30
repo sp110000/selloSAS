@@ -33,3 +33,7 @@ Ejecutar python web/batch.py con Playwright y CHROMIUM apuntando al navegador. U
 | ML-DSA-65 | 10.000 | 160,15 s | 82.586.802 |
 
 Ambos informes contienen 10.000 registros firmados, cada uno con la huella de clave esperada y un resumen de archivo distinto. Los ZIP pasaron CRC e inventario completo. No se hizo verificación independiente individual de estas 20.000 evidencias. No equivale a un ensayo con expedientes reales, disco físico, carga multiusuario, percentiles o rendimiento garantizado. El ZIP se construye en memoria.
+
+## Inventario firmado · 1.6.1
+
+Una sola medición en contenedor Linux de 4 núcleos, 3.000 archivos de texto pequeños y Ed25519. Firma con inventario 9,4 s. Revisión web con un archivo omitido 3,9 s, detectado como 2.999 de 3.000. Revisión nativa del conjunto completo con todas las evidencias 0,56 s. No representa el equipo del usuario ni archivos grandes.

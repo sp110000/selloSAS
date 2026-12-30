@@ -36,4 +36,4 @@ Se reutilizan qrcode-generator, jsQR y @libpdf/core fijados en web/package-lock.
 
 ## Motor · inventario
 
-unicode-normalization 0.1.26 y tinyvec 1.13.3, incorporadas para comparar nombres en forma NFC entre plataformas.
+unicode-normalization 0.1.26 y tinyvec 1.13.3, incorporadas para comparar nombres en forma NFC entre plataformas. Licencias (MIT o Apache-2.0) y Unicode-3.0 la primera, y Zlib, Apache-2.0 o MIT la segunda. Incluir sus avisos al distribuir el ejecutable.
