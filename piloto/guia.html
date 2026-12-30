@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>SELLO · Piloto de Gobierno</title>
+<style>@page{size:A4;margin:17mm 18mm}body{font:10.5pt/1.5 Inter,"Liberation Sans",Arial,sans-serif;color:#12263a;margin:0}h1{font-size:24pt;font-weight:500;margin:0 0 4pt}h2{font-size:14pt;margin:17pt 0 5pt;break-after:avoid}p{margin:5pt 0}ol,ul{margin:5pt 0;padding-left:18pt}li{margin:3pt 0}b{font-weight:600}table{width:100%;border-collapse:collapse;margin:8pt 0}td,th{border:1px solid #cdd6df;padding:5pt 7pt;text-align:left;vertical-align:top}th{background:#f2f5f8}.aviso{border-left:4px solid #ff6b16;background:#fff6ef;padding:7pt 10pt;margin:9pt 0}.ok{border-left:4px solid #1b7f5c;background:#eef8f3;padding:6pt 10pt;margin:7pt 0;break-inside:avoid}figure{margin:9pt 0;break-inside:avoid}figure img{width:100%;box-sizing:border-box;border:1px solid #cdd6df;border-radius:5pt}figcaption{font-size:9pt;color:#51606f}.sub{color:#51606f}</style>
+<h1>Piloto de Gobierno</h1><p class="sub">SELLO {{VERSION}} · Tres personas · Documentos ficticios</p>
+<p>Van a comprobar si tres personas pueden aprobar un documento con SELLO sin ayuda de nadie. Se evalúa la herramienta, no a las personas. Si algo no se entiende, ese es el resultado que buscamos.</p>
+<p class="aviso"><b>Usa solo los documentos de la carpeta ejemplos.</b> SELLO no ha pasado todavía una revisión de seguridad externa. No uses expedientes, datos personales ni historias clínicas.</p>
+<h2>Antes de empezar</h2>
+<table><tr><th>Persona</th><th>Papel</th><th>Qué hace</th></tr><tr><td><b>A</b></td><td>Autoridad</td><td>Define quién aprueba y comprueba el resultado</td></tr><tr><td><b>B</b></td><td>Revisión</td><td>Revisa la solicitud</td></tr><tr><td><b>C</b></td><td>Firma</td><td>Da la aprobación final</td></tr></table>
+<ul><li>Un equipo por persona, con Chrome o Edge actualizado. No uses ventanas privadas.</li><li>Abran <b>https://sello.historiasclinicas.net</b>.</li><li>Una carpeta compartida, un correo o una memoria USB para intercambiar archivos. SELLO no los envía.</li><li>Alguien que observe y rellene <b>OBSERVACIONES.csv</b> sin dar pistas.</li></ul>
+<h2>1. Cada persona crea su clave</h2>
+<ol><li>Abre <b>Identidad</b>.</li><li>Escribe una frase de al menos 16 caracteres, repítela y pulsa <b>Crear clave</b>. Recuérdala: no se puede recuperar.</li><li>B y C envían a A su huella, el código de 43 caracteres que aparece junto a su clave.</li><li>A llama a B y a C y comprueba que la huella recibida es la suya.</li></ol>
+<h2>2. A prepara y firma la regla</h2>
+<ol><li>Abre <b>Gobierno</b> y pulsa <b>Preparar una regla</b>.</li><li>En <b>Dependencia o trámite</b> escribe Compras.</li><li>Añade a B con el rol Revisión y a C con el rol Firma. Pega la huella de cada uno y pulsa <b>Añadir responsable</b>.</li><li>Pulsa <b>Descargar regla</b>.</li><li>Abre <b>Proteger</b>, selecciona el archivo SELLO-regla.json, escribe tu frase y pulsa <b>Firmar archivos</b>. Después pulsa <b>Descargar firma</b>.</li><li>Envía a B y a C los dos archivos, SELLO-regla.json y SELLO-regla.json.sello.jws. Diles tu huella por teléfono o en persona.</li></ol>
+<figure><img src="{{regla}}"><figcaption>La regla con sus dos responsables.</figcaption></figure>
+<h2>3. B y C aprueban</h2>
+<ol><li>Abre <b>Gobierno</b>. En <b>Regla y firma</b> selecciona los dos archivos a la vez.</li><li>Escribe la <b>Huella de la autoridad</b> y pulsa <b>Comprobar regla</b>.</li><li>Lee <b>solicitud.txt</b>. Después selecciónalo en <b>Emitir mi decisión</b>.</li><li>Deja la decisión en <b>Aprobar</b>, escribe tu frase y pulsa <b>Firmar decisión</b>.</li><li>Envía a A el archivo descargado, terminado en .sello-acto.</li></ol>
+<figure><img src="{{decision}}"><figcaption>La decisión de B, antes de firmarla.</figcaption></figure>
+<h2>4. A comprueba el resultado</h2>
+<ol><li>Abre <b>Gobierno</b> y carga la regla igual que en el paso 3, con tu propia huella.</li><li>En <b>Comprobar un expediente</b> selecciona <b>solicitud.txt</b> y solo la decisión de B. Pulsa <b>Comprobar aprobaciones</b>.</li></ol>
+<p class="ok">Debe decir <b>Faltan decisiones</b>.</p>
+<p>Repítelo con las decisiones de B y de C a la vez.</p>
+<p class="ok">Debe decir <b>Aprobado según la regla</b>.</p>
+<figure><img src="{{aprobado}}"><figcaption>El resultado con las dos aprobaciones.</figcaption></figure>
+<h2>5. Alguien cambia el documento</h2>
+<p>A repite la comprobación con <b>solicitud-alterada.txt</b> y las mismas dos decisiones. Es la misma solicitud con otra cifra.</p>
+<p class="ok">Debe decir <b>Faltan decisiones</b>, y cada decisión debe indicar <b>Corresponde a otro documento</b>.</p>
+<h2>6. C rechaza</h2>
+<p>B aprueba <b>solicitud-2.txt</b>. C elige <b>Rechazar</b> y escribe el motivo en <b>Observación</b>. A comprueba las dos decisiones.</p>
+<p class="ok">Debe decir <b>Rechazado</b>. Una aprobación no compensa un rechazo.</p>
+<p>Al terminar, avisen a quien observa.</p>
+<h1 style="break-before:page">Hoja de quien observa</h1><p class="sub">No la entregues a los participantes. Contiene respuestas.</p>
+<h2>Durante la prueba</h2>
+<p>Anota cada paso en OBSERVACIONES.csv. Si alguien se atasca más de cinco minutos, ayúdale y escribe que no lo logró sin ayuda.</p>
+<h2>Al terminar</h2>
+<p>Pregunta a cada persona, por separado:</p>
+<ol><li>Con tus palabras, ¿qué demuestra el resultado Aprobado según la regla?</li><li>¿Para qué sirvió llamar por teléfono para confirmar la huella?</li><li>Si alguien ocultara un rechazo, ¿lo mostraría SELLO?</li><li>¿Qué paso habrías abandonado si nadie te estuviera mirando?</li></ol>
+<p>La respuesta correcta a la tercera es <b>no</b>. SELLO solo ve las decisiones que recibe. Si alguien cree lo contrario, anótalo, porque la pantalla debe explicarlo mejor.</p>
+<h2>Cuándo consideramos que funciona</h2>
+<table><tr><th>Objetivo propuesto</th><th>Qué significa si no se cumple</th></tr><tr><td>Las tres personas completan los pasos 1 a 4 sin ayuda</td><td>Hay que simplificar el recorrido</td></tr><tr><td>Los pasos 4, 5 y 6 muestran el resultado indicado</td><td>Posible fallo. Conserva los archivos y avisa</td></tr><tr><td>Las tres saben que un rechazo oculto no aparece</td><td>Hay que cambiar el aviso</td></tr></table>
+<p>Envía OBSERVACIONES.csv y las respuestas. No envíes frases ni copias de claves.</p>
+</html>

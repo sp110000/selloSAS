@@ -1,0 +1,7 @@
+DOCUMENTO DE PRUEBA · SIN VALOR
+
+Solicitud de compra 001
+Dependencia: Oficina de ejemplo
+
+Se solicita comprar 10 sillas de oficina por un total de 1.500.000 pesos.
+Todas las personas y cifras de este documento son ficticias.

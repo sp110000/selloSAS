@@ -103,3 +103,7 @@ Auditoría de continuidad en Custodia. El control de una auditoría anterior dem
 ## Motor nativo · API local
 
 [sello api](LOCAL_API.md) comprueba firmas, inventarios y aprobaciones para otros programas del equipo, sin red ni claves privadas.
+
+## Piloto de Gobierno
+
+[Guía para tres personas](piloto/LEEME.md), comprobada con un recorrido automático. Pendiente de ejecutar con personas.
