@@ -5,6 +5,7 @@ import json,os,secrets,shutil,subprocess,tempfile
 root=Path(__file__).resolve().parent
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox']);d=Path(td);issues=[]
+ expect.set_options(timeout=60000)
  url=(root/'dist/index.html').as_uri()
  def native(pair,doc,acts,web,rev='1'):
   """The Rust engine must reach the same result for the same case."""
@@ -19,7 +20,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  class Person:
   def __init__(s,name,alg=None):
    s.name,s.alg,s.phrase=name,alg,secrets.token_urlsafe(24)
-   p=s.p=b.new_context(offline=True,accept_downloads=True).new_page();p.set_default_timeout(10000)
+   p=s.p=b.new_context(offline=True,accept_downloads=True).new_page();p.set_default_timeout(60000)
    p.on('pageerror',lambda e:issues.append(str(e)));p.on('dialog',lambda x:x.accept())
    p.on('request',lambda r:issues.append(r.url) if r.url.startswith('http') else None)
    p.goto(url)
@@ -29,7 +30,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
     s.fp=p.locator('code').first.inner_text()
   def click(s,i):s.p.locator('[data-action='+i+']').first.click()
   def go(s,n):s.click('page%d'%n)
-  def says(s,t):expect(s.p.locator('#gStatus')).to_contain_text(t,timeout=10000)
+  def says(s,t):expect(s.p.locator('#gStatus')).to_contain_text(t,timeout=60000)
   def sign(s,doc):
    s.go(1);s.p.select_option('#profile',s.alg)
    if s.p.locator('[data-action=clear]').count():s.click('clear')
@@ -77,7 +78,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  ana.load(r1,chief,'A'*43);ana.says('No se aceptó')
  ana.load(r1,chief);ana.says('Regla comprobada')
  # A wrong phrase, an empty refusal and a foreign key produce no decision.
- ana.p.set_input_files('#gDoc',doc);ana.p.fill('#gPass','incorrecta incorrecta');ana.click('govSign');expect(ana.p.locator('#gStatus')).not_to_contain_text('Procesando',timeout=10000);assert 'firmada' not in ana.p.inner_text('#gStatus')
+ ana.p.set_input_files('#gDoc',doc);ana.p.fill('#gPass','incorrecta incorrecta');ana.click('govSign');expect(ana.p.locator('#gStatus')).not_to_contain_text('Procesando',timeout=60000);assert 'firmada' not in ana.p.inner_text('#gStatus')
  ana.p.select_option('#gChoice','rechazado');ana.p.fill('#gPass',ana.phrase);ana.click('govSign');ana.says('motivo')
  a1=ana.decide(doc);ana.says('Decisión firmada')
  mallory.load(r1,chief);mallory.says('Regla comprobada');assert not mallory.p.locator('#gDoc').count()

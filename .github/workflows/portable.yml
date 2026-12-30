@@ -2,7 +2,7 @@ name: SELLO · compatibilidad de la distribución
 on:
   push:
     branches: [selloSAS]
-    paths: [".github/workflows/portable.yml", "web/release.sha256", "distribution/**"]
+    paths: [".github/workflows/portable.yml", "web/release.sha256", "web/test_*.py", "distribution/**"]
 permissions:
   contents: read
 jobs:
