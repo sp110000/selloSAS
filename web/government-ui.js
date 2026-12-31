@@ -1,4 +1,4 @@
-import {ruleName,buildRule,readRule,expired,buildAct,buildActFile,readActFile,evaluate,acceptRule} from './government.js'
+import {ruleName,buildRule,readRule,buildRuleFile,readRuleFile,expired,buildAct,buildActFile,readActFile,evaluate,acceptRule} from './government.js'
 import {issuers,judge} from './trust.js'
 import {VERSION} from './version.js'
 
@@ -11,18 +11,21 @@ export function createGovernment({$,esc,box,btn,help,line,tag,save,workerURL,ide
  const pick=(id,label,options,value)=>'<label>'+label+'<select id="g'+id+'">'+options.map(([v,t])=>'<option value="'+esc(v)+'" '+(v===value?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
  const roles=()=>[...new Set(draft.members.map(m=>m.role))]
  function builder(){
+  const own=algs.map(identity).filter(Boolean)
   return box('<h2>Preparar una regla</h2>'+help('La autoridad define quién revisa y quién firma. Cada persona tiene una sola clave y un solo rol, así nadie cuenta dos veces. Pide a cada responsable su huella y confírmala por otra vía.')+
    '<div class="modes">'+input('Scope','Dependencia o trámite','text','maxlength="120" value="'+esc(draft.scope)+'"')+input('Rev','Revisión','number','min="1" max="1000000" value="'+draft.revision+'"')+input('Until','Vence · opcional (UTC)','date','value="'+esc(draft.until)+'"')+'</div>')+
    box('<h2>Responsables</h2><div class="modes">'+input('Name','Nombre','text','maxlength="80"')+input('Role','Rol','text','maxlength="60" placeholder="Revisión, Firma" list="gRoles"')+'<datalist id="gRoles">'+roles().map(r=>'<option value="'+esc(r)+'">').join('')+'</datalist></div>'+
    pick('Alg','Perfil de su clave',[[algs[0],'Estándar · Ed25519'],[algs[1],'Poscuántico · ML-DSA-65']])+input('Fp','Huella pública')+btn('govAdd','Añadir responsable',5)+
    draft.members.map((m,i)=>'<div class="section">'+line('<div><h3>'+esc(m.name)+'</h3><p>'+esc(m.role)+' · '+esc(m.alg)+'</p><code>'+esc(m.fp)+'</code></div>',btn('govDrop'+i,'Quitar',null,'link'))+'</div>').join('')+
    (roles().length?'<div class="section"><h3>Decisiones necesarias por rol</h3><div class="modes">'+roles().map((r,i)=>'<label>'+esc(r)+'<input class="gNeed" data-role="'+esc(r)+'" type="number" min="1" value="'+(draft.need[r]||1)+'"></label>').join('')+'</div></div>':''))+
-   '<div class="actions left">'+btn('govSave','Descargar regla',12,'btn')+'</div>'+help('Después firma '+ruleName+' en Proteger con la clave de la autoridad. Entrega la regla y su .jws a los responsables, y comunica la huella de la autoridad por otra vía.')
+   box('<h2>Firmar como autoridad</h2>'+(own.length?help('Obtienes un solo archivo .sello-regla para entregar a los responsables. Comunícales tu huella por otra vía. Una regla firmada no se corrige: se firma una revisión mayor.')+
+   pick('Key','Clave de la autoridad',own.map(k=>[k.alg,k.alg+' · '+k.fp.slice(0,8)+'…']))+input('RulePass','Frase de protección de tu clave','password')+btn('govRule','Firmar regla',1,'btn')
+   :help('No hay ninguna clave activa en este navegador. Crea la tuya en Identidad. La regla que estás preparando se conserva mientras no cierres SELLO.'))+
+   '<details><summary>Firmar en otro equipo</summary>'+help('Descarga '+ruleName+' y fírmalo en Proteger donde esté la clave de la autoridad. Entrega la regla junto a su .jws.')+btn('govSave','Descargar sin firmar',12)+'</details>')
  }
  function loader(){
-  return box('<h2>Cargar la regla</h2>'+help('Selecciona la regla y su firma. Si la autoridad ya está en tus emisores de confianza, puedes dejar la huella en blanco.')+
-   pick('AuthAlg','Perfil de la autoridad',[[algs[0],'Estándar · Ed25519'],[algs[1],'Poscuántico · ML-DSA-65']])+
-   input('Rule','Regla y firma','file','accept=".json,.jws" multiple')+input('Auth','Huella de la autoridad')+btn('govLoad','Comprobar regla',2,'btn'))
+  return box('<h2>Cargar la regla</h2>'+help('Selecciona el archivo .sello-regla que te entregó la autoridad, o la regla .json junto a su .jws. Si la autoridad ya está en tus emisores de confianza, puedes dejar la huella en blanco.')+
+   input('Rule','Regla firmada','file','accept=".sello-regla,.json,.jws" multiple')+input('Auth','Huella de la autoridad')+btn('govLoad','Comprobar regla',2,'btn'))
  }
  function summary(){
   const r=rule.data
@@ -31,6 +34,7 @@ export function createGovernment({$,esc,box,btn,help,line,tag,save,workerURL,ide
    r.roles.map(x=>'<p><b>'+esc(x.name)+'</b> · '+x.need+' de '+r.members.filter(m=>m.role===x.name).length+' · '+r.members.filter(m=>m.role===x.name).map(m=>esc(m.name)).join(', ')+'</p>').join('')+
    '<div class="actions left">'+btn('govNext','Preparar nueva revisión',null,'link')+btn('govClose','Usar otra regla',null,'link')+'</div>')
  }
+ const draftRule=()=>buildRule({...draft,roles:roles().map(name=>({name,need:draft.need[name]||1}))})
  const mine=()=>rule.data.members.map(m=>({...m,key:identity(m.alg)})).filter(m=>m.key?.fp===m.fp)
  function decide(){
   const own=mine()
@@ -51,7 +55,7 @@ export function createGovernment({$,esc,box,btn,help,line,tag,save,workerURL,ide
  const view=()=>'<h1>Gobierno</h1><p>Aprobaciones con roles separados, sin servidor · Piloto</p><div id="government">'+body()+'</div>'
  function status(msg){const n=$('#gStatus');if(n){n.textContent=msg;if(msg)n.scrollIntoView({block:'nearest'})}}
  function paint(msg=''){if($('#government')){$('#government').innerHTML=body();status(msg)}}
- function leave(){epoch++;worker?.terminate();worker=null;busy=false;rule=result=null;mode='Use'}
+ function leave(){keep();epoch++;worker?.terminate();worker=null;busy=false;rule=result=null;mode='Use'}
  function keep(){
   if(!$('#gScope'))return
   draft.scope=$('#gScope').value.trim();draft.revision=Number($('#gRev').value);draft.until=$('#gUntil').value
@@ -64,15 +68,37 @@ export function createGovernment({$,esc,box,btn,help,line,tag,save,workerURL,ide
  })}
  const fileOf=id=>$('#g'+id).files[0]||(()=>{throw Error('Selecciona el documento.')})()
  async function load(){
-  const list=Array.from($('#gRule').files),doc=list.find(f=>/\.json$/i.test(f.name)),ev=list.find(f=>/\.jws$/i.test(f.name)),pin=$('#gAuth').value.trim(),alg=$('#gAuthAlg').value
-  if(list.length!==2||!doc||!ev)throw Error('Selecciona la regla .json y su firma .jws.')
+  const list=Array.from($('#gRule').files),pin=$('#gAuth').value.trim(),find=x=>list.find(f=>f.name.toLowerCase().endsWith(x))
+  const pack=find('.sello-regla'),doc=find('.json'),ev=find('.jws')
+  if(!(list.length===1&&pack)&&!(list.length===2&&doc&&ev))throw Error('Selecciona un archivo .sello-regla, o la regla .json y su firma .jws.')
   if(pin&&!/^[\w-]{43}$/.test(pin))throw Error('Revisa los 43 caracteres de la huella.')
-  if(doc.size>262144)throw Error('Regla demasiado grande.')
-  const r=judge(await ask({op:'verify',file:doc,ev,alg,pin}),issuers(),pin)
+  if((pack||doc).size>(pack?1048576:262144)||(ev?.size>16384))throw Error('Regla demasiado grande.')
+  const {raw,jws}=pack?readRuleFile(await pack.text()):{raw:await doc.text(),jws:(await ev.text()).trim()}
+  let alg
+  // Only a hint to choose the verifier. The key is bound by its fingerprint.
+  try{alg=JSON.parse(atob(jws.split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).alg}catch{}
+  if(!algs.includes(alg))throw Error('La firma de la regla es incompatible.')
+  const r=judge(await ask({op:'verify',file:pack?new Blob([raw]):doc,ev:new Blob([jws]),alg,pin}),issuers(),pin)
   if(!r.valid||!r.bytesMatch||!r.known)throw Error('No se aceptó la regla. '+r.status+'.')
-  const data=readRule(await doc.text())
+  const data=readRule(raw)
   await acceptRule(r.fp,data,r.hash)
   return ()=>{rule={data,hash:r.hash,fp:r.fp,issuer:r.emisor};result=null;return 'Regla comprobada.'}
+ }
+ async function signRule(){
+  const key=identity($('#gKey').value),pass=$('#gRulePass').value
+  $('#gRulePass').value=''
+  if(!key)throw Error('Tu clave cambió. Vuelve a abrir Gobierno.')
+  const raw=draftRule(),data=readRule(raw)
+  if(expired(data))throw Error('La fecha de vencimiento ya pasó.')
+  await ask({op:'unlock',password:pass,alg:key.alg,vault:key})
+  const {jws,fp,hash}=await ask({op:'sign',file:new Blob([raw]),alg:key.alg})
+  if(fp!==key.fp)throw Error('Tu clave cambió. Vuelve a abrir Gobierno.')
+  await acceptRule(fp,data,hash,true)
+  return ()=>{
+   save('SELLO-revision-'+data.revision+'.sello-regla',buildRuleFile(raw,jws),'application/json')
+   rule={data,hash,fp,issuer:''};result=null;mode='Use'
+   return 'Regla firmada y cargada. Entrega el archivo .sello-regla y comunica tu huella por otra vía.'
+  }
  }
  async function sign(){
   const me=mine().find(m=>m.fp===$('#gMe').value),doc=fileOf('Doc'),pass=$('#gPass').value
@@ -130,11 +156,10 @@ export function createGovernment({$,esc,box,btn,help,line,tag,save,workerURL,ide
    }
    if(id.startsWith('Drop')){draft.members.splice(Number(id.slice(4)),1);return paint()}
    if(id==='Save'){
-    const raw=buildRule({...draft,roles:roles().map(name=>({name,need:draft.need[name]||1}))})
-    save(ruleName,raw,'application/json');return status('Regla descargada. Falta la firma de la autoridad en Proteger.')
+    save(ruleName,draftRule(),'application/json');return status('Regla descargada. Falta la firma de la autoridad en Proteger.')
    }
    if(id==='Report')return save('SELLO-aprobacion.json',JSON.stringify({version:VERSION,estado:result.state,dependencia:rule.data.scope,revision:rule.data.revision,regla:rule.hash,autoridad:rule.fp,reglaVencida:result.expired,documento:result.document,roles:result.roles.map(r=>({rol:r.role,necesarias:r.need,aprobaron:r.approved,rechazaron:r.refused,pendientes:r.waiting})),decisiones:result.acts.map(({file,...a},i)=>({orden:i+1,...a})),informeFirmado:false,identidad:'sin acreditar',tiempo:'declarado'},null,2),'application/json')
-   const run={Load:load,Sign:sign,Check:verify}[id]
+   const run={Load:load,Rule:signRule,Sign:sign,Check:verify}[id]
    if(!run)return
    const start=epoch
    busy=true;status('Procesando en este equipo…');worker=new Worker(workerURL)

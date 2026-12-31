@@ -54,6 +54,14 @@ struct ActFile {
     jws: String,
 }
 
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RuleFile {
+    format: String,
+    rule: String,
+    jws: String,
+}
+
 fn text(s: &str, max: usize) -> bool {
     let blank = |c: char| (c.is_whitespace() && c != '\u{85}') || c == '\u{feff}';
     !s.is_empty()
@@ -195,22 +203,28 @@ pub struct Authority<'a> {
 }
 
 /// Exit codes: 0 approved under a rule in force, 2 decisions missing or rule
-/// expired, 3 refused. An unauthenticated or older rule is an error.
+/// expired, 3 refused. Without separate evidence the rule is a `.sello-regla` file.
+/// An unauthenticated or older rule is an error.
 pub fn review(
     authority: Authority,
     rule_path: &Path,
-    evidence: &Path,
+    evidence: Option<&Path>,
     document: &Path,
     folder: &Path,
 ) -> Result<(u8, Value)> {
-    let raw = files::bounded(rule_path, 262_144)?;
+    let (raw, jws) = match evidence {
+        Some(path) => (files::bounded(rule_path, 262_144)?, files::evidence(path)?),
+        None => {
+            let f: RuleFile = canonical(&files::bounded(rule_path, 1_048_576)?)?;
+            ensure!(
+                f.format == "sello.rule.file.v1" && f.rule.len() <= 262_144,
+                "regla incompatible"
+            );
+            (f.rule.into_bytes(), f.jws)
+        }
+    };
     ensure!(
-        signed(
-            authority.algorithm,
-            &files::evidence(evidence)?,
-            &raw,
-            authority.fingerprint
-        )?,
+        signed(authority.algorithm, &jws, &raw, authority.fingerprint)?,
         "la autoridad indicada no firmó esta regla"
     );
     let r = rule(&raw)?;

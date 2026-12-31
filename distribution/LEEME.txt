@@ -1,6 +1,6 @@
-SELLO 1.7.1 web · Pruebas sin conexión
+SELLO 1.7.2 web · Pruebas sin conexión
 
-Descomprime el ZIP. Puedes abrir SELLO_1.7.1.html directamente en Chromium.
+Descomprime el ZIP. Puedes abrir SELLO_1.7.2.html directamente en Chromium.
 Para instalar en una carpeta estable de tu usuario, ejecuta con Python 3.9 o superior desde la carpeta descomprimida
 
 python3 instalar.py

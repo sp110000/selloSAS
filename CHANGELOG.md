@@ -107,3 +107,7 @@ Auditoría de continuidad en Custodia. El control de una auditoría anterior dem
 ## Piloto de Gobierno
 
 [Guía para tres personas](piloto/LEEME.md), comprobada con un recorrido automático. Pendiente de ejecutar con personas.
+
+## 1.7.2 web · en validación
+
+La autoridad firma la regla desde Gobierno y entrega un solo archivo .sello-regla. El perfil de su clave se detecta al cargarla. Aviso si ya firmó otra regla con la misma revisión. El borrador se conserva al cambiar de pantalla. El motor nativo y la API local admiten el mismo archivo.

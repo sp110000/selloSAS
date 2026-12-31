@@ -114,3 +114,5 @@ test_government.py con SELLO_NATIVE contrasta cada expediente con el motor nativ
 test_custody.py comprueba desde 1.7.1 la continuidad con un control anterior, el control ajeno, el registro desactualizado y el aviso sin control.
 
 La prueba api::tests::session cubre orden, códigos, campos desconocidos, operación no admitida, archivo ausente, JSON inválido y línea excesiva.
+
+test_government.py comprueba desde 1.7.2 la firma en Gobierno, la frase incorrecta, la revisión repetida, el vencimiento pasado, el archivo único alterado o sin huella y su lectura en el motor nativo. piloto/generar.py recorre la guía.

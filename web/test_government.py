@@ -1,17 +1,17 @@
 """Reglas y aprobaciones entre perfiles separados, sin red ni servidor."""
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
-import json,os,secrets,shutil,subprocess,tempfile
+import json,os,re,secrets,shutil,subprocess,tempfile
 root=Path(__file__).resolve().parent
 with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox']);d=Path(td);issues=[]
- expect.set_options(timeout=60000)
+ expect.set_options(timeout=int(os.getenv('ESPERA','60000')))
  url=(root/'dist/index.html').as_uri()
  def native(pair,doc,acts,web,rev='1'):
   """The Rust engine must reach the same result for the same case."""
   with tempfile.TemporaryDirectory() as box:
    for i,a in enumerate(acts):shutil.copy(a,Path(box)/('%03d.sello-acto'%i))
-   run=lambda pin,rev:subprocess.run([os.environ['SELLO_NATIVE'],'aprobacion',chief.alg,pin,rev,*map(str,pair),str(doc),box],capture_output=True,text=True,encoding='utf-8')
+   run=lambda pin,rev:subprocess.run([os.environ['SELLO_NATIVE'],'aprobacion',chief.alg,pin,rev,*(map(str,pair) if isinstance(pair,list) else (str(pair),'-')),str(doc),box],capture_output=True,text=True,encoding='utf-8')
    out=run(chief.fp,rev);n=json.loads(out.stdout)
    assert n['estado']==web['estado'] and n['roles']==web['roles'] and n['regla']==web['regla'] and n['documento']==web['documento'] and n['regla_vencida']==web['reglaVencida'],(n,web)
    assert [x['valida'] for x in n['decisiones']]==[x['status']=='Válida' for x in web['decisiones']],(n,web)
@@ -20,17 +20,20 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  class Person:
   def __init__(s,name,alg=None):
    s.name,s.alg,s.phrase=name,alg,secrets.token_urlsafe(24)
-   p=s.p=b.new_context(offline=True,accept_downloads=True).new_page();p.set_default_timeout(60000)
+   p=s.p=b.new_context(offline=True,accept_downloads=True).new_page();p.set_default_timeout(int(os.getenv('ESPERA','60000')))
    p.on('pageerror',lambda e:issues.append(str(e)));p.on('dialog',lambda x:x.accept())
    p.on('request',lambda r:issues.append(r.url) if r.url.startswith('http') else None)
    p.goto(url)
    if alg:
     s.go(4);p.select_option('#profile',alg);p.fill('#password',s.phrase);p.fill('#confirm',s.phrase);s.click('create')
-    expect(p.locator('#warning')).to_contain_text('Clave creada',timeout=60000)
+    expect(p.locator('#warning')).to_contain_text('Clave creada')
     s.fp=p.locator('code').first.inner_text()
   def click(s,i):s.p.locator('[data-action='+i+']').first.click()
   def go(s,n):s.click('page%d'%n)
-  def says(s,t):expect(s.p.locator('#gStatus')).to_contain_text(t,timeout=60000)
+  def save(s):
+   if not s.p.locator('[data-action=govSave]').is_visible():s.p.locator('summary',has_text='otro equipo').click()
+   s.click('govSave')
+  def says(s,t):expect(s.p.locator('#gStatus')).to_contain_text(t)
   def sign(s,doc):
    s.go(1);s.p.select_option('#profile',s.alg)
    if s.p.locator('[data-action=clear]').count():s.click('clear')
@@ -38,7 +41,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
    with s.p.expect_download() as ev:s.click('all')
    out=Path(str(doc)+'.sello.jws');ev.value.save_as(out);return [doc,out]
   def load(s,pair,authority,pin=None):
-   s.go(11);s.p.select_option('#gAuthAlg',authority.alg);s.p.set_input_files('#gRule',pair);s.p.fill('#gAuth',authority.fp if pin is None else pin);s.click('govLoad')
+   s.go(11);s.p.set_input_files('#gRule',pair);s.p.fill('#gAuth',authority.fp if pin is None else pin);s.click('govLoad')
   def decide(s,doc,choice='aprobado',note='',phrase=None):
    s.p.set_input_files('#gDoc',doc);s.p.select_option('#gChoice',choice);s.p.fill('#gNote',note);s.p.fill('#gPass',phrase or s.phrase)
    n=len(list(d.glob('*.sello-acto')))
@@ -56,17 +59,17 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
   p.fill('#gName',name or who.name);p.fill('#gRole',role);p.select_option('#gAlg',who.alg);p.fill('#gFp',fp or who.fp);chief.click('govAdd')
  def rule(name):
   box=d/name;box.mkdir();out=box/'SELLO-regla.json'
-  with p.expect_download() as ev:chief.click('govSave')
+  with p.expect_download() as ev:chief.save()
   ev.value.save_as(out);return out
  chief.go(11);chief.click('govTabMake');p.fill('#gScope','Contratación')
- chief.click('govSave');chief.says('responsables')
+ chief.save();chief.says('responsables')
  member(ana,'Revisión');chief.says('añadido');assert p.input_value('#gScope')=='Contratación'
  # Separation of duties: one person, one key, one role.
  member(ana,'Firma',fp='A'*43);chief.says('un solo rol')
  member(ana,'Firma',name='Otra Persona');chief.says('ya pertenece')
  member(ana,'Firma',fp='A'*42,name='Otra');chief.says('43 caracteres')
  member(luis,'Firma');chief.says('añadido');member(eva,'Revisión');chief.says('añadido')
- p.fill('.gNeed[data-role="Firma"]','2');chief.click('govSave');chief.says('más decisiones')
+ p.fill('.gNeed[data-role="Firma"]','2');chief.save();chief.says('más decisiones')
  p.fill('.gNeed[data-role="Firma"]','1')
  if os.getenv('SHOTS'):p.screenshot(path=os.getenv('SHOTS')+'/rule.png',full_page=True)
  r1=chief.sign(rule('r1'))
@@ -74,11 +77,11 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  # The rule needs its signature and an authority confirmed by the user.
  ana.load(r1[:1],chief);ana.says('su firma .jws')
  ana.load(r1,chief,'');ana.says('No se aceptó')
- ana.load(r1,mallory);ana.says('perfil')
+ ana.load(r1,mallory);ana.says('No se aceptó')
  ana.load(r1,chief,'A'*43);ana.says('No se aceptó')
  ana.load(r1,chief);ana.says('Regla comprobada')
  # A wrong phrase, an empty refusal and a foreign key produce no decision.
- ana.p.set_input_files('#gDoc',doc);ana.p.fill('#gPass','incorrecta incorrecta');ana.click('govSign');expect(ana.p.locator('#gStatus')).not_to_contain_text('Procesando',timeout=60000);assert 'firmada' not in ana.p.inner_text('#gStatus')
+ ana.p.set_input_files('#gDoc',doc);ana.p.fill('#gPass','incorrecta incorrecta');ana.click('govSign');expect(ana.p.locator('#gStatus')).not_to_contain_text('Procesando');assert 'firmada' not in ana.p.inner_text('#gStatus')
  ana.p.select_option('#gChoice','rechazado');ana.p.fill('#gPass',ana.phrase);ana.click('govSign');ana.says('motivo')
  a1=ana.decide(doc);ana.says('Decisión firmada')
  mallory.load(r1,chief);mallory.says('Regla comprobada');assert not mallory.p.locator('#gDoc').count()
@@ -119,8 +122,25 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
  ana.load(r2,chief);ana.says('Regla comprobada');ana.p.set_input_files('#gDoc',doc);ana.p.fill('#gPass',ana.phrase);ana.click('govSign');ana.says('vencida')
  # Same revision number with different content.
  chief.go(11);chief.click('govTabMake');p.fill('#gUntil','');alt=chief.sign(rule('r2b'));clerk.load(alt,chief);clerk.says('dos reglas distintas')
+ # Signed in place: a single file, already loaded for the authority.
+ def seal(phrase=None):p.fill('#gRulePass',phrase or chief.phrase);chief.click('govRule')
+ chief.go(11);chief.click('govTabMake');assert p.input_value('#gRev')=='2' and p.locator('#government .section h3').count()>=3
+ p.select_option('#gKey',chief.alg)
+ p.fill('#gRev','3');seal('frase equivocada 123');chief.says('No se pudo abrir la clave')
+ p.fill('#gUntil','2020-01-01');seal();chief.says('ya pasó');p.fill('#gUntil','')
+ with p.expect_download() as ev:seal()
+ pack=d/ev.value.suggested_filename;ev.value.save_as(pack);assert pack.name=='SELLO-revision-3.sello-regla'
+ chief.says('Regla firmada y cargada');assert 'revisión 3' in p.inner_text('#government') and chief.fp in p.inner_text('#government')
+ chief.click('govTabMake');p.fill('#gUntil','2090-01-01');seal();chief.says('Ya firmaste otra regla con la revisión 3')
+ for who in (ana,clerk):who.go(0);who.load(pack,chief);who.says('Regla comprobada')
+ a3=ana.decide(doc);l=json.loads(pack.read_text());assert clerk.check(doc,[a3],pack)['estado']=='incompleto'
+ clerk.click('govClose')
+ for name,change in (('x1',{'rule':l['rule'].replace('Ana','Eva')}),('x2',{'jws':json.loads(a3.read_text())['jws']}),('x3',{'jws':'e30.e30.AA'}),('x4',{'extra':1})):
+  f=d/(name+'.sello-regla');f.write_text(enc({**l,**change}));clerk.load(f,chief);expect(clerk.p.locator('#gStatus')).to_contain_text(re.compile('No se aceptó|incompatible'))
+ clerk.load(pack,chief,'');clerk.says('No se aceptó')
+ other_key=Person('Nueva','Ed25519');q=other_key.p;other_key.go(11);other_key.click('govTabMake');assert q.locator('#gKey option').count()==1
  # Unknown fields or reordering are refused even when correctly signed.
- odd=d/'odd';odd.mkdir();o=odd/'SELLO-regla.json';o.write_text(r2[0].read_text().replace('"revision":2','"revision":3,"extra":1'));clerk.load(chief.sign(o),chief);clerk.says('incompatible')
+ odd=d/'odd';odd.mkdir();o=odd/'SELLO-regla.json';o.write_text(r2[0].read_text().replace('"revision":2','"revision":4,"extra":1'));clerk.go(0);clerk.load(chief.sign(o),chief);clerk.says('incompatible')
  clerk.p.evaluate("localStorage.setItem('sello1:rules','{')");clerk.load(r2,chief);clerk.says('dañado');assert clerk.p.evaluate("localStorage.getItem('sello1:rules')")=='{'
  p=clerk.p;p.set_viewport_size({'width':390,'height':844});assert p.evaluate('document.documentElement.scrollWidth')<=390
  ana.p.set_viewport_size({'width':390,'height':844});assert ana.p.evaluate('document.documentElement.scrollWidth')<=390

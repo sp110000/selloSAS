@@ -9,13 +9,13 @@
 <h2>1. Cada persona crea su clave</h2>
 <ol><li>Abre <b>Identidad</b>.</li><li>Escribe una frase de al menos 16 caracteres, repítela y pulsa <b>Crear clave</b>. Recuérdala: no se puede recuperar.</li><li>B y C envían a A su huella, el código de 43 caracteres que aparece junto a su clave.</li><li>A llama a B y a C y comprueba que la huella recibida es la suya.</li></ol>
 <h2>2. A prepara y firma la regla</h2>
-<ol><li>Abre <b>Gobierno</b> y pulsa <b>Preparar una regla</b>.</li><li>En <b>Dependencia o trámite</b> escribe Compras.</li><li>Añade a B con el rol Revisión y a C con el rol Firma. Pega la huella de cada uno y pulsa <b>Añadir responsable</b>.</li><li>Pulsa <b>Descargar regla</b>.</li><li>Abre <b>Proteger</b>, selecciona el archivo SELLO-regla.json, escribe tu frase y pulsa <b>Firmar archivos</b>. Después pulsa <b>Descargar firma</b>.</li><li>Envía a B y a C los dos archivos, SELLO-regla.json y SELLO-regla.json.sello.jws. Diles tu huella por teléfono o en persona.</li></ol>
+<ol><li>Abre <b>Gobierno</b> y pulsa <b>Preparar una regla</b>.</li><li>En <b>Dependencia o trámite</b> escribe Compras.</li><li>Añade a B con el rol Revisión y a C con el rol Firma. Pega la huella de cada uno y pulsa <b>Añadir responsable</b>.</li><li>En <b>Firmar como autoridad</b> escribe tu frase y pulsa <b>Firmar regla</b>. Se descarga un archivo terminado en .sello-regla.</li><li>Envíalo a B y a C. Diles tu huella por teléfono o en persona.</li></ol>
 <figure><img src="{{regla}}"><figcaption>La regla con sus dos responsables.</figcaption></figure>
 <h2>3. B y C aprueban</h2>
-<ol><li>Abre <b>Gobierno</b>. En <b>Regla y firma</b> selecciona los dos archivos a la vez.</li><li>Escribe la <b>Huella de la autoridad</b> y pulsa <b>Comprobar regla</b>.</li><li>Lee <b>solicitud.txt</b>. Después selecciónalo en <b>Emitir mi decisión</b>.</li><li>Deja la decisión en <b>Aprobar</b>, escribe tu frase y pulsa <b>Firmar decisión</b>.</li><li>Envía a A el archivo descargado, terminado en .sello-acto.</li></ol>
+<ol><li>Abre <b>Gobierno</b>. En <b>Regla firmada</b> selecciona el archivo que te envió A.</li><li>Escribe la <b>Huella de la autoridad</b> y pulsa <b>Comprobar regla</b>.</li><li>Lee <b>solicitud.txt</b>. Después selecciónalo en <b>Emitir mi decisión</b>.</li><li>Deja la decisión en <b>Aprobar</b>, escribe tu frase y pulsa <b>Firmar decisión</b>.</li><li>Envía a A el archivo descargado, terminado en .sello-acto.</li></ol>
 <figure><img src="{{decision}}"><figcaption>La decisión de B, antes de firmarla.</figcaption></figure>
 <h2>4. A comprueba el resultado</h2>
-<ol><li>Abre <b>Gobierno</b> y carga la regla igual que en el paso 3, con tu propia huella.</li><li>En <b>Comprobar un expediente</b> selecciona <b>solicitud.txt</b> y solo la decisión de B. Pulsa <b>Comprobar aprobaciones</b>.</li></ol>
+<ol><li>Vuelve a <b>Gobierno</b>. Si la regla ya no aparece, cárgala igual que en el paso 3, con tu propia huella.</li><li>En <b>Comprobar un expediente</b> selecciona <b>solicitud.txt</b> y solo la decisión de B. Pulsa <b>Comprobar aprobaciones</b>.</li></ol>
 <p class="ok">Debe decir <b>Faltan decisiones</b>.</p>
 <p>Repítelo con las decisiones de B y de C a la vez.</p>
 <p class="ok">Debe decir <b>Aprobado según la regla</b>.</p>

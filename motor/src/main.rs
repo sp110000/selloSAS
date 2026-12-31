@@ -97,7 +97,7 @@ fn run() -> Result<u8> {
                 revision: rev.parse()?,
             },
             rule.as_ref(),
-            signature.as_ref(),
+            (*signature != "-").then(|| signature.as_ref()),
             doc.as_ref(),
             folder.as_ref(),
         )?,

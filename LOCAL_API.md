@@ -10,7 +10,7 @@ sello api permite a un programa del mismo equipo comprobar documentos sin interf
 | version | ninguno |
 | verificar | alg, archivo, evidencia, huella opcional |
 | inventario | alg, carpeta, huella opcional |
-| aprobacion | alg y huella de la autoridad, revision_minima, regla, firma, documento, decisiones (carpeta) |
+| aprobacion | alg y huella de la autoridad, revision_minima, regla, firma (omitir con .sello-regla), documento, decisiones (carpeta) |
 
 alg es Ed25519 o ML-DSA-65. id es obligatorio y admite cualquier valor JSON. Los campos desconocidos se rechazan. Cada línea admite hasta 64 KiB en UTF-8. Una línea mayor recibe un error y cierra la sesión.
 

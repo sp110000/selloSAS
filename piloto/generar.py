@@ -21,7 +21,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
    with s.p.expect_download() as ev:s.press(name)
    f=s.dir/ev.value.suggested_filename;ev.value.save_as(f);return f
   def load(s,rule,pin):
-   s.open('Gobierno');s.p.get_by_label('Regla y firma').set_input_files(rule);s.p.get_by_label('Huella de la autoridad').fill(pin);s.press('Comprobar regla')
+   s.open('Gobierno');s.p.get_by_label('Regla firmada').set_input_files(rule);s.p.get_by_label('Huella de la autoridad').fill(pin);s.press('Comprobar regla')
    expect(s.p.locator('#gStatus')).to_contain_text('Regla comprobada')
   def decide(s,doc,choice='Aprobar',note='',shot=None):
    x=s.box('Emitir mi decisión');x.get_by_label('Documento').set_input_files(doc);x.get_by_label(re.compile('^Decisión')).select_option(label=choice)
@@ -39,10 +39,9 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as td:
   A.p.get_by_label('Nombre').fill(name);A.p.get_by_label('Rol',exact=True).fill(role);A.p.get_by_label('Huella pública').fill(who.fp);A.press('Añadir responsable')
   expect(A.p.locator('#gStatus')).to_contain_text('añadido')
  shots['regla']=A.box('Responsables').screenshot()
- rule=A.take('Descargar regla');assert rule.name=='SELLO-regla.json'
- A.open('Proteger');A.p.set_input_files('#picker',rule);A.p.get_by_label('Frase de protección').fill(A.phrase);A.press('Firmar archivos')
- sig=A.take('Descargar firma');assert sig.name=='SELLO-regla.json.sello.jws'
- for x in (B,C,A):x.load([rule,sig],A.fp)
+ A.p.get_by_label('Frase de protección').fill(A.phrase);rule=A.take('Firmar regla');assert rule.suffix=='.sello-regla'
+ expect(A.p.locator('#gStatus')).to_contain_text('Regla firmada y cargada')
+ for x in (B,C):x.load(rule,A.fp)
  doc=ex/'solicitud.txt';acts=[B.decide(doc,shot='decision'),C.decide(doc)]
  A.result(doc,acts[:1],'Faltan decisiones');A.result(doc,acts,'Aprobado según la regla','aprobado')
  r=A.result(ex/'solicitud-alterada.txt',acts,'Faltan decisiones');assert r.get_by_text('Corresponde a otro documento').count()==2

@@ -1,6 +1,6 @@
 // Approval rules and decisions. Both are canonical JSON signed as SELLO JWS v1.
 export const ruleName='SELLO-regla.json'
-const ruleFormat='sello.rule.v1',actFormat='sello.act.v1',fileFormat='sello.act.file.v1'
+const ruleFormat='sello.rule.v1',actFormat='sello.act.v1',fileFormat='sello.act.file.v1',ruleFileFormat='sello.rule.file.v1'
 const algs=['Ed25519','ML-DSA-65']
 const fail=msg=>{throw Error(msg)}
 const text=(x,max)=>typeof x==='string'&&x.trim()===x&&x.length>0&&x.length<=max&&!/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/.test(x)
@@ -40,6 +40,13 @@ function strict(raw,format,build,what){
  return data
 }
 export const readRule=raw=>strict(raw,ruleFormat,buildRule,'Regla')
+const ruleFileWire=({rule,jws})=>JSON.stringify({format:ruleFileFormat,rule,jws})
+export const buildRuleFile=(rule,jws)=>ruleFileWire({rule,jws})
+// One file with the exact signed text and its evidence. Not trusted by itself.
+export function readRuleFile(raw){
+ const {rule,jws}=strict(raw,ruleFileFormat,x=>typeof x.rule==='string'&&typeof x.jws==='string'?ruleFileWire(x):'','Regla')
+ return {raw:rule,jws}
+}
 export const expired=(rule,now=new Date())=>rule.until!==''&&now.toISOString().slice(0,10)>rule.until
 export function buildAct(a){
  if(!digest(a.rule)||!digest(a.document?.sha256)||!Number.isSafeInteger(a.document.size)||a.document.size<0)fail('Referencia inválida.')
@@ -69,7 +76,7 @@ export function evaluate(rule,decisions){
 }
 // Remember the newest revision seen for each authority and scope. No way back.
 const store='sello1:rules'
-export async function acceptRule(authority,rule,hash){
+export async function acceptRule(authority,rule,hash,own=false){
  if(!navigator.locks)fail('El navegador no permite coordinar cambios. Usa un navegador compatible.')
  await navigator.locks.request('sello-rules',()=>{
   let seen
@@ -79,7 +86,7 @@ export async function acceptRule(authority,rule,hash){
   }catch{fail('El registro local de reglas está dañado. No se sobrescribió.')}
   const old=seen.find(x=>x.authority===authority&&same(x.scope)===same(rule.scope))
   if(old&&rule.revision<old.revision)fail('Esta regla es anterior a la revisión '+old.revision+' que ya se usó en este navegador.')
-  if(old&&rule.revision===old.revision&&hash!==old.hash)fail('Hay dos reglas distintas con la revisión '+rule.revision+'. Consulta a la autoridad.')
+  if(old&&rule.revision===old.revision&&hash!==old.hash)fail(own?'Ya firmaste otra regla con la revisión '+rule.revision+'. Aumenta el número de revisión.':'Hay dos reglas distintas con la revisión '+rule.revision+'. Consulta a la autoridad.')
   if(old?.hash===hash)return
   localStorage.setItem(store,JSON.stringify([...seen.filter(x=>x!==old),{authority,scope:rule.scope,revision:rule.revision,hash}]))
  })

@@ -5,8 +5,8 @@ Primera entrega de la fase 2.0, desde la web 1.7.0. Permite exigir decisiones fi
 ## Recorrido
 
 1. Cada responsable crea su clave en Identidad y entrega su huella. La autoridad la confirma por otra vía.
-2. La autoridad prepara la regla en Gobierno, con dependencia, revisión, vencimiento opcional, responsables, roles y número de decisiones por rol. Descarga SELLO-regla.json y lo firma en Proteger.
-3. Cada responsable carga la regla y su .jws con la huella de la autoridad, lee el documento y firma su decisión. Obtiene un archivo .sello-acto.
+2. La autoridad prepara la regla en Gobierno, con dependencia, revisión, vencimiento opcional, responsables, roles y número de decisiones por rol. Desde 1.7.2 la firma allí mismo y obtiene un solo archivo .sello-regla, ya cargado en su navegador. Si su clave está en otro equipo, descarga SELLO-regla.json y lo firma en Proteger.
+3. Cada responsable carga la regla firmada con la huella de la autoridad, lee el documento y firma su decisión. Obtiene un archivo .sello-acto.
 4. Quien comprueba carga la misma regla, el documento y todas las decisiones. No necesita clave.
 
 ## Reglas de evaluación
@@ -23,18 +23,19 @@ Primera entrega de la fase 2.0, desde la web 1.7.0. Permite exigir decisiones fi
 JSON canónico en UTF-8, sin espacios, con el orden de campos indicado. Se rechaza cualquier otra forma.
 
 - sello.rule.v1 · format, scope, revision, until, roles [name, need], members [name, role, alg, fp]. Firmada como SELLO JWS v1.
+- sello.rule.file.v1 · format, rule, jws. rule es el texto exacto firmado. Extensión .sello-regla. No aporta confianza por sí mismo.
 - sello.act.v1 · format, rule, document [size, sha256], member, role, decision, note, at. rule es el SHA-256 base64url de los bytes de la regla.
 - sello.act.file.v1 · format, act, jws. act es el texto exacto firmado y jws su evidencia.
 
 ## Límites
 
-La hora y el orden de las decisiones son declarados. El resultado solo refleja las decisiones entregadas. Quien las reúne puede omitir un rechazo, por lo que conviene que cada responsable envíe su decisión directamente a quien comprueba. La regla y las decisiones no van cifradas y contienen nombres y observaciones. El registro de revisiones está en localStorage y se pierde al borrar los datos del navegador. No acredita identidad legal, cargo ni firma institucional cualificada. La separación se comprueba por nombre y huella, por lo que la autoridad debe confirmar que cada huella pertenece a una persona distinta.
+La hora y el orden de las decisiones son declarados. El resultado solo refleja las decisiones entregadas. Quien las reúne puede omitir un rechazo, por lo que conviene que cada responsable envíe su decisión directamente a quien comprueba. La regla y las decisiones no van cifradas y contienen nombres y observaciones. Una regla firmada en Proteger no entra en el registro de la autoridad hasta que la carga en Gobierno, por lo que la aplicación no puede avisar de una revisión repetida. El registro de revisiones está en localStorage y se pierde al borrar los datos del navegador. No acredita identidad legal, cargo ni firma institucional cualificada. La separación se comprueba por nombre y huella, por lo que la autoridad debe confirmar que cada huella pertenece a una persona distinta.
 
 ## Comprobación automatizada
 
     sello aprobacion ALG_AUT HUELLA_AUT REVISION_MINIMA REGLA FIRMA DOCUMENTO CARPETA
 
-El motor nativo evalúa la misma regla y los .sello-acto de una carpeta, y devuelve JSON. Código 0 aprobado con regla vigente, 2 faltan decisiones o regla vencida, 3 rechazado y 1 error, regla no auténtica o revisión anterior a la mínima. El motor no recuerda revisiones, por lo que la mínima es obligatoria. No consulta el directorio de emisores del navegador. Vectores públicos en motor/vectors/aprobacion.
+El motor nativo evalúa la misma regla y los .sello-acto de una carpeta, y devuelve JSON. Código 0 aprobado con regla vigente, 2 faltan decisiones o regla vencida, 3 rechazado y 1 error, regla no auténtica o revisión anterior a la mínima. Con un archivo .sello-regla, FIRMA es un guion. El motor no recuerda revisiones, por lo que la mínima es obligatoria. No consulta el directorio de emisores del navegador. Vectores públicos en motor/vectors/aprobacion.
 
 ## Auditoría periódica · 1.7.1
 

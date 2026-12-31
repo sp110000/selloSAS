@@ -306,7 +306,7 @@ mod regression {
                     revision,
                 },
                 &v.join("SELLO-regla.json"),
-                &v.join("SELLO-regla.json.sello.jws"),
+                Some(&v.join("SELLO-regla.json.sello.jws")),
                 &v.join(doc),
                 &v.join(case),
             )
