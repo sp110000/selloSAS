@@ -1,4 +1,8 @@
-# SELLO 1.7.1 web · publicada
+# SELLO 1.7.2 web · publicada
+
+[Aplicación](https://sello.historiasclinicas.net/) y [copia offline](https://sello.historiasclinicas.net/SELLO.html) con estado 200 y SHA-256 31d9b3d749f3a213d45b930e93cd6b0b65ce86571a727ab7db3d7915bd131586 el 31 de diciembre de 2026 (UTC). Producto 15a8204, publicación main 4698afe. [Matriz](https://github.com/sp110000/selloSAS/actions/runs/52880725942) satisfactoria en Windows, macOS Intel y Ubuntu 24.04. [Publicación con verificación en el dominio](https://github.com/sp110000/selloSAS/actions/runs/52884472760) satisfactoria. Motor nativo con archivo .sello-regla satisfactorio en [Windows y Linux](https://github.com/sp110000/selloSAS/actions/runs/52880725943), macOS pendiente de corredor.
+
+## 1.7.1 web · anterior
 
 [Aplicación](https://sello.historiasclinicas.net/) y [copia offline](https://sello.historiasclinicas.net/SELLO.html) con estado 200 y SHA-256 cebc0ffd5c0c5ad8615b49580454f6791fb26b84bf442be4a09a6365e2ffbd79 el 30 de diciembre de 2026. Producto 2afba31, publicación main 90ce739. [Matriz](https://github.com/sp110000/selloSAS/actions/runs/52773041355) satisfactoria en Windows, macOS Intel, macOS Apple Silicon y Ubuntu 24.04. [Publicación con verificación en el dominio](https://github.com/sp110000/selloSAS/actions/runs/52774352625) satisfactoria. Motor nativo con aprobaciones y API local satisfactorio en [Windows, macOS y Linux](https://github.com/sp110000/selloSAS/actions/runs/52773041400).
 

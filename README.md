@@ -1,4 +1,4 @@
-# SELLO · 1.7.1 web
+# SELLO · 1.7.2 web
 
 **La confianza deja huella.** [Abrir la edición local](https://sello.historiasclinicas.net/) · [Uso y respaldo](web/README.md) · [Operación y reversión](OPERATIONS.md) · [Motor nativo](motor/README.md) · [Mediciones](BENCHMARKS.md).
 
